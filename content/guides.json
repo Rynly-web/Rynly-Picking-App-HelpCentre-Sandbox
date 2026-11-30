@@ -6,6 +6,7 @@
       "id": "logging-in-getting-started",
       "autoId": "2c32fc0c-116b-403a-894a-5edec3785031",
       "description": "Navigate the picking dashboard, deliveries, order history and help.",
+      "videos": [],
       "video": {
         "type": "youtube"
       },
@@ -13,6 +14,7 @@
       "pdf": {
         "filename": "logging-in-getting-started.pdf"
       },
+      "slide": {},
       "relatedFaq": [
         "find-signed-in-account",
         "identify-order"
@@ -51,7 +53,12 @@
             "type": "youtube",
             "id": "https://youtube.com/shorts/zSDpP4Xoh60",
             "orientation": "portrait"
-          }
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [],
+          "topics": [],
+          "searchTerms": []
         },
         {
           "published": true,
@@ -62,7 +69,12 @@
             "type": "youtube",
             "id": "https://youtube.com/shorts/LfK5OT1FTec",
             "orientation": "portrait"
-          }
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [],
+          "topics": [],
+          "searchTerms": []
         },
         {
           "published": true,
@@ -73,7 +85,12 @@
             "type": "youtube",
             "id": "https://youtube.com/shorts/WjPMaKq2-1c",
             "orientation": "portrait"
-          }
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [],
+          "topics": [],
+          "searchTerms": []
         },
         {
           "published": true,
@@ -84,7 +101,12 @@
             "type": "youtube",
             "id": "https://youtube.com/shorts/XgEGXgnVy44?feature=share",
             "orientation": "portrait"
-          }
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [],
+          "topics": [],
+          "searchTerms": []
         },
         {
           "published": true,
@@ -95,7 +117,12 @@
             "type": "youtube",
             "id": "https://youtube.com/shorts/SRGRkOqecXg",
             "orientation": "portrait"
-          }
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [],
+          "topics": [],
+          "searchTerms": []
         }
       ],
       "video": {
@@ -107,6 +134,7 @@
       "pdf": {
         "filename": "picking-an-order.pdf"
       },
+      "slide": {},
       "relatedFaq": [
         "batch-picking-faq",
         "pick-scan-pack-scan",
@@ -188,6 +216,7 @@
           "pdf": {
             "filename": "cancelling-an-order.pdf"
           },
+          "slide": {},
           "relatedFaq": [
             "cancel-order",
             "identify-order",
@@ -221,6 +250,7 @@
           "pdf": {
             "filename": "missing-payments.pdf"
           },
+          "slide": {},
           "relatedFaq": [
             "chop-chop-payment-failure",
             "contact-support-faq"
@@ -242,12 +272,16 @@
           ]
         }
       ],
+      "video": {},
       "extraInfo": "\\",
+      "pdf": {},
+      "slide": {},
       "relatedFaq": [
         "new-order-alerts",
         "find-signed-in-account"
       ],
       "icon": "alert",
+      "topics": [],
       "searchTerms": [
         "troubleshooting",
         "problems",
@@ -263,6 +297,7 @@
       "id": "requesting-an-extra-courier",
       "autoId": "dfad4c75-236f-4907-b150-528885acf5eb",
       "description": "Learn how to request courier assistance for large orders.",
+      "videos": [],
       "video": {
         "type": "youtube",
         "id": "https://youtube.com/shorts/tR2fmFmYlaY?feature=share",
@@ -272,6 +307,7 @@
       "pdf": {
         "filename": "requesting-an-extra-courier.pdf"
       },
+      "slide": {},
       "relatedFaq": [
         "extra-driver",
         "contact-support-faq"
@@ -293,79 +329,36 @@
     },
     {
       "published": true,
-      "title": "Batching + bag scanning",
+      "title": "Batch Picking",
       "id": "batch-picking-bag-scanning",
       "autoId": "c17d8171-f001-4848-92fe-f275dd4116af",
-      "description": "Choose the batch picking or bag scanning video.",
+      "description": "Learn how to batch pick multiple orders in one picking journey, from accepting orders and scanning items to completing the batch and preparing orders for courier handoff.",
       "videos": [
         {
-          "published": true,
-          "title": "Bag scanning",
-          "id": "bag-scanning-video",
-          "autoId": "f23f8a47-b3db-413b-8d62-7a787316eb9f",
-          "description": "Pick scan / pack scan and keeping bags assigned to the correct order.",
+          "published": false,
+          "title": "How to Create a Batch",
+          "autoId": "586886a0-3e05-49f2-9497-7a2a2f196efb",
+          "description": "A short tutorial video demonstrating how to create a batch of orders ready for picking in the Rynly app.",
           "video": {
-            "type": "none"
+            "id": "https://youtube.com/shorts/86fNr_Ve9TA?feature=share",
+            "orientation": "portrait"
           },
-          "videoText": "How to use bag scanning when it is enabled at your store.",
-          "extraInfo": "Learn how to assign bags, scan items into the correct bags and prepare orders for courier collection.",
-          "pdf": {
-            "filename": "bag-scanning.pdf"
-          },
+          "pdf": {},
+          "slide": {},
           "relatedFaq": [
-            "pick-scan-pack-scan",
             "batch-picking-faq"
           ],
-          "icon": "scan",
-          "topics": [
-            "Pick scan / pack scan",
-            "Assigning bags to the correct order",
-            "Locker order staging where available"
-          ],
-          "searchTerms": [
-            "bag scanning",
-            "scan bag",
-            "bag labels",
-            "pick scan pack scan",
-            "pack scan",
-            "locker scanning",
-            "bag barcode scanning"
-          ]
-        },
-        {
-          "published": true,
-          "title": "Batch picking",
-          "id": "batch-picking-video",
-          "autoId": "7f014584-2dfd-4827-a0fc-150de93d4a60",
-          "description": "Pick multiple orders together while keeping items separated.",
-          "video": {
-            "type": "none"
-          },
-          "videoText": "Using the ALL tab to work efficiently across more than one order.",
-          "pdf": {
-            "filename": "batch-picking.pdf"
-          },
-          "relatedFaq": [
-            "batch-picking-faq",
-            "pick-scan-pack-scan"
-          ],
-          "icon": "layers",
-          "topics": [
-            "Finding orders in the ALL tab",
-            "Picking multiple orders in one run",
-            "Keeping items allocated to their own order"
-          ],
-          "searchTerms": [
-            "batch pick",
-            "multi picking",
-            "pick several orders",
-            "all tab",
-            "multiple deliveries at once",
-            "combined picking"
-          ]
+          "icon": "bag",
+          "topics": [],
+          "searchTerms": []
         }
       ],
+      "video": {},
+      "pdf": {},
+      "slide": {},
+      "relatedFaq": [],
       "icon": "layers",
+      "topics": [],
       "searchTerms": [
         "pick multiple orders",
         "bag barcode",
@@ -381,6 +374,7 @@
       "id": "substitutions-deep-dive",
       "autoId": "556aec4b-d7e1-4081-88f0-b43353c93e31",
       "description": "How to substitute an item.",
+      "videos": [],
       "video": {
         "type": "youtube",
         "id": "https://youtube.com/shorts/WjPMaKq2-1c?feature=share",
@@ -390,6 +384,7 @@
       "pdf": {
         "filename": "substitutions.pdf"
       },
+      "slide": {},
       "relatedFaq": [
         "pick-scan-pack-scan",
         "cancel-order",
@@ -417,6 +412,7 @@
       "id": "in-store-barcode-scanning",
       "autoId": "39bd522a-c470-47b0-9212-d96ae1fe2f41",
       "description": "Scan items in store and prepare the completed order for handoff.",
+      "videos": [],
       "video": {
         "type": "none"
       },
@@ -424,6 +420,7 @@
       "pdf": {
         "filename": "barcode-scanning-and-packing.pdf"
       },
+      "slide": {},
       "relatedFaq": [
         "pick-scan-pack-scan",
         "batch-picking-faq"
