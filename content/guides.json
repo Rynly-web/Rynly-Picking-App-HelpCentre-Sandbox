@@ -335,20 +335,50 @@
       "description": "Learn how to batch pick multiple orders in one picking journey, from accepting orders and scanning items to completing the batch and preparing orders for courier handoff.",
       "videos": [
         {
-          "published": false,
+          "published": true,
           "title": "How to Create a Batch",
           "autoId": "586886a0-3e05-49f2-9497-7a2a2f196efb",
           "description": "A short tutorial video demonstrating how to create a batch of orders ready for picking in the Rynly app.",
           "video": {
-            "id": "https://youtube.com/shorts/86fNr_Ve9TA?feature=share",
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/VoJuzPdnuWw?feature=share",
             "orientation": "portrait"
           },
           "pdf": {},
           "slide": {},
-          "relatedFaq": [
-            "batch-picking-faq"
-          ],
+          "relatedFaq": [],
           "icon": "bag",
+          "topics": [],
+          "searchTerms": []
+        },
+        {
+          "published": true,
+          "title": "How to Pick a Batch",
+          "autoId": "ce19bde8-da15-4fa5-83de-1354ff519aef",
+          "description": "A short tutorial video demonstrating how to pick and complete a batch of orders in the Rynly app.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/86fNr_Ve9TA"
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [],
+          "topics": [],
+          "searchTerms": []
+        },
+        {
+          "published": true,
+          "title": "Batch Picking: Full Process",
+          "autoId": "8a4283bd-131f-47d3-9862-923425a09072",
+          "description": "A complete step-by-step walkthrough of the Rynly batch picking process, covering everything from creating a batch to picking and completing all orders.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/1kj9i8WiccA",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [],
           "topics": [],
           "searchTerms": []
         }
