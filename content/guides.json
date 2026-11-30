@@ -403,14 +403,29 @@
       "title": "Substitutions",
       "id": "substitutions-deep-dive",
       "autoId": "556aec4b-d7e1-4081-88f0-b43353c93e31",
-      "description": "How to substitute an item.",
-      "videos": [],
+      "description": "A short tutorial video demonstrating how to substitute an out-of-stock item with an alternative product.",
+      "videos": [
+        {
+          "published": true,
+          "title": "How to Substitute an Item",
+          "autoId": "88111b27-42cf-483f-a753-08feba4091a1",
+          "description": "A short tutorial video demonstrating how to substitute an out-of-stock item with an alternative product.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/WjPMaKq2-1c?feature=share",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [],
+          "topics": [],
+          "searchTerms": []
+        }
+      ],
       "video": {
-        "type": "youtube",
-        "id": "https://youtube.com/shorts/WjPMaKq2-1c?feature=share",
-        "orientation": "portrait"
+        "id": ""
       },
-      "videoText": "A short tutorial video demonstrating how to substitute an out-of-stock item with an alternative product.",
+      "videoText": "",
       "pdf": {
         "filename": "substitutions.pdf"
       },
