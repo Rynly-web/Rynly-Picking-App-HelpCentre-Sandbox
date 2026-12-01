@@ -1,0 +1,7 @@
+# V25 — Guided video visibility
+
+Apply in Sandbox only, after pulling latest CMS changes and finishing V24. Run `python3 tools/install-v25.py --check`, then `--apply`. Run `node tools/test-guide-visibility.cjs`, `node tools/check-content.cjs`, `node --check assets/js/content-loader.js` and `git diff --check`.
+
+The loader normalises video URLs and local paths before checking configuration. A standalone guide with an empty CMS child list is no longer mistaken for a group. A group with children is shown only if at least one child is visible and has a syntactically valid supported video source; it never falls back to the parent video when its children are hidden. Individual hidden/unconfigured videos are removed from the runtime data used by navigation, search, related links and direct routes. The section-wide switch still overrides all guides. The homepage section itself continues to follow that switch, even if all guides are unconfigured. This is a configuration check, not a remote availability or playback check. No extra requests are made. No stored content is deleted or modified. The installer updates only the loader and its index.html cache version; it does not replace the V24 FAQ fix or CMS publishing actions.
+
+Test an extra-courier guide with a configured YouTube link, logging-in without a link, and a group containing both configured and unconfigured children. Test search and direct links, and the existing FAQ slides. Do not push to production as part of installation.

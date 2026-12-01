@@ -131,15 +131,39 @@
       .flatMap(s=>Array.isArray(s.ids)?s.ids:[])
       .filter(id=>!visibleSectionIds.has(id)));
     const faqs=content.faqs.filter(f=>f.published!==false&&!hiddenSectionIds.has(f.id)).map(normaliseFaq);
-    const guidesAllowed = content.site.home?.showGuides !== false;
-    const guides=(guidesAllowed ? content.guides : []).filter(g=>g.published!==false).map(g=> {
-      if (Array.isArray(g.videos)) {
-        g.videos=g.videos.filter(v=>v.published!==false);
-        verify(g.videos,'video');
+    // V25: only show guides that have a configured video supported by videoMedia().
+    // The CMS can save an empty videos array for a standalone guide.
+    function hasConfiguredVideo(guide) {
+      const media = guide.video || {};
+      if (media.type === 'youtube') return /^[A-Za-z0-9_-]{11}$/.test(media.id || '');
+      if (media.type === 'vimeo') return /^\d{6,15}$/.test(media.id || '');
+      if (media.type === 'local') {
+        const src = media.src;
+        return typeof src === 'string' && !src.includes('..') &&
+          /^assets\/(?:videos|images\/posters|uploads)\/[a-zA-Z0-9_./-]+\.(?:mp4|webm)$/i.test(src);
       }
-      return normaliseVideo(g);
-    }).filter(g=>!Array.isArray(g.videos)||g.videos.length>0);
-    guides.forEach(g=>g.videos?.forEach(normaliseVideo));
+      return false;
+    }
+    const guidesAllowed = content.site.home?.showGuides !== false;
+    const guides = [];
+    if (guidesAllowed) {
+      for (const g of content.guides) {
+        if (g.published === false) continue;
+        normaliseVideo(g);
+        // Determine group status BEFORE filtering children. Never fall back to
+        // a stale parent video when every child of a real group is hidden.
+        if (Array.isArray(g.videos) && g.videos.length > 0) {
+          g.videos = g.videos.filter(v => v.published !== false)
+            .map(normaliseVideo).filter(hasConfiguredVideo);
+          verify(g.videos, 'video');
+          if (g.videos.length > 0) guides.push(g);
+        } else {
+          // In-memory only: downstream rendering/search treat any array as a group.
+          delete g.videos;
+          if (hasConfiguredVideo(g)) guides.push(g);
+        }
+      }
+    }
     window.RYNLY_CONTENT = {site:content.site,faqs,guides,supportSettings,
       support:content.support.filter(s=>s.published!==false)};
     window.RYNLY_CONFIG = Object.freeze({
