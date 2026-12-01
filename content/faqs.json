@@ -163,6 +163,7 @@
             "batch-picking-video"
           ],
           "supportLink": false,
+          "iconColour": "orange-outline",
           "icon": "layers",
           "searchTerms": [
             "pick two orders",
