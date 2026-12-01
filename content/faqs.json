@@ -1,10 +1,9 @@
 {
-  "items": [],
   "faqLayout": "grouped-v27",
   "groups": [
     {
-      "title": "Orders & picking",
       "published": true,
+      "title": "Orders & picking",
       "articles": [
         {
           "published": true,
@@ -40,7 +39,7 @@
             "picking-completing-an-order"
           ],
           "supportLink": false,
-          "iconColour": "orange",
+          "iconColour": "orange-outline",
           "icon": "tag",
           "searchTerms": [
             "which marketplace",
@@ -230,8 +229,8 @@
       ]
     },
     {
-      "title": "Managing issues",
       "published": true,
+      "title": "Managing issues",
       "articles": [
         {
           "published": true,
@@ -391,8 +390,8 @@
       ]
     },
     {
-      "title": "Devices & accounts",
       "published": true,
+      "title": "Devices & accounts",
       "articles": [
         {
           "published": true,
@@ -489,8 +488,8 @@
       ]
     },
     {
-      "title": "Support & resources",
       "published": true,
+      "title": "Support & resources",
       "articles": [
         {
           "published": true,
@@ -643,5 +642,6 @@
         }
       ]
     }
-  ]
+  ],
+  "items": []
 }
