@@ -1,0 +1,45 @@
+name: Restore earlier UAT content save
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS action context
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: rynly-help-centre-content-sync
+  cancel-in-progress: false
+jobs:
+  restore:
+    if: github.repository == 'Rynly-web/Rynly-Picking-App-HelpCentre-Sandbox' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.HC_UAT_WRITE_TOKEN }}
+      - name: Restore selected content locally and validate
+        env:
+          CMS_ACTION_PAYLOAD: ${{ inputs.payload }}
+        run: |
+          set -euo pipefail
+          node tools/restore-uat-history.cjs
+          node tools/check-content.cjs
+          git add -- content/faqs.json content/guides.json content/support.json content/site.json content/sections.json
+          git diff --cached --check
+      - name: Back up and save UAT only
+        run: |
+          set -euo pipefail
+          if git diff --cached --quiet; then echo 'No changes to restore.'; exit 0; fi
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          git push origin "HEAD:refs/heads/backup/uat-before-history-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name 'Rynly Help Centre Publisher'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Restore earlier UAT content save'
+          git push origin HEAD:main
+          echo 'UAT restored. Check the Sandbox deployment and refresh Pages CMS.'

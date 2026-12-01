@@ -773,8 +773,16 @@
     append(app, back("faq", "All FAQs"),
       crumbs([{route:"",label:"Home"},{route:"faq",label:"FAQs"}]),
       head("Help article", faq.title));
-    if (faq.slideDeck) {
-      app.append(renderFullSlideDeck(faq.slideDeck));
+    // V24: Pages CMS may materialise an empty slideDeck object on every FAQ.
+    // Only the original full picking guide uses numbered legacy slides.
+    if (faq.id === "complete-picking-guide") {
+      const deck = faq.slideDeck || {};
+      const first = deck.first, last = deck.last;
+      const valid = Number.isInteger(first) && Number.isInteger(last) &&
+        first >= 1 && last >= first && last <= 42 &&
+        (deck.skip === undefined || (Array.isArray(deck.skip) && deck.skip.every(Number.isInteger))) &&
+        Array.from({length: last - first + 1}, (_, i) => first + i).some(i => !(deck.skip || []).includes(i));
+      app.append(renderFullSlideDeck(valid ? deck : {first:1, last:42, skip:[2]}));
       app.append(append(n("div", "after-content"), homeLink()));
       return;
     }

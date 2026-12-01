@@ -46,6 +46,13 @@ if(!errors.length){
   if(g.slide?.faqId&&!faqIDs.has(g.slide.faqId))fail('Guide '+g.id+' references missing supporting FAQ '+g.slide.faqId);
  }
  for(const f of faqs){
+   // V24: only the full guide can use numbered legacy slides.
+   if(f.id==='complete-picking-guide'){
+    const d=f.slideDeck;
+    if(!d || !Number.isInteger(d.first) || !Number.isInteger(d.last) || d.first<1 || d.last<d.first || d.last>42 || (d.skip!==undefined && (!Array.isArray(d.skip) || !d.skip.every(Number.isInteger))) || !Array.from({length:d.last-d.first+1},(_,i)=>d.first+i).some(i=>!(d.skip||[]).includes(i)))
+     fail('Full picking guide has invalid slide numbering: '+f.id);
+   }
+
    (f.relatedGuides||[]).forEach(id=>{if(!videoIDs.has(id))fail('FAQ '+f.id+' links to missing video '+id)});
    if(!Array.isArray(f.blocks) && !f.slideDeck && f.blocks !== undefined)fail('FAQ '+f.id+' blocks must be an array');
    for(const b of (Array.isArray(f.blocks) ? f.blocks : [])){

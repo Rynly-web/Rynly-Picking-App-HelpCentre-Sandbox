@@ -2,6 +2,34 @@
 # Connect to https://app.pagescms.org after pushing this file to GitHub.
 # All paths target the existing GitHub Pages project repository.
 actions:
+  - name: restore-uat-history
+    label: Restore earlier UAT save
+    workflow: pages-cms-restore-history.yml
+    ref: current
+    cancelable: false
+    confirm:
+      title: Restore an earlier saved content version?
+      message: Restores the entire selected CMS section in UAT only. Other editors' changes in that section may be undone. A backup branch is created first. Media files and code are not restored.
+      button: Restore earlier save
+    fields:
+      - name: section
+        label: Content section to restore
+        type: select
+        required: true
+        options:
+          - { label: Help centre articles (all FAQs), value: faqs }
+          - { label: Guided videos, value: guides }
+          - { label: Support contacts and Rynly email, value: support }
+          - { label: Homepage and search settings, value: site }
+          - { label: FAQ section headings and order, value: sections }
+      - name: revision
+        label: Earlier GitHub commit ID (optional - blank undoes the latest change to this section)
+        type: text
+      - name: confirm_history
+        label: I understand this restores the whole selected section and may undo other editors' changes.
+        type: checkbox
+        required: true
+        default: false
   - name: publish-production
     label: Publish to production
     workflow: pages-cms-publish-production.yml
