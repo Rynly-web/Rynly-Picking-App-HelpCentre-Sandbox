@@ -105,6 +105,7 @@
             "cancelling-order-by-marketplace"
           ],
           "supportLink": true,
+          "iconColour": "orange-accent",
           "icon": "x-circle",
           "searchTerms": [
             "cancel an order",
