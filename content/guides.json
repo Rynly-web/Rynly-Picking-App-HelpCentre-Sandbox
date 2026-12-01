@@ -282,7 +282,7 @@
         "new-order-alerts",
         "find-signed-in-account"
       ],
-      "iconColour": "teal-100",
+      "iconColour": "teal-700",
       "icon": "alert",
       "topics": [],
       "searchTerms": [
