@@ -440,7 +440,7 @@
         "cancel-order",
         "batch-picking-faq"
       ],
-      "iconColour": "teal-200",
+      "iconColour": "teal-700",
       "icon": "refresh",
       "topics": [
         "Marketplace-specific substitution processes",
