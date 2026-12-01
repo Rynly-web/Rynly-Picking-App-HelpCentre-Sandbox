@@ -19,7 +19,7 @@
         "find-signed-in-account",
         "identify-order"
       ],
-      "iconColour": "teal-100",
+      "iconColour": "teal-800",
       "icon": "device",
       "topics": [
         "Logging in and getting started",
