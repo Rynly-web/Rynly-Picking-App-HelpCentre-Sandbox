@@ -106,6 +106,21 @@
       throw new Error('Invalid CMS list: ' + name);
     }
     const supportSettings = content.support && !Array.isArray(content.support) ? content.support : {};
+    // V27: one grouped FAQ file in CMS; flatten in memory to preserve all existing routes.
+    const faqFile = content.faqs;
+    if (faqFile?.faqLayout === 'grouped-v27' || Array.isArray(faqFile?.groups)) {
+      if (faqFile.groups !== undefined && !Array.isArray(faqFile.groups)) throw Error('Invalid FAQ groups');
+      if (faqFile.items !== undefined && !Array.isArray(faqFile.items)) throw Error('Invalid ungrouped FAQs');
+      const items = [], sections = [];
+      for (const group of faqFile.groups || []) {
+        const {articles = [], ...section} = group;
+        if (!Array.isArray(articles)) throw Error('Invalid group articles');
+        items.push(...articles);
+        sections.push({...section, ids: articles.map(a => a.id || a.autoId)});
+      }
+      items.push(...(faqFile.items || []));
+      content.faqs = {items}; content.sections = {items:sections};
+    }
     for (const name of ['faqs','guides','support','sections']) content[name] = records(content[name],name);
     // V20: Old human-readable IDs are preserved; new CMS records have a locked UUID.
     function resolveLockedId(entry) {
@@ -178,7 +193,7 @@
     window.RYNLY_FAQ_SECTIONS = sections;
     // Source files use a predictable version; the individual content JSON files
     // revalidate on each load, so an editor doesn't have to change version numbers.
-    await loadScript('assets/js/app.js?v=26');
+    await loadScript('assets/js/app.js?v=27');
     await loadScript('assets/js/search.js?v=22');
   } catch(error) {
     fail(error);

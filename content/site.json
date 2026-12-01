@@ -9,7 +9,14 @@
     "guidesTitle": "Guided videos",
     "guidesSubtitle": "Build confidence using the picking app",
     "faqTitle": "Find an answer",
-    "faqSubtitle": "FAQs and managing issues"
+    "faqSubtitle": "FAQs and managing issues",
+    "cardOrder": [
+      "support",
+      "guides",
+      "faq"
+    ],
+    "toolbarTitle": "Help Centre",
+    "searchPlaceholder": "Search help, guides and issues"
   },
   "searchTermsHome": [
     "start",

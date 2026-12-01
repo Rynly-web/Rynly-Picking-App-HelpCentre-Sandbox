@@ -17,11 +17,10 @@ actions:
         type: select
         required: true
         options:
-          - { label: Help centre articles (all FAQs), value: faqs }
+          - { label: Help centre articles and sections (all FAQs), value: faqs }
           - { label: Guided videos, value: guides }
           - { label: Support contacts and Rynly email, value: support }
           - { label: Homepage and search settings, value: site }
-          - { label: FAQ section headings and order, value: sections }
       - name: revision
         label: Earlier GitHub commit ID (optional - blank undoes the latest change to this section)
         type: text
@@ -349,13 +348,17 @@ content:
       - name: iconColour
         label: Icon colour
         type: select
-        description: Rynly brand colours only. Automatic uses the standard colour; lighter icons receive a dark tile for contrast.
+        description: Brand palette only. Automatic uses the recommended treatment; icon and tile contrast adapt together.
         options:
           values:
           - name: ''
             label: Automatic (recommended)
           - name: orange
-            label: Orange (#FF663E)
+            label: Orange icon on teal
+          - name: orange-accent
+            label: White icon on teal — orange outline
+          - name: orange-outline
+            label: Teal icon on warm white — orange outline
           - name: teal-100
             label: Teal 100 (#D7E4E6)
           - name: teal-200
@@ -530,13 +533,17 @@ content:
     - name: iconColour
       label: Icon colour
       type: select
-      description: Rynly brand colours only. Automatic uses the standard colour; lighter icons receive a dark tile for contrast.
+      description: Brand palette only. Automatic uses the recommended treatment; icon and tile contrast adapt together.
       options:
         values:
         - name: ''
           label: Automatic (recommended)
         - name: orange
-          label: Orange (#FF663E)
+          label: Orange icon on teal
+        - name: orange-accent
+          label: White icon on teal — orange outline
+        - name: orange-outline
+          label: Teal icon on warm white — orange outline
         - name: teal-100
           label: Teal 100 (#D7E4E6)
         - name: teal-200
@@ -592,98 +599,177 @@ content:
     create: false
     delete: false
   fields:
-  - name: items
-    label: FAQ articles
+  - name: faqLayout
+    label: FAQ layout version
+    type: string
+    hidden: true
+    readonly: true
+  - name: groups
+    label: FAQ sections
     type: object
-    description: Expand a titled item to update it. The collapsed header shows its current visibility status.
+    description: Expand a section to edit its articles. Drag sections or articles to reorder. Turning a section off hides all its articles. Deleting a section also deletes its articles; hide it instead if unsure.
     list:
       collapsible:
         collapsed: true
-        summary: '{fields.title}  ·  Visible on site: {fields.published}'
+        summary: '{fields.title} · Visible on site: {fields.published}'
     fields:
     - name: published
       label: Visible on the Help Centre
       type: boolean
-      description: Turn off to remove this item from the public website. Hidden content remains in GitHub and can be
-        restored.
     - name: title
-      label: Question shown on the website
+      label: Section heading
       type: string
       required: true
-    - name: id
-      label: Existing faq ID (locked)
-      type: string
-      hidden: true
-      readonly: true
-      description: Existing IDs are protected. For a new item, use the automatically generated ID below.
-    - name: autoId
-      label: Automatically generated ID (locked)
-      type: uuid
-      hidden: true
-      description: Generated for new items and cannot be edited. Existing entries continue using their original ID.
-      options:
-        editable: false
-        generate: false
-    - name: blocks
-      label: Article content — add and reorder blocks
-      type: block
+    - name: articles
+      label: Articles in this section
+      type: object
+      description: Expand a titled item to update it. The collapsed header shows its current visibility status.
       list:
         collapsible:
           collapsed: true
-      blockKey: type
-      blocks:
-      - name: paragraph
-        label: Text / instructions
+          summary: '{fields.title}  ·  Visible on site: {fields.published}'
+      fields: &v27_article_fields
+      - name: published
+        label: Visible on the Help Centre
+        type: boolean
+        description: Turn off to remove this item from the public website. Hidden content remains in GitHub and can be
+          restored.
+      - name: title
+        label: Question shown on the website
+        type: string
+        required: true
+      - name: id
+        label: Existing faq ID (locked)
+        type: string
+        hidden: true
+        readonly: true
+        description: Existing IDs are protected. For a new item, use the automatically generated ID below.
+      - name: autoId
+        label: Automatically generated ID (locked)
+        type: uuid
+        hidden: true
+        description: Generated for new items and cannot be edited. Existing entries continue using their original ID.
+        options:
+          editable: false
+          generate: false
+      - name: blocks
+        label: Article content — add and reorder blocks
+        type: block
+        list:
+          collapsible:
+            collapsed: true
+        blockKey: type
+        blocks:
+        - name: paragraph
+          label: Text / instructions
+          fields:
+          - name: text
+            label: Paragraph text
+            type: text
+        - name: heading
+          label: Subheading
+          fields:
+          - name: text
+            label: Heading text
+            type: string
+        - name: list
+          label: Bullet list
+          fields:
+          - name: items
+            label: Bullet points
+            type: string
+            list: true
+        - name: notice
+          label: Important note
+          fields:
+          - name: title
+            label: Note heading
+            type: string
+          - name: text
+            label: Note text
+            type: text
+        - name: image
+          label: Image / PDF / reused screenshot
+          fields:
+          - name: textAbove
+            label: Text above material (optional)
+            type: text
+          - name: src
+            label: Image (optional)
+            type: image
+            description: Choose one source per block. An uploaded image takes priority over a PDF or reused screenshot.
+            options:
+              media: faq-images
+          - name: pdfSrc
+            label: Or PDF file (optional)
+            type: file
+            description: Leave empty when using an image. PDF opens in a separate tab.
+            options:
+              media: attachments
+              extensions:
+              - pdf
+          - name: faqId
+            label: Or reuse screenshot from FAQ
+            type: select
+            description: Choose the first directly uploaded screenshot from another FAQ. Leave blank when an image or PDF is selected.
+            options:
+              values:
+              - name: ''
+                label: None
+              - *id001
+              - *id002
+              - *id003
+              - *id004
+              - *id005
+              - *id006
+              - *id007
+              - *id008
+              - *id009
+              - *id010
+              - *id011
+              - *id012
+          - name: alt
+            label: Accessibility description (screen readers, optional)
+            type: string
+          - name: textBelow
+            label: Text below material (optional)
+            type: text
+          - name: bullets
+            label: Bullet points below material (optional)
+            type: string
+            list: true
+        - name: link
+          label: External website link
+          fields:
+          - name: label
+            label: Link text
+            type: string
+          - name: url
+            label: HTTPS URL
+            type: string
+        description: Add blocks in reading order. Drag to move them. Use Image / PDF / reused screenshot for supporting material.
+      - name: slide
+        label: Legacy supporting material (retained for older saves)
+        type: object
+        hidden: true
+        readonly: true
         fields:
-        - name: text
-          label: Paragraph text
-          type: text
-      - name: heading
-        label: Subheading
-        fields:
-        - name: text
-          label: Heading text
-          type: string
-      - name: list
-        label: Bullet list
-        fields:
-        - name: items
-          label: Bullet points
-          type: string
-          list: true
-      - name: notice
-        label: Important note
-        fields:
-        - name: title
-          label: Note heading
-          type: string
-        - name: text
-          label: Note text
-          type: text
-      - name: image
-        label: Image / PDF / reused screenshot
-        fields:
-        - name: textAbove
-          label: Text above material (optional)
-          type: text
         - name: src
-          label: Image (optional)
-          type: image
-          description: Choose one source per block. An uploaded image takes priority over a PDF or reused screenshot.
-          options:
-            media: faq-images
-        - name: pdfSrc
-          label: Or PDF file (optional)
+          label: Slide image or PDF
           type: file
-          description: Leave empty when using an image. PDF opens in a separate tab.
+          description: Only add an extra resource if needed. Leave empty if the article blocks already contain the screenshots.
           options:
             media: attachments
             extensions:
+            - png
+            - jpg
+            - jpeg
+            - webp
             - pdf
         - name: faqId
-          label: Or reuse screenshot from FAQ
+          label: Reuse screenshot from FAQ
           type: select
-          description: Choose the first directly uploaded screenshot from another FAQ. Leave blank when an image or PDF is selected.
+          description: Choose an existing FAQ screenshot instead of uploading the same file twice.
           options:
             values:
             - name: ''
@@ -701,184 +787,161 @@ content:
             - *id011
             - *id012
         - name: alt
-          label: Accessibility description (screen readers, optional)
+          label: Accessibility description (optional)
           type: string
+        - name: textAbove
+          label: Text above supporting material (optional)
+          type: text
         - name: textBelow
-          label: Text below material (optional)
+          label: Text below supporting material (optional)
           type: text
         - name: bullets
-          label: Bullet points below material (optional)
+          label: Bullet points below supporting material (optional)
           type: string
           list: true
-      - name: link
-        label: External website link
-        fields:
-        - name: label
-          label: Link text
-          type: string
-        - name: url
-          label: HTTPS URL
-          type: string
-      description: Add blocks in reading order. Drag to move them. Use Image / PDF / reused screenshot for supporting material.
-    - name: slide
-      label: Legacy supporting material (retained for older saves)
-      type: object
-      hidden: true
-      readonly: true
-      fields:
-      - name: src
-        label: Slide image or PDF
-        type: file
-        description: Only add an extra resource if needed. Leave empty if the article blocks already contain the screenshots.
-        options:
-          media: attachments
-          extensions:
-          - png
-          - jpg
-          - jpeg
-          - webp
-          - pdf
-      - name: faqId
-        label: Reuse screenshot from FAQ
+      - name: relatedVideosIntro
+        label: Text above related videos (optional)
+        type: text
+      - name: relatedGuides
+        label: Related guided videos
         type: select
-        description: Choose an existing FAQ screenshot instead of uploading the same file twice.
+        description: Choose the video pages linked beneath this FAQ.
+        options:
+          values:
+          - name: logging-in-getting-started
+            label: "Logging in & getting started"
+          - name: picking-completing-an-order
+            label: "How to Pick an Order (guide group)"
+          - name: 8b537e1b-0535-47fc-81dd-cee3136d9ba2
+            label: "Accept and Pick an Order"
+          - name: 0145c28d-5f7d-4c2a-b0e0-523de240d9c2
+            label: "Picking Items with Multiple Quantities"
+          - name: d3955e4d-0f2e-4de3-8be1-7b3c589679bd
+            label: "How to Substitute an Item"
+          - name: 6e079232-4fb8-4000-8d74-276b873c2c16
+            label: "How to Remove and Refund an Item"
+          - name: 4b9b118f-09ef-44d2-8913-8136d24efe5e
+            label: "Order Picking: Full Process"
+          - name: troubleshooting-common-issues
+            label: "Common issues (guide group)"
+          - name: new-order-alerts-video
+            label: "How to troubleshoot new order alerts"
+          - name: cancelling-order-by-marketplace
+            label: "How to cancel an order — by marketplace"
+          - name: missing-payments
+            label: "Missing payments"
+          - name: requesting-an-extra-courier
+            label: "Requesting an extra courier"
+          - name: batch-picking-bag-scanning
+            label: "Batch Picking (guide group)"
+          - name: 586886a0-3e05-49f2-9497-7a2a2f196efb
+            label: "How to Create a Batch"
+          - name: ce19bde8-da15-4fa5-83de-1354ff519aef
+            label: "How to Pick a Batch"
+          - name: 8a4283bd-131f-47d3-9862-923425a09072
+            label: "Batch Picking: Full Process"
+          - name: substitutions-deep-dive
+            label: "Substitutions (guide group)"
+          - name: 88111b27-42cf-483f-a753-08feba4091a1
+            label: "How to Substitute an Item"
+          - name: in-store-barcode-scanning
+            label: "In-store barcode scanning & packing an order"
+          - name: bag-scanning-video
+            label: "Bag scanning (previous link — unavailable)"
+          - name: batch-picking-video
+            label: "Batch picking (previous link — unavailable)"
+          multiple: true
+      - name: relatedVideosOutro
+        label: Text below related videos (optional)
+        type: text
+      - name: supportLink
+        label: Show link to contact support
+        type: boolean
+      - name: iconColour
+        label: Icon colour
+        type: select
+        description: Brand palette only. Automatic uses the recommended treatment; icon and tile contrast adapt together.
         options:
           values:
           - name: ''
-            label: None
-          - *id001
-          - *id002
-          - *id003
-          - *id004
-          - *id005
-          - *id006
-          - *id007
-          - *id008
-          - *id009
-          - *id010
-          - *id011
-          - *id012
-      - name: alt
-        label: Accessibility description (optional)
-        type: string
-      - name: textAbove
-        label: Text above supporting material (optional)
-        type: text
-      - name: textBelow
-        label: Text below supporting material (optional)
-        type: text
-      - name: bullets
-        label: Bullet points below supporting material (optional)
+            label: Automatic (recommended)
+          - name: orange
+            label: Orange icon on teal
+          - name: orange-accent
+            label: White icon on teal — orange outline
+          - name: orange-outline
+            label: Teal icon on warm white — orange outline
+          - name: teal-100
+            label: Teal 100 (#D7E4E6)
+          - name: teal-200
+            label: Teal 200 (#B7D2D7)
+          - name: teal-300
+            label: Teal 300 (#729FA6)
+          - name: teal-500
+            label: Teal 500 (#357680)
+          - name: teal-700
+            label: Teal 700 (#285960)
+          - name: teal-800
+            label: Teal 800 (#1D4146)
+          - name: teal-900
+            label: Teal 900 (#13292D)
+          - name: white
+            label: White (#F9F4ED)
+          - name: black
+            label: Black (#1C1919)
+      - name: icon
+        label: FAQ icon (advanced)
+        type: select
+        options:
+          values:
+          - tag
+          - x-circle
+          - layers
+          - scan
+          - clock
+          - credit-card
+          - power
+          - bell
+          - user
+          - truck
+          - book
+          - headset
+          - help
+      - name: searchTerms
+        label: Advanced — search synonyms
         type: string
         list: true
-    - name: relatedVideosIntro
-      label: Text above related videos (optional)
-      type: text
-    - name: relatedGuides
-      label: Related guided videos
-      type: select
-      description: Choose the video pages linked beneath this FAQ.
-      options:
-        values:
-        - name: logging-in-getting-started
-          label: Logging in & getting started
-        - name: picking-completing-an-order
-          label: Pick an order
-        - name: new-order-alerts-video
-          label: How to troubleshoot new order alerts
-        - name: cancelling-order-by-marketplace
-          label: How to cancel an order — by marketplace
-        - name: missing-payments
-          label: Missing payments
-        - name: requesting-an-extra-courier
-          label: Requesting an extra courier
-        - name: bag-scanning-video
-          label: Bag scanning
-        - name: batch-picking-video
-          label: Batch picking
-        - name: substitutions-deep-dive
-          label: Substitutions
-        - name: in-store-barcode-scanning
-          label: In-store barcode scanning & packing an order
-        multiple: true
-    - name: relatedVideosOutro
-      label: Text below related videos (optional)
-      type: text
-    - name: supportLink
-      label: Show link to contact support
-      type: boolean
-    - name: iconColour
-      label: Icon colour
-      type: select
-      description: Rynly brand colours only. Automatic uses the standard colour; lighter icons receive a dark tile for contrast.
-      options:
-        values:
-        - name: ''
-          label: Automatic (recommended)
-        - name: orange
-          label: Orange (#FF663E)
-        - name: teal-100
-          label: Teal 100 (#D7E4E6)
-        - name: teal-200
-          label: Teal 200 (#B7D2D7)
-        - name: teal-300
-          label: Teal 300 (#729FA6)
-        - name: teal-500
-          label: Teal 500 (#357680)
-        - name: teal-700
-          label: Teal 700 (#285960)
-        - name: teal-800
-          label: Teal 800 (#1D4146)
-        - name: teal-900
-          label: Teal 900 (#13292D)
-        - name: white
-          label: White (#F9F4ED)
-        - name: black
-          label: Black (#1C1919)
-    - name: icon
-      label: FAQ icon (advanced)
-      type: select
-      options:
-        values:
-        - tag
-        - x-circle
-        - layers
-        - scan
-        - clock
-        - credit-card
-        - power
-        - bell
-        - user
-        - truck
-        - book
-        - headset
-        - help
-    - name: searchTerms
-      label: Advanced — search synonyms
-      type: string
-      list: true
-      description: 'Optional hidden alternative phrases (for example: clousure, close store).'
-    - name: category
-      label: Previous category — read only
-      type: string
-      readonly: true
-      hidden: true
-    - name: slideDeck
-      label: Full guide slide numbering — read only
-      type: object
-      readonly: true
-      hidden: true
-      fields:
-      - name: first
-        label: First slide
-        type: number
-      - name: last
-        label: Last slide
-        type: number
-      - name: skip
-        label: Skipped slide numbers
-        type: number
-        list: true
+        description: 'Optional hidden alternative phrases (for example: clousure, close store).'
+      - name: category
+        label: Previous category — read only
+        type: string
+        readonly: true
+        hidden: true
+      - name: slideDeck
+        label: Full guide slide numbering — read only
+        type: object
+        readonly: true
+        hidden: true
+        fields:
+        - name: first
+          label: First slide
+          type: number
+        - name: last
+          label: Last slide
+          type: number
+        - name: skip
+          label: Skipped slide numbers
+          type: number
+          list: true
+  - name: items
+    label: Ungrouped articles (More questions)
+    type: object
+    description: Articles without a section appear under More questions. Add new articles inside the appropriate section where possible.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.title} · Visible on site: {fields.published}'
+    fields: *v27_article_fields
 - name: support
   label: Support contacts & Rynly email
   type: file
@@ -979,16 +1042,54 @@ content:
     label: Home cards
     type: object
     fields:
+    - name: cardOrder
+      label: Homepage card order
+      type: select
+      description: Drag the three cards to reorder them. Missing cards are appended automatically. Guided videos visibility remains controlled separately.
+      list:
+        max: 3
+      options:
+        values:
+        - { name: support, label: Contact support }
+        - { name: guides, label: Guided videos }
+        - { name: faq, label: Find an answer / FAQs }
+    - name: toolbarTitle
+      label: Toolbar title
+      type: string
+      description: Short heading shown beside the Rynly logo. Keep it short on mobile.
+    - name: searchPlaceholder
+      label: Search field placeholder
+      type: string
+      description: Optional text displayed before a search is entered.
+    - name: contactIcon
+      label: Contact support icon shape
+      type: select
+      description: Leave blank to keep the standard icon.
+      options:
+        values:
+        - {name: '', label: Automatic}
+        - {name: headset, label: Headset}
+        - {name: phone, label: Phone}
+        - {name: book, label: Book}
+        - {name: play, label: Play}
+        - {name: help, label: Question mark}
+        - {name: file, label: Document}
+        - {name: list, label: List}
+        - {name: bag, label: Bag}
     - name: contactIconColour
       label: Contact support icon colour
       type: select
-      description: Rynly brand colours only. Automatic uses the standard colour; lighter icons receive a dark tile for contrast.
+      description: Brand palette only. Automatic uses the recommended treatment; icon and tile contrast adapt together.
       options:
         values:
         - name: ''
           label: Automatic (recommended)
         - name: orange
-          label: Orange (#FF663E)
+          label: Orange icon on teal
+        - name: orange-accent
+          label: White icon on teal — orange outline
+        - name: orange-outline
+          label: Teal icon on warm white — orange outline
         - name: teal-100
           label: Teal 100 (#D7E4E6)
         - name: teal-200
@@ -1017,16 +1118,35 @@ content:
       label: Show Guided videos section
       type: boolean
       description: Disable to hide the Guided videos homepage card, video pages and video search results. UAT and production can have different values.
+    - name: guidesIcon
+      label: Guided videos icon shape
+      type: select
+      description: Leave blank to keep the standard icon.
+      options:
+        values:
+        - {name: '', label: Automatic}
+        - {name: headset, label: Headset}
+        - {name: phone, label: Phone}
+        - {name: book, label: Book}
+        - {name: play, label: Play}
+        - {name: help, label: Question mark}
+        - {name: file, label: Document}
+        - {name: list, label: List}
+        - {name: bag, label: Bag}
     - name: guidesIconColour
       label: Guided videos icon colour
       type: select
-      description: Rynly brand colours only. Automatic uses the standard colour; lighter icons receive a dark tile for contrast.
+      description: Brand palette only. Automatic uses the recommended treatment; icon and tile contrast adapt together.
       options:
         values:
         - name: ''
           label: Automatic (recommended)
         - name: orange
-          label: Orange (#FF663E)
+          label: Orange icon on teal
+        - name: orange-accent
+          label: White icon on teal — orange outline
+        - name: orange-outline
+          label: Teal icon on warm white — orange outline
         - name: teal-100
           label: Teal 100 (#D7E4E6)
         - name: teal-200
@@ -1051,16 +1171,35 @@ content:
     - name: guidesSubtitle
       label: Videos subtitle
       type: string
+    - name: faqIcon
+      label: Find an answer icon shape
+      type: select
+      description: Leave blank to keep the standard icon.
+      options:
+        values:
+        - {name: '', label: Automatic}
+        - {name: headset, label: Headset}
+        - {name: phone, label: Phone}
+        - {name: book, label: Book}
+        - {name: play, label: Play}
+        - {name: help, label: Question mark}
+        - {name: file, label: Document}
+        - {name: list, label: List}
+        - {name: bag, label: Bag}
     - name: faqIconColour
       label: FAQ homepage icon colour
       type: select
-      description: Rynly brand colours only. Automatic uses the standard colour; lighter icons receive a dark tile for contrast.
+      description: Brand palette only. Automatic uses the recommended treatment; icon and tile contrast adapt together.
       options:
         values:
         - name: ''
           label: Automatic (recommended)
         - name: orange
-          label: Orange (#FF663E)
+          label: Orange icon on teal
+        - name: orange-accent
+          label: White icon on teal — orange outline
+        - name: orange-outline
+          label: Teal icon on warm white — orange outline
         - name: teal-100
           label: Teal 100 (#D7E4E6)
         - name: teal-200
@@ -1101,40 +1240,6 @@ content:
     label: Advanced — FAQ index search phrases
     type: string
     list: true
-- name: faq-sections
-  label: FAQ section headings and order
-  type: file
-  path: content/sections.json
-  format: json
-  operations:
-    create: false
-    delete: false
-  fields:
-  - name: items
-    label: FAQ sections
-    type: object
-    description: Expand a titled item to update it. The collapsed header shows its current visibility status.
-    list:
-      collapsible:
-        collapsed: true
-        summary: '{fields.title}  ·  Visible on site: {fields.published}'
-    fields:
-    - name: published
-      label: Visible on the Help Centre
-      type: boolean
-      description: Turn off to hide this section and its questions (except questions also in another visible section).
-        This is not a privacy control.
-    - name: title
-      label: FAQ group heading
-      type: string
-      required: true
-    - name: ids
-      label: FAQs included in this group
-      type: select
-      description: Arrange FAQ IDs in order. New FAQs not in any section appear under More questions.
-      options:
-        values: *id013
-        multiple: true
 settings:
   hide: true
   content:

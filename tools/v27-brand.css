@@ -1,0 +1,48 @@
+/* V27 — neutral white reading canvas (requested), brand warm white as accent.
+   Uses the existing V26 colour tokens; no new dependencies or layout routes. */
+:root {
+  --background: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-muted: #F9F4ED;
+  --line: #B7D2D7;
+  --text: #13292D;
+  --muted: #285960;
+  --link: #285960;
+  --focus: #357680;
+}
+html, body, .site-shell, .main-content { background: var(--background); }
+.site-header, .search-region { background: var(--teal-800); }
+.search-form { border: 1px solid var(--teal-200); }
+.site-footer { background: var(--brand-white); border-color: var(--line); }
+.feature-list, .row-list, .prose-card, .media-card, .support-card, .full-slide-item {
+  border-color: var(--teal-200);
+}
+.feature-card + .feature-card, .row-link + .row-link { border-top-color: var(--teal-200); }
+.feature-title, .row-title { color: var(--teal-900); }
+.feature-subtitle, .row-description { color: var(--teal-700); }
+/* Regular outlined icons: stronger tile boundaries and warm-white glyph option. */
+.feature-card .feature-icon[data-icon-colour], .row-link .row-icon[data-icon-colour] {
+  border: 1px solid var(--icon-border, var(--teal-300));
+  border-radius: 8px;
+  color: var(--icon-ink, var(--teal-700));
+  background: var(--icon-tile, #FFFFFF);
+}
+/* Orange accents need not use a near-black tile. White glyph on teal has
+   strong contrast; orange remains a border/accent rather than button fill. */
+[data-icon-colour="orange-accent"] { --icon-ink: #F9F4ED; --icon-tile: #285960; --icon-border: #FF663E; }
+[data-icon-colour="orange-outline"] { --icon-ink: #1D4146; --icon-tile: #F9F4ED; --icon-border: #FF663E; }
+[data-icon-colour="orange"] { --icon-ink: #FF663E; --icon-tile: #1D4146; --icon-border: #357680; }
+[data-icon-colour="teal-100"] { --icon-ink: #D7E4E6; --icon-tile: #285960; --icon-border: #357680; }
+[data-icon-colour="teal-200"] { --icon-ink: #B7D2D7; --icon-tile: #285960; --icon-border: #357680; }
+[data-icon-colour="teal-300"] { --icon-ink: #729FA6; --icon-tile: #13292D; --icon-border: #357680; }
+[data-icon-colour="teal-500"] { --icon-ink: #357680; --icon-tile: #FFFFFF; --icon-border: #729FA6; }
+[data-icon-colour="teal-700"] { --icon-ink: #285960; --icon-tile: #FFFFFF; --icon-border: #729FA6; }
+[data-icon-colour="teal-800"] { --icon-ink: #1D4146; --icon-tile: #FFFFFF; --icon-border: #729FA6; }
+[data-icon-colour="teal-900"] { --icon-ink: #13292D; --icon-tile: #F9F4ED; --icon-border: #729FA6; }
+[data-icon-colour="white"] { --icon-ink: #F9F4ED; --icon-tile: #357680; --icon-border: #285960; }
+[data-icon-colour="black"] { --icon-ink: #1C1919; --icon-tile: #FFFFFF; --icon-border: #729FA6; }
+[data-icon-colour="orange-accent"], [data-icon-colour="orange-outline"] { border-width: 2px !important; }
+/* Retain all touch targets, responsive dimensions and existing interactions. */
+@media (hover: hover) { .feature-card:hover, .row-link:hover { background: var(--brand-white); } }
+.feature-card:active, .row-link:active { background: var(--teal-100); }
+.site-header .site-title { white-space: normal; text-align: right; line-height: 1.15; overflow-wrap: anywhere; }

@@ -22,6 +22,8 @@
   const videosById = new Map();
   data.guides.forEach(guide => {
     if (Array.isArray(guide.videos)) {
+      // Keep old links to a guide when it becomes a video group.
+      videosById.set(guide.id, {video:guide, parent:null, route:"guides/" + guide.id});
       guide.videos.forEach(video => videosById.set(video.id, {
         video, parent: guide, route: "guides/" + guide.id + "/" + video.id
       }));
@@ -87,7 +89,7 @@
   }
   function rowList() { return n("div", "row-list"); }
   // V26 brand icon palette: only named, allowlisted brand colours are applied.
-  const brandIconColours = new Set(["orange", "teal-100", "teal-200", "teal-300", "teal-500", "teal-700", "teal-800", "teal-900", "white", "black"]);
+  const brandIconColours = new Set(["orange", "orange-accent", "orange-outline", "teal-100", "teal-200", "teal-300", "teal-500", "teal-700", "teal-800", "teal-900", "white", "black"]);
   function iconTile(className, icon, colour, fallback, size = "") {
     const tile = n("span", className);
     tile.dataset.iconColour = brandIconColours.has(colour) ? colour : fallback;
@@ -126,10 +128,17 @@
       ...(guidesVisible ? [{route:"guides",style:"feature-guides",icon:"book",title:site.home?.guidesTitle || "Guided videos",desc:site.home?.guidesSubtitle || "Build confidence using the picking app"}] : []),
       {route:"faq",style:"feature-faq",icon:"help",title:site.home?.faqTitle || "Help centre and FAQs",desc:site.home?.faqSubtitle || "Answers and managing issues"}
     ];
-    features.forEach(item => {
+    // V27: use the saved card order, ignore duplicates/unknown keys, append missing cards.
+    const requested = Array.isArray(site.home?.cardOrder) ? site.home.cardOrder : [];
+    const ordered = [...new Set([...requested, "support", "guides", "faq"])].map(key => features.find(f => f.route === key)).filter(Boolean);
+    const allowedHomeIcons = new Set(["headset", "phone", "book", "play", "help", "file", "list", "bag"]);
+    ordered.forEach(item => {
+      const key = item.route === "support" ? "contact" : item.route;
+      const shape = site.home?.[key + "Icon"];
+      if (allowedHomeIcons.has(shape)) item.icon = shape;
       const card = a(item.route, "feature-card " + item.style);
       append(card,
-        iconTile("feature-icon", item.icon, site.home?.[item.route === "support" ? "contactIconColour" : item.route === "guides" ? "guidesIconColour" : "faqIconColour"], item.route === "support" ? "orange" : "teal-700", "large"),
+        iconTile("feature-icon", item.icon, site.home?.[item.route === "support" ? "contactIconColour" : item.route === "guides" ? "guidesIconColour" : "faqIconColour"], item.route === "support" ? "orange-accent" : "white", "large"),
         append(n("span", "feature-copy"), n("span", "feature-title", item.title), n("span", "feature-subtitle", item.desc)),
         svg("chevron-right", "feature-arrow")
       );
@@ -874,6 +883,12 @@
       app.focus({preventScroll:true});
     }
   }
+  const toolbarTitle = cleanText(site.home?.toolbarTitle);
+  const toolbar = document.querySelector(".site-title");
+  if (toolbar && toolbarTitle) toolbar.textContent = toolbarTitle;
+  const search = document.getElementById("site-search");
+  const placeholder = cleanText(site.home?.searchPlaceholder);
+  if (search && placeholder) search.placeholder = placeholder;
   installFooterExit();
   window.addEventListener("hashchange",route);
   window.addEventListener("pageshow", event => {

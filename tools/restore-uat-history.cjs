@@ -3,6 +3,7 @@
 // Restore a single allowlisted JSON file from the main branch's history.
 // Called only inside an isolated GitHub Actions checkout. Never targets prod.
 const fs=require('node:fs');
+const {convert,grouped}=require('./faq-layout.cjs');
 const {execFileSync}=require('node:child_process');
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:16*1024*1024}).trim();
 const files={faqs:'content/faqs.json',guides:'content/guides.json',support:'content/support.json',site:'content/site.json',sections:'content/sections.json'};
@@ -12,6 +13,7 @@ if(process.env.GITHUB_REPOSITORY!=='Rynly-web/Rynly-Picking-App-HelpCentre-Sandb
 if(p.source!=='pages-cms'||p.action?.name!=='restore-uat-history'||r.owner?.toLowerCase()!=='rynly-web'||r.repo?.toLowerCase()!=='rynly-picking-app-helpcentre-sandbox'||!['main','refs/heads/main'].includes(r.ref)|| (r.workflowRef && !['main','refs/heads/main'].includes(r.workflowRef)))throw Error('Incorrect action context');
 if(i.confirm_history!==true&&i.confirm_history!=='true')throw Error('Confirmation required');
 if(!Object.hasOwn(files,i.section))throw Error('Choose a content section');
+if(i.section==='sections')throw Error('FAQ sections are now restored together with Help centre articles');
 const file=files[i.section];
 const head=git('rev-parse','HEAD');
 if(r.sha!==head || head!==git('rev-parse','origin/main'))throw Error('UAT changed. Refresh CMS and review before retrying.');
@@ -26,13 +28,19 @@ if(revision){
  if(!latest)throw Error('No saved version found');
  revision=git('rev-parse','--verify',latest+'^1');
 }
-const raw=git('show',revision+':'+file)+'\n';
-const before=JSON.parse(fs.readFileSync(file,'utf8')), restored=JSON.parse(raw);
+let raw=git('show',revision+':'+file)+'\n';
+const before=JSON.parse(fs.readFileSync(file,'utf8'));
+let restored=JSON.parse(raw);
+if(i.section==='faqs'&&grouped(before)){
+ const oldSections=JSON.parse(git('show',revision+':content/sections.json'));
+ restored=convert(restored,oldSections);
+ raw=JSON.stringify(restored,null,2)+'\n';
+}
 if(!restored||typeof restored!=='object'||Array.isArray(restored))throw Error('Old/incompatible content format; choose a more recent version.');
-if(i.section!=='site'&&!Array.isArray(restored.items))throw Error('Old/incompatible content list; choose a more recent version.');
+if(i.section!=='site'&&i.section!=='faqs'&&!Array.isArray(restored.items))throw Error('Old/incompatible content list; choose a more recent version.');
 if(i.section==='site'&&(!restored.home||typeof restored.home!=='object'))throw Error('Missing homepage settings');
 // Fail closed when old snapshots omit current root configuration keys.
-for(const key of Object.keys(before))if(!Object.hasOwn(restored,key))throw Error('Older schema missing '+key+'; choose a compatible revision.');
+for(const key of Object.keys(before))if(!(i.section==='faqs'&&['items','groups'].includes(key))&&!Object.hasOwn(restored,key))throw Error('Older schema missing '+key+'; choose a compatible revision.');
 // Check known local image references (including legacy FAQ fallback), so an
 // earlier save cannot restore a reference to a missing uploaded image.
 function checkMedia(obj){

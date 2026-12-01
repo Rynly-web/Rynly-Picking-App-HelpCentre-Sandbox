@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Restore published CMS content only; preserve video drafts, source code and media uploads.
 const fs = require('node:fs');
+const {convert,grouped}=require('./faq-layout.cjs');
 const path = require('node:path');
 const prod = process.argv[2];
 if (!prod) throw Error('Usage: node tools/restore-uat-content.cjs /path/to/production');
@@ -12,7 +13,7 @@ const prodSite = parse(prod,'site');
 // UAT video work and its presentation controls should remain unchanged.
 if (!uatSite.home || !prodSite.home) throw Error('Missing home settings');
 prodSite.home.showGuides = uatSite.home.showGuides;
-for (const key of ['guidesTitle','guidesSubtitle','guidesIconColour']) {
+for (const key of ['guidesTitle','guidesSubtitle','guidesIconColour','guidesIcon']) {
   if (Object.hasOwn(uatSite.home,key)) prodSite.home[key]=uatSite.home[key];
 }
 if (Object.hasOwn(uatSite,'searchTermsGuides')) prodSite.searchTermsGuides=uatSite.searchTermsGuides;
@@ -20,8 +21,9 @@ if (Object.hasOwn(uatSite,'searchTermsGuides')) prodSite.searchTermsGuides=uatSi
 if (Object.hasOwn(uatSite,'videoPlaybackGuidance')) prodSite.videoPlaybackGuidance=uatSite.videoPlaybackGuidance;
 const replacements={site:prodSite};
 for (const name of ['faqs','sections','support']) {
-  const data=parse(prod,name);
-  if (!data || !Array.isArray(data.items)) throw Error('Production CMS content invalid: '+name);
+  let data=parse(prod,name);
+  if(name==='faqs'&&grouped(parse(root,'faqs'))) data=convert(data,parse(prod,'sections'));
+  if (!data || (!(name==='faqs'&&grouped(data))&&!Array.isArray(data.items))) throw Error('Production CMS content invalid: '+name);
   replacements[name]=data;
 }
 for(const [name,data] of Object.entries(replacements)) write(name,data);

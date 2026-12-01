@@ -9,7 +9,9 @@ const list=(value,name)=>{
  if(value&&typeof value==='object'&&Array.isArray(value.items))return value.items;
  throw Error('Invalid CMS list '+name+': expected {"items": [...]}');
 };
-const [faqs,guides,support,sections]=['faqs','guides','support','sections'].map(name=>list(read(name),name));
+const {flatten}=require('./faq-layout.cjs');
+const {faqs,sections}=flatten(read('faqs'),read('sections'));
+const [guides,support]=['guides','support'].map(name=>list(read(name),name));
 const site=read('site');
 // V20: Support auto-generated, non-editable UUIDs for newly created CMS items.
 function resolveLockedId(item){
@@ -53,7 +55,7 @@ if(!errors.length){
      fail('Full picking guide has invalid slide numbering: '+f.id);
    }
 
-   (f.relatedGuides||[]).forEach(id=>{if(!videoIDs.has(id))fail('FAQ '+f.id+' links to missing video '+id)});
+   (f.relatedGuides||[]).forEach(id=>{if(!videoIDs.has(id)&&!guideIDs.has(id))fail('FAQ '+f.id+' links to missing video '+id)});
    if(!Array.isArray(f.blocks) && !f.slideDeck && f.blocks !== undefined)fail('FAQ '+f.id+' blocks must be an array');
    for(const b of (Array.isArray(f.blocks) ? f.blocks : [])){
     if(!['paragraph','heading','notice','list','link','image'].includes(b.type))fail('FAQ '+f.id+' invalid block '+b.type);
