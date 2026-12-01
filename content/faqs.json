@@ -98,7 +98,7 @@
       "relatedGuides": [
         "cancelling-order-by-marketplace"
       ],
-      "supportLink": false,
+      "supportLink": true,
       "icon": "x-circle",
       "searchTerms": [
         "cancel an order",
