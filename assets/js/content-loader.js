@@ -26,7 +26,11 @@
   function normaliseFaq(faq) {
     faq.blocks = Array.isArray(faq.blocks) ? faq.blocks : [];
     faq.blocks.forEach(block => {
-      if (block?.type === 'image') block.src = assetPath(block.src);
+      // V26 unified FAQ media: normalise both image and PDF paths.
+      if (block?.type === 'image') {
+        block.src = assetPath(block.src);
+        block.pdfSrc = assetPath(block.pdfSrc);
+      }
     });
     if (faq.slide) faq.slide.src = assetPath(faq.slide.src);
     return faq;
@@ -174,7 +178,7 @@
     window.RYNLY_FAQ_SECTIONS = sections;
     // Source files use a predictable version; the individual content JSON files
     // revalidate on each load, so an editor doesn't have to change version numbers.
-    await loadScript('assets/js/app.js?v=24');
+    await loadScript('assets/js/app.js?v=26');
     await loadScript('assets/js/search.js?v=22');
   } catch(error) {
     fail(error);

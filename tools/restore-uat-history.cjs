@@ -39,7 +39,7 @@ function checkMedia(obj){
  if(!obj||typeof obj!=='object')return;
  if(Array.isArray(obj)){obj.forEach(checkMedia);return;}
  for(const [k,v] of Object.entries(obj)){
-  if(['src','poster'].includes(k)&&typeof v==='string'&&v.trim()&&!/^https?:\/\//i.test(v)){
+  if(['src','poster','pdfSrc'].includes(k)&&typeof v==='string'&&v.trim()&&!/^https?:\/\//i.test(v)){
    const rel=v.trim().replace(/^\/+/, '').replace(/^Rynly-Picking-App-HelpCentre-Sandbox\//i,'');
    if(!/^(assets\/(images|uploads|pdf|videos)\/|images\/(FAQ|Picking)\/)/.test(rel)||rel.split('/').includes('..')||/[?#\\]/.test(rel))throw Error('Unexpected media reference: '+v);
    const base=rel.split('/').pop();

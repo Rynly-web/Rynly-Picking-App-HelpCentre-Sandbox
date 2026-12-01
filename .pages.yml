@@ -346,6 +346,34 @@ content:
           - *id011
           - *id012
           multiple: true
+      - name: iconColour
+        label: Icon colour
+        type: select
+        description: Rynly brand colours only. Automatic uses the standard colour; lighter icons receive a dark tile for contrast.
+        options:
+          values:
+          - name: ''
+            label: Automatic (recommended)
+          - name: orange
+            label: Orange (#FF663E)
+          - name: teal-100
+            label: Teal 100 (#D7E4E6)
+          - name: teal-200
+            label: Teal 200 (#B7D2D7)
+          - name: teal-300
+            label: Teal 300 (#729FA6)
+          - name: teal-500
+            label: Teal 500 (#357680)
+          - name: teal-700
+            label: Teal 700 (#285960)
+          - name: teal-800
+            label: Teal 800 (#1D4146)
+          - name: teal-900
+            label: Teal 900 (#13292D)
+          - name: white
+            label: White (#F9F4ED)
+          - name: black
+            label: Black (#1C1919)
       - name: icon
         label: Video icon (advanced)
         type: select
@@ -499,6 +527,34 @@ content:
       options:
         values: *id013
         multiple: true
+    - name: iconColour
+      label: Icon colour
+      type: select
+      description: Rynly brand colours only. Automatic uses the standard colour; lighter icons receive a dark tile for contrast.
+      options:
+        values:
+        - name: ''
+          label: Automatic (recommended)
+        - name: orange
+          label: Orange (#FF663E)
+        - name: teal-100
+          label: Teal 100 (#D7E4E6)
+        - name: teal-200
+          label: Teal 200 (#B7D2D7)
+        - name: teal-300
+          label: Teal 300 (#729FA6)
+        - name: teal-500
+          label: Teal 500 (#357680)
+        - name: teal-700
+          label: Teal 700 (#285960)
+        - name: teal-800
+          label: Teal 800 (#1D4146)
+        - name: teal-900
+          label: Teal 900 (#13292D)
+        - name: white
+          label: White (#F9F4ED)
+        - name: black
+          label: Black (#1C1919)
     - name: icon
       label: Guide icon (advanced)
       type: select
@@ -605,24 +661,53 @@ content:
           label: Note text
           type: text
       - name: image
-        label: Screenshot / image
+        label: Image / PDF / reused screenshot
         fields:
         - name: textAbove
-          label: Text above image (optional)
+          label: Text above material (optional)
           type: text
         - name: src
-          label: Image
+          label: Image (optional)
           type: image
+          description: Choose one source per block. An uploaded image takes priority over a PDF or reused screenshot.
           options:
             media: faq-images
+        - name: pdfSrc
+          label: Or PDF file (optional)
+          type: file
+          description: Leave empty when using an image. PDF opens in a separate tab.
+          options:
+            media: attachments
+            extensions:
+            - pdf
+        - name: faqId
+          label: Or reuse screenshot from FAQ
+          type: select
+          description: Choose the first directly uploaded screenshot from another FAQ. Leave blank when an image or PDF is selected.
+          options:
+            values:
+            - name: ''
+              label: None
+            - *id001
+            - *id002
+            - *id003
+            - *id004
+            - *id005
+            - *id006
+            - *id007
+            - *id008
+            - *id009
+            - *id010
+            - *id011
+            - *id012
         - name: alt
           label: Accessibility description (screen readers, optional)
           type: string
         - name: textBelow
-          label: Text below image (optional)
+          label: Text below material (optional)
           type: text
         - name: bullets
-          label: Bullet points below image (optional)
+          label: Bullet points below material (optional)
           type: string
           list: true
       - name: link
@@ -634,10 +719,12 @@ content:
         - name: url
           label: HTTPS URL
           type: string
-      description: Add blocks in reading order. Drag to move them. Use a screenshot block for an image with optional instructions.
+      description: Add blocks in reading order. Drag to move them. Use Image / PDF / reused screenshot for supporting material.
     - name: slide
-      label: Additional supporting material (optional)
+      label: Legacy supporting material (retained for older saves)
       type: object
+      hidden: true
+      readonly: true
       fields:
       - name: src
         label: Slide image or PDF
@@ -720,6 +807,34 @@ content:
     - name: supportLink
       label: Show link to contact support
       type: boolean
+    - name: iconColour
+      label: Icon colour
+      type: select
+      description: Rynly brand colours only. Automatic uses the standard colour; lighter icons receive a dark tile for contrast.
+      options:
+        values:
+        - name: ''
+          label: Automatic (recommended)
+        - name: orange
+          label: Orange (#FF663E)
+        - name: teal-100
+          label: Teal 100 (#D7E4E6)
+        - name: teal-200
+          label: Teal 200 (#B7D2D7)
+        - name: teal-300
+          label: Teal 300 (#729FA6)
+        - name: teal-500
+          label: Teal 500 (#357680)
+        - name: teal-700
+          label: Teal 700 (#285960)
+        - name: teal-800
+          label: Teal 800 (#1D4146)
+        - name: teal-900
+          label: Teal 900 (#13292D)
+        - name: white
+          label: White (#F9F4ED)
+        - name: black
+          label: Black (#1C1919)
     - name: icon
       label: FAQ icon (advanced)
       type: select
@@ -843,6 +958,7 @@ content:
   - name: operationalReminderText
     label: Operational reminder text
     type: text
+# V26 brand and FAQ media
 - name: site
   label: Homepage & search settings
   type: file
@@ -863,6 +979,34 @@ content:
     label: Home cards
     type: object
     fields:
+    - name: contactIconColour
+      label: Contact support icon colour
+      type: select
+      description: Rynly brand colours only. Automatic uses the standard colour; lighter icons receive a dark tile for contrast.
+      options:
+        values:
+        - name: ''
+          label: Automatic (recommended)
+        - name: orange
+          label: Orange (#FF663E)
+        - name: teal-100
+          label: Teal 100 (#D7E4E6)
+        - name: teal-200
+          label: Teal 200 (#B7D2D7)
+        - name: teal-300
+          label: Teal 300 (#729FA6)
+        - name: teal-500
+          label: Teal 500 (#357680)
+        - name: teal-700
+          label: Teal 700 (#285960)
+        - name: teal-800
+          label: Teal 800 (#1D4146)
+        - name: teal-900
+          label: Teal 900 (#13292D)
+        - name: white
+          label: White (#F9F4ED)
+        - name: black
+          label: Black (#1C1919)
     - name: contactTitle
       label: Contact support heading
       type: string
@@ -873,12 +1017,68 @@ content:
       label: Show Guided videos section
       type: boolean
       description: Disable to hide the Guided videos homepage card, video pages and video search results. UAT and production can have different values.
+    - name: guidesIconColour
+      label: Guided videos icon colour
+      type: select
+      description: Rynly brand colours only. Automatic uses the standard colour; lighter icons receive a dark tile for contrast.
+      options:
+        values:
+        - name: ''
+          label: Automatic (recommended)
+        - name: orange
+          label: Orange (#FF663E)
+        - name: teal-100
+          label: Teal 100 (#D7E4E6)
+        - name: teal-200
+          label: Teal 200 (#B7D2D7)
+        - name: teal-300
+          label: Teal 300 (#729FA6)
+        - name: teal-500
+          label: Teal 500 (#357680)
+        - name: teal-700
+          label: Teal 700 (#285960)
+        - name: teal-800
+          label: Teal 800 (#1D4146)
+        - name: teal-900
+          label: Teal 900 (#13292D)
+        - name: white
+          label: White (#F9F4ED)
+        - name: black
+          label: Black (#1C1919)
     - name: guidesTitle
       label: Videos heading
       type: string
     - name: guidesSubtitle
       label: Videos subtitle
       type: string
+    - name: faqIconColour
+      label: FAQ homepage icon colour
+      type: select
+      description: Rynly brand colours only. Automatic uses the standard colour; lighter icons receive a dark tile for contrast.
+      options:
+        values:
+        - name: ''
+          label: Automatic (recommended)
+        - name: orange
+          label: Orange (#FF663E)
+        - name: teal-100
+          label: Teal 100 (#D7E4E6)
+        - name: teal-200
+          label: Teal 200 (#B7D2D7)
+        - name: teal-300
+          label: Teal 300 (#729FA6)
+        - name: teal-500
+          label: Teal 500 (#357680)
+        - name: teal-700
+          label: Teal 700 (#285960)
+        - name: teal-800
+          label: Teal 800 (#1D4146)
+        - name: teal-900
+          label: Teal 900 (#13292D)
+        - name: white
+          label: White (#F9F4ED)
+        - name: black
+          label: Black (#1C1919)
     - name: faqTitle
       label: FAQ heading
       type: string

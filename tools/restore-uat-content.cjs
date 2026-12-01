@@ -12,7 +12,7 @@ const prodSite = parse(prod,'site');
 // UAT video work and its presentation controls should remain unchanged.
 if (!uatSite.home || !prodSite.home) throw Error('Missing home settings');
 prodSite.home.showGuides = uatSite.home.showGuides;
-for (const key of ['guidesTitle','guidesSubtitle']) {
+for (const key of ['guidesTitle','guidesSubtitle','guidesIconColour']) {
   if (Object.hasOwn(uatSite.home,key)) prodSite.home[key]=uatSite.home[key];
 }
 if (Object.hasOwn(uatSite,'searchTermsGuides')) prodSite.searchTermsGuides=uatSite.searchTermsGuides;

@@ -86,12 +86,20 @@
     return box;
   }
   function rowList() { return n("div", "row-list"); }
-  function row(route, title, desc, icon, meta) {
+  // V26 brand icon palette: only named, allowlisted brand colours are applied.
+  const brandIconColours = new Set(["orange", "teal-100", "teal-200", "teal-300", "teal-500", "teal-700", "teal-800", "teal-900", "white", "black"]);
+  function iconTile(className, icon, colour, fallback, size = "") {
+    const tile = n("span", className);
+    tile.dataset.iconColour = brandIconColours.has(colour) ? colour : fallback;
+    tile.append(svg(icon, size));
+    return tile;
+  }
+  function row(route, title, desc, icon, meta, colour) {
     const link = a(route, "row-link");
     const copy = append(n("span", "row-copy"), n("span", "row-title", title));
     if (desc) copy.append(n("span", "row-description", desc));
     if (meta) copy.append(n("span", "row-meta", meta));
-    if (icon) append(link, append(n("span", "row-icon"), svg(icon)));
+    if (icon) append(link, iconTile("row-icon", icon, colour, "teal-700"));
     append(link, copy, svg("chevron-right", "row-chevron"));
     return link;
   }
@@ -121,7 +129,7 @@
     features.forEach(item => {
       const card = a(item.route, "feature-card " + item.style);
       append(card,
-        append(n("span", "feature-icon"), svg(item.icon, "large")),
+        iconTile("feature-icon", item.icon, site.home?.[item.route === "support" ? "contactIconColour" : item.route === "guides" ? "guidesIconColour" : "faqIconColour"], item.route === "support" ? "orange" : "teal-700", "large"),
         append(n("span", "feature-copy"), n("span", "feature-title", item.title), n("span", "feature-subtitle", item.desc)),
         svg("chevron-right", "feature-arrow")
       );
@@ -218,7 +226,7 @@
     append(app, back("", "Help Centre"), head(null, site.home?.guidesTitle || "Guided videos"));
     const list = rowList();
     data.guides.forEach(guide => {
-      list.append(row("guides/" + guide.id, guide.title, guide.description, guide.icon));
+      list.append(row("guides/" + guide.id, guide.title, guide.description, guide.icon, null, guide.iconColour));
     });
     append(app, list, append(n("div", "after-content"), homeLink()));
   }
@@ -476,7 +484,7 @@
     const media = isFaq ? item.slide : slideSource ? item.slide
       : chosenFaqId ? item.slide : legacyPdfSource ? item.pdf : item.slide;
     const relatedFaq = faqId ? byId(data.faqs, faqId) : null;
-    const imageBlocks = relatedFaq?.blocks?.filter(block => block.type === "image") || [];
+    const imageBlocks = relatedFaq?.blocks?.filter(block => block.type === "image" && typeof block.src === "string" && /\.(png|jpe?g|webp)$/i.test(block.src)) || [];
     const imageIndex = Number.isInteger(settings.supportingFaqImageIndex)
       ? settings.supportingFaqImageIndex : 0;
     const referencedImage = imageBlocks[imageIndex];
@@ -555,7 +563,7 @@
       const list = rowList();
       guide.videos.forEach(video => list.append(row(
         "guides/" + guide.id + "/" + video.id, video.title, video.description,
-        video.icon || guide.icon
+        video.icon || guide.icon, null, video.iconColour || guide.iconColour
       )));
       append(app, list, append(n("div", "after-content"), homeLink()));
       return;
@@ -610,7 +618,7 @@
       faqs.forEach(faq => {
         if (shown.has(faq.id)) return;
         shown.add(faq.id);
-        list.append(row("faq/" + faq.id, faq.title, null, faq.icon || "help"));
+        list.append(row("faq/" + faq.id, faq.title, null, faq.icon || "help", null, faq.iconColour));
       });
       section.append(list);
       app.append(section);
@@ -621,7 +629,7 @@
       const section = n("section", "faq-group");
       section.append(n("h2", "faq-group-title", "More questions"));
       const list = rowList();
-      ungrouped.forEach(faq => list.append(row("faq/" + faq.id, faq.title, null, faq.icon || "help")));
+      ungrouped.forEach(faq => list.append(row("faq/" + faq.id, faq.title, null, faq.icon || "help", null, faq.iconColour)));
       section.append(list);
       app.append(section);
     }
@@ -679,6 +687,20 @@
         return wrapper;
       }
       case "image": {
+        // V26: one reorderable block; direct image > PDF > reused screenshot.
+        const source = cleanText(block.src);
+        const pdfSource = cleanText(block.pdfSrc);
+        if ((!source && (pdfSource || cleanText(block.faqId))) || mediaUrl(source, "pdf")) {
+          const resource = slideMedia({slide: {...block, src: source || pdfSource}}, true);
+          if (resource) return resource;
+          const unavailable = n("div", "faq-image-block");
+          mediaText(unavailable, block.textAbove);
+          unavailable.append(n("p", "figure-placeholder", "Supporting material unavailable"));
+          mediaText(unavailable, block.textBelow);
+          mediaBullets(unavailable, block.bullets);
+          return unavailable;
+        }
+        if (!source) return null;
         const group = n("div", "faq-image-block");
         const figure = n("figure", "figure");
         mediaText(group, block.textAbove);
@@ -687,6 +709,7 @@
         image.loading = "lazy";
         image.decoding = "async";
         const sources = faqImageCandidates(block.src);
+        if (!sources.length && mediaUrl(source, "slide-image")) sources.push(mediaUrl(source, "slide-image"));
         let candidateIndex = 0;
         image.addEventListener("load", () => {
           const match = image.currentSrc.match(/\/([^/]+\.(?:png|jpe?g|webp))$/i);

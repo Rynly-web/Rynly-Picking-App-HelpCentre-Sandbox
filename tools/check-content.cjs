@@ -31,7 +31,7 @@ if(!errors.length){
  const faqIDs=ids(faqs,'FAQ'), guideIDs=ids(guides,'Guide');
  ids(support,'Support');
  for(const [name,items] of [['guides',guides],['faqs',faqs],['support',support],['sections',sections]])for(const item of items){if(item.published!==undefined && typeof item.published!=='boolean')fail(name+' published must be true/false: '+(item.id||item.title||item.name));}
- const videos=guides.flatMap(g=>Array.isArray(g.videos)?g.videos:[g]);
+ const videos=guides.flatMap(g=>Array.isArray(g.videos)&&g.videos.length?g.videos:[g]);
  const videoIDs=ids(videos,'Video');
  const media=(ref,pathLabel)=>{
   if(!ref || typeof ref!=='string')return;
@@ -57,7 +57,13 @@ if(!errors.length){
    if(!Array.isArray(f.blocks) && !f.slideDeck && f.blocks !== undefined)fail('FAQ '+f.id+' blocks must be an array');
    for(const b of (Array.isArray(f.blocks) ? f.blocks : [])){
     if(!['paragraph','heading','notice','list','link','image'].includes(b.type))fail('FAQ '+f.id+' invalid block '+b.type);
-    if(b.type==='image')media(b.src,'Image '+f.id);
+    // V26 FAQ media options: preserve existing image paths and support optional PDF/reuse.
+    if(b.type==='image') {
+      media(b.src,'Image '+f.id); media(b.pdfSrc,'FAQ PDF '+f.id);
+      if(b.faqId&&!faqIDs.has(b.faqId))warn('FAQ '+f.id+' references a missing supporting FAQ '+b.faqId);
+      if(b.pdfSrc&&!/\.pdf(?:#page=\d+)?$/i.test(b.pdfSrc))fail('FAQ '+f.id+' PDF field must reference a PDF');
+      if([b.src,b.pdfSrc,b.faqId].filter(x=>typeof x==='string'&&x.trim()).length>1)warn('FAQ '+f.id+' media block has multiple sources; image takes priority, then PDF, then reuse');
+    }
     if(b.type==='link'&&b.url&&!b.url.startsWith('https://'))fail('FAQ '+f.id+' external URL must use https');
    }
    media(f.slide?.src,'Slide '+f.id);
@@ -74,6 +80,6 @@ if(!errors.length){
 }
 for(const w of warnings)console.log('WARN '+w);
 for(const e of errors)console.error('ERROR '+e);
-console.log(`Checked ${faqs.length} FAQs, ${guides.length} guide rows, ${guides.flatMap(g=>g.videos||[g]).length} video pages, ${support.length} support contacts.`);
+console.log(`Checked ${faqs.length} FAQs, ${guides.length} guide rows, ${guides.flatMap(g=>Array.isArray(g.videos)&&g.videos.length?g.videos:[g]).length} video pages, ${support.length} support contacts.`);
 if(errors.length){console.error(errors.length+' content issue(s) found');process.exit(1)}
 console.log('CMS content validation passed.');
