@@ -1,28 +1,39 @@
 {
   "items": [
     {
+      "published": true,
       "title": "How do I identify which marketplace an order came from?",
+      "id": "identify-order",
+      "autoId": "b750da39-48e0-43a4-85ea-ec38c622335c",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "The order channel is shown on the Rynly Picking App home screen. Check whether the order is from Just Eat, Uber Eats, Deliveroo or Chop Chop before taking further action."
+          "text": "The order channel is shown on the Rynly Picking App home screen. Check whether the order is from Just Eat, Uber Eats, Deliveroo or Chop Chop before taking further action.",
+          "type": "paragraph"
         },
         {
-          "type": "paragraph",
-          "text": "This matters because substitutions, extra-driver requests and other order actions can work differently for each channel."
+          "text": "This matters because substitutions, extra-driver requests and other order actions can work differently for each channel.",
+          "type": "paragraph"
         },
         {
-          "type": "image",
-          "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ1.png",
-          "alt": "Order identifiers on the Rynly picking app home screen"
+          "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/identify-order-marketplace-pda.png",
+          "alt": "Order identifiers on the Rynly picking app home screen",
+          "bullets": [
+            "A – Marketplace. Look at the top right of the order card to see whether the order is from Just Eat, Uber Eats, Deliveroo or Chop Chop.",
+            "B – Order ID. Use this code to identify the order.",
+            "C – Time since the order came in. This shows how long ago the order was created.",
+            "D – Items to pick. This shows the total number of items and the number of different products in brackets. The icons tell you if the order contains alcohol or perishable goods."
+          ],
+          "type": "image"
         }
       ],
+      "slide": {
+        "bullets": []
+      },
       "relatedGuides": [
         "logging-in-getting-started",
         "picking-completing-an-order"
       ],
       "supportLink": false,
-      "published": true,
       "icon": "tag",
       "searchTerms": [
         "which marketplace",
@@ -33,32 +44,40 @@
         "just eat order",
         "order channel"
       ],
-      "id": "identify-order",
-      "category": "order-management"
+      "category": "order-management",
+      "slideDeck": {
+        "skip": []
+      }
     },
     {
+      "published": true,
       "title": "How can I cancel an order?",
+      "id": "cancel-order",
+      "autoId": "47bed063-e2d5-4068-83e1-fd141169b71c",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Cancellation steps vary by marketplace and order state. Follow the current approved procedure for the channel shown on the order."
+          "text": "Cancellation steps vary by marketplace and order state. Follow the current approved procedure for the channel shown on the order.",
+          "type": "paragraph"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ9.png",
-          "alt": "Original Rynly instructions for cancelling an order"
+          "alt": "Original Rynly instructions for cancelling an order",
+          "bullets": [],
+          "type": "image"
         },
         {
-          "type": "notice",
           "title": "Need assistance?",
-          "text": "Use Contact support to find the relevant marketplace support line. Do not assume the same cancellation workflow applies to every channel."
+          "text": "Use Contact support to find the relevant marketplace support line. Do not assume the same cancellation workflow applies to every channel.",
+          "type": "notice"
         }
       ],
+      "slide": {
+        "bullets": []
+      },
       "relatedGuides": [
         "cancelling-order-by-marketplace"
       ],
       "supportLink": false,
-      "published": true,
       "icon": "x-circle",
       "searchTerms": [
         "cancel an order",
@@ -69,42 +88,53 @@
         "how to cancel",
         "order cancellation"
       ],
-      "id": "cancel-order",
-      "category": "order-management"
+      "category": "order-management",
+      "slideDeck": {
+        "skip": []
+      }
     },
     {
+      "published": true,
       "title": "How can I batch pick multiple orders?",
+      "id": "batch-picking-faq",
+      "autoId": "1900ca21-38a2-4992-b216-b64c4373731c",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Batch picking lets eligible orders be picked together. Select the first order - Accept Order. Accept additional orders after to batch pick multiple orders and select Add to Batch for each additional order.\n"
+          "text": "Batch picking lets eligible orders be picked together. Select the first order - Accept Order. Accept additional orders after to batch pick multiple orders and select Add to Batch for each additional order.\n",
+          "type": "paragraph"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/vertical-copy-of-rynly-guide-the-rynly-picking-app-v24-071026pptx.png",
-          "alt": "Batch picking instructions - slide 1"
+          "alt": "Batch picking instructions - slide 1",
+          "bullets": [],
+          "type": "image"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/vertical-copy-of-rynly-guide-the-rynly-picking-app-v24-071026pptx-1.png",
-          "alt": "Batch picking instructions - slide 2"
+          "alt": "Batch picking instructions - slide 2",
+          "bullets": [],
+          "type": "image"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/vertical-copy-of-rynly-guide-the-rynly-picking-app-v24-071026pptx.jpg",
-          "alt": "Batch picking instructions - slide 3"
+          "alt": "Batch picking instructions - slide 3",
+          "bullets": [],
+          "type": "image"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/vertical-copy-of-rynly-guide-the-rynly-picking-app-v24-071026pptx-4.png",
-          "alt": "Batch picking instructions - slide 4"
+          "alt": "Batch picking instructions - slide 4",
+          "bullets": [],
+          "type": "image"
         }
       ],
+      "slide": {
+        "bullets": []
+      },
       "relatedGuides": [
         "batch-picking-video"
       ],
       "supportLink": false,
-      "published": true,
       "icon": "layers",
       "searchTerms": [
         "pick two orders",
@@ -114,38 +144,47 @@
         "batch tab",
         "picking together"
       ],
-      "id": "batch-picking-faq",
-      "category": "substitutions-scanning"
+      "category": "substitutions-scanning",
+      "slideDeck": {
+        "skip": []
+      }
     },
     {
+      "published": true,
       "title": "How do I use pick scan / pack scan?",
+      "id": "pick-scan-pack-scan",
+      "autoId": "798fce6d-90db-4ba6-a0c7-2f873cb46caf",
       "blocks": [
         {
-          "type": "notice",
           "title": "Selected stores only",
-          "text": "This functionality only applies to stores where pick scan / pack scan has been enabled."
+          "text": "This functionality only applies to stores where pick scan / pack scan has been enabled.",
+          "type": "notice"
         },
         {
-          "type": "paragraph",
-          "text": "The original Help Centre explains this process through the following slides. Restore and review the latest versions before production release."
+          "text": "The original Help Centre explains this process through the following slides. Restore and review the latest versions before production release.",
+          "type": "paragraph"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ6.png",
-          "alt": "Pick scan pack scan instructions - slide 1"
+          "alt": "Pick scan pack scan instructions - slide 1",
+          "bullets": [],
+          "type": "image"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ7.png",
-          "alt": "Pick scan pack scan instructions - slide 2"
+          "alt": "Pick scan pack scan instructions - slide 2",
+          "bullets": [],
+          "type": "image"
         }
       ],
+      "slide": {
+        "bullets": []
+      },
       "relatedGuides": [
         "bag-scanning-video",
         "in-store-barcode-scanning"
       ],
       "supportLink": false,
-      "published": true,
       "icon": "scan",
       "searchTerms": [
         "bag scan",
@@ -155,32 +194,40 @@
         "scan a bag",
         "packing barcode"
       ],
-      "id": "pick-scan-pack-scan",
-      "category": "substitutions-scanning"
+      "category": "substitutions-scanning",
+      "slideDeck": {
+        "skip": []
+      }
     },
     {
+      "published": true,
       "title": "How do I clear an old or stuck order?",
+      "id": "stuck-order",
+      "autoId": "78452d3e-d1f8-4d88-afbf-378b3a99a34b",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Select the affected order using the picking account assigned to it. Follow the on-screen guidance; all items should have an appropriate picked, unavailable or substituted state before the order is completed."
+          "text": "Select the affected order using the picking account assigned to it. Follow the on-screen guidance; all items should have an appropriate picked, unavailable or substituted state before the order is completed.",
+          "type": "paragraph"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ8.png",
-          "alt": "Original example of resolving a hanging order"
+          "alt": "Original example of resolving a hanging order",
+          "bullets": [],
+          "type": "image"
         },
         {
-          "type": "notice",
           "title": "If the order remains stuck",
-          "text": "Contact the relevant support team rather than repeatedly changing the order status without guidance."
+          "text": "Contact the relevant support team rather than repeatedly changing the order status without guidance.",
+          "type": "notice"
         }
       ],
+      "slide": {
+        "bullets": []
+      },
       "relatedGuides": [
         "picking-completing-an-order"
       ],
       "supportLink": false,
-      "published": true,
       "icon": "clock",
       "searchTerms": [
         "stuck order",
@@ -191,32 +238,40 @@
         "clear old order",
         "order not finishing"
       ],
-      "id": "stuck-order",
-      "category": "managing-issues"
+      "category": "managing-issues",
+      "slideDeck": {
+        "skip": []
+      }
     },
     {
+      "published": true,
       "title": "What should I do with a Chop Chop payment failure?",
+      "id": "chop-chop-payment-failure",
+      "autoId": "714bb071-21a9-4fc3-addd-9502ac0176c1",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Follow the payment-failure procedure for Chop Chop orders. The illustrated process from the previous Help Centre is reserved below."
+          "text": "Follow the payment-failure procedure for Chop Chop orders. The illustrated process from the previous Help Centre is reserved below.",
+          "type": "paragraph"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ18.png",
-          "alt": "Chop Chop payment failure instructions"
+          "alt": "Chop Chop payment failure instructions",
+          "bullets": [],
+          "type": "image"
         },
         {
-          "type": "notice",
           "title": "Procedure review required",
-          "text": "Confirm the current payment failure handling process with the responsible operational team before relying on this guide."
+          "text": "Confirm the current payment failure handling process with the responsible operational team before relying on this guide.",
+          "type": "notice"
         }
       ],
+      "slide": {
+        "bullets": []
+      },
       "relatedGuides": [
         "missing-payments"
       ],
       "supportLink": false,
-      "published": true,
       "icon": "credit-card",
       "searchTerms": [
         "chop chop payment error",
@@ -226,38 +281,47 @@
         "order not paid",
         "payment processing failure"
       ],
-      "id": "chop-chop-payment-failure",
-      "category": "managing-issues"
+      "category": "managing-issues",
+      "slideDeck": {
+        "skip": []
+      }
     },
     {
+      "published": true,
       "title": "How do I stop on-demand orders at my store?",
+      "id": "take-store-offline",
+      "autoId": "c96e96af-ab28-4772-9290-94150b52a120",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Follow your store's approved on-demand contingency procedure for the affected services."
+          "text": "Follow your store's approved on-demand contingency procedure for the affected services.",
+          "type": "paragraph"
         },
         {
-          "type": "link",
           "label": "Open Sainsbury's on-demand contingency procedure (requires access)",
-          "url": "https://jsainsbury.sharepoint.com/:w:/r/sites/DocCentre/Retail-Procedures/_layouts/15/Doc.aspx?sourcedoc=%7BE4D2EC1A-CB7B-45F6-A1DE-2C70D4E3E12A%7D&file=OnDemand_Contingency%20Procedure.docx&action=default&mobileredirect=true"
+          "url": "https://jsainsbury.sharepoint.com/:w:/r/sites/DocCentre/Retail-Procedures/_layouts/15/Doc.aspx?sourcedoc=%7BE4D2EC1A-CB7B-45F6-A1DE-2C70D4E3E12A%7D&file=OnDemand_Contingency%20Procedure.docx&action=default&mobileredirect=true",
+          "type": "link"
         },
         {
-          "type": "paragraph",
-          "text": "The previous Help Centre directs stores to the Just Eat and Deliveroo support lines where required, and to the JS Tech Service Desk for Chop Chop. For Uber Eats, it describes using the 'Take Store Offline' option in the Rynly app."
+          "text": "The previous Help Centre directs stores to the Just Eat and Deliveroo support lines where required, and to the JS Tech Service Desk for Chop Chop. For Uber Eats, it describes using the 'Take Store Offline' option in the Rynly app.",
+          "type": "paragraph"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ12.png",
-          "alt": "Uber Eats Take Store Offline menu"
+          "alt": "Uber Eats Take Store Offline menu",
+          "bullets": [],
+          "type": "image"
         },
         {
-          "type": "notice",
           "title": "Important",
-          "text": "The Rynly support team cannot take a store offline from on-demand orders. Contact the appropriate marketplace support line or follow the approved contingency procedure."
+          "text": "The Rynly support team cannot take a store offline from on-demand orders. Contact the appropriate marketplace support line or follow the approved contingency procedure.",
+          "type": "notice"
         }
       ],
+      "slide": {
+        "bullets": []
+      },
+      "relatedGuides": [],
       "supportLink": false,
-      "published": true,
       "icon": "power",
       "searchTerms": [
         "close",
@@ -285,41 +349,49 @@
         "online store closed",
         "on demand contingency"
       ],
-      "id": "take-store-offline",
-      "category": "managing-issues"
+      "category": "managing-issues",
+      "slideDeck": {
+        "skip": []
+      }
     },
     {
+      "published": true,
       "title": "How can I keep new-order alerts ringing?",
+      "id": "new-order-alerts",
+      "autoId": "94732d82-9339-468b-94ad-751eeeb9c7d5",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "The previous Help Centre recommends the following checks when device alerts are not ringing:"
+          "text": "The previous Help Centre recommends the following checks when device alerts are not ringing:",
+          "type": "paragraph"
         },
         {
-          "type": "list",
           "items": [
             "Check that both the handset and app volumes are set appropriately.",
             "Keep the Rynly app open or running as required by the device configuration.",
             "Do not force-close the app by swiping it away.",
             "Check that the 'Rynly Hub Alerts Enabled' indication appears as expected on the device."
-          ]
+          ],
+          "type": "list"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ2.png",
-          "alt": "Device alerts enabled example"
+          "alt": "Device alerts enabled example",
+          "bullets": [],
+          "type": "image"
         },
         {
-          "type": "notice",
           "title": "Still not receiving alerts?",
-          "text": "Report the device and store details to the JS Tech Service Desk using the Contact support page."
+          "text": "Report the device and store details to the JS Tech Service Desk using the Contact support page.",
+          "type": "notice"
         }
       ],
+      "slide": {
+        "bullets": []
+      },
       "relatedGuides": [
         "new-order-alerts-video"
       ],
       "supportLink": false,
-      "published": true,
       "icon": "bell",
       "searchTerms": [
         "new order not ringing",
@@ -330,27 +402,35 @@
         "no order notifications",
         "incoming order alerts"
       ],
-      "id": "new-order-alerts",
-      "category": "devices-alerts"
+      "category": "devices-alerts",
+      "slideDeck": {
+        "skip": []
+      }
     },
     {
+      "published": true,
       "title": "How can I see which account is signed in on a device?",
+      "id": "find-signed-in-account",
+      "autoId": "3ccca4d5-9847-448f-b70e-01b794bacb36",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Open the account or settings area of the Rynly Picking App to check which picker account is active on the device."
+          "text": "Open the account or settings area of the Rynly Picking App to check which picker account is active on the device.",
+          "type": "paragraph"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ10.png",
-          "alt": "Rynly account settings and signed-in user"
+          "alt": "Rynly account settings and signed-in user",
+          "bullets": [],
+          "type": "image"
         }
       ],
+      "slide": {
+        "bullets": []
+      },
       "relatedGuides": [
         "logging-in-getting-started"
       ],
       "supportLink": false,
-      "published": true,
       "icon": "user",
       "searchTerms": [
         "which account is logged in",
@@ -361,69 +441,78 @@
         "check active account",
         "user profile"
       ],
-      "id": "find-signed-in-account",
-      "category": "accounts-settings"
+      "category": "accounts-settings",
+      "slideDeck": {
+        "skip": []
+      }
     },
     {
+      "published": true,
       "title": "How do I request an extra driver for a large order?",
+      "id": "extra-driver",
+      "autoId": "1a59fc1a-d8ed-466f-a5f8-8e5592678c3a",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "The previous Help Centre states that the process differs by marketplace. Confirm the current policy before requesting additional courier capacity."
+          "text": "The previous Help Centre states that the process differs by marketplace. Confirm the current policy before requesting additional courier capacity.",
+          "type": "paragraph"
         },
         {
-          "type": "heading",
-          "text": "Just Eat"
+          "text": "Just Eat",
+          "type": "heading"
         },
         {
-          "type": "paragraph",
-          "text": "For large orders, an extra courier may be requested automatically, with Just Eat contacting the store. If a second courier does not arrive, contact Just Eat support."
+          "text": "For large orders, an extra courier may be requested automatically, with Just Eat contacting the store. If a second courier does not arrive, contact Just Eat support.",
+          "type": "paragraph"
         },
         {
-          "type": "heading",
-          "text": "Deliveroo"
+          "text": "Deliveroo",
+          "type": "heading"
         },
         {
-          "type": "paragraph",
-          "text": "Contact Deliveroo support for assistance."
+          "text": "Contact Deliveroo support for assistance.",
+          "type": "paragraph"
         },
         {
-          "type": "heading",
-          "text": "Uber Eats"
+          "text": "Uber Eats",
+          "type": "heading"
         },
         {
-          "type": "paragraph",
-          "text": "Follow the marketplace-specific workflow illustrated in the original guidance."
+          "text": "Follow the marketplace-specific workflow illustrated in the original guidance.",
+          "type": "paragraph"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ4.png",
-          "alt": "Uber Eats request-extra-driver guidance"
+          "alt": "Uber Eats request-extra-driver guidance",
+          "bullets": [],
+          "type": "image"
         },
         {
-          "type": "heading",
-          "text": "Chop Chop"
+          "text": "Chop Chop",
+          "type": "heading"
         },
         {
-          "type": "paragraph",
-          "text": "The old procedure describes requesting an additional driver after the original courier request becomes eligible. Verify the current trigger before using this process."
+          "text": "The old procedure describes requesting an additional driver after the original courier request becomes eligible. Verify the current trigger before using this process.",
+          "type": "paragraph"
         },
         {
-          "type": "image",
           "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ5.png",
-          "alt": "Chop Chop request-extra-driver guidance"
+          "alt": "Chop Chop request-extra-driver guidance",
+          "bullets": [],
+          "type": "image"
         },
         {
-          "type": "notice",
           "title": "Who should I call?",
-          "text": "Use Contact support to see the latest published partner numbers."
+          "text": "Use Contact support to see the latest published partner numbers.",
+          "type": "notice"
         }
       ],
+      "slide": {
+        "bullets": []
+      },
       "relatedGuides": [
         "requesting-an-extra-courier"
       ],
       "supportLink": false,
-      "published": true,
       "icon": "truck",
       "searchTerms": [
         "request more drivers",
@@ -433,13 +522,22 @@
         "large delivery",
         "another driver for order"
       ],
-      "id": "extra-driver",
-      "category": "delivery-support"
+      "category": "delivery-support",
+      "slideDeck": {
+        "skip": []
+      }
     },
     {
-      "title": "Full picking app guide (41 slides)",
-      "supportLink": false,
       "published": true,
+      "title": "Full picking app guide (41 slides)",
+      "id": "complete-picking-guide",
+      "autoId": "36f49587-d3d7-4ae9-8a5d-964c4dbaba31",
+      "blocks": [],
+      "slide": {
+        "bullets": []
+      },
+      "relatedGuides": [],
+      "supportLink": false,
       "icon": "book",
       "searchTerms": [
         "all slides",
@@ -450,7 +548,6 @@
         "long picking guide",
         "training slides"
       ],
-      "id": "complete-picking-guide",
       "category": "delivery-support",
       "slideDeck": {
         "first": 1,
@@ -458,28 +555,32 @@
         "skip": [
           2
         ]
-      },
-      "blocks": []
+      }
     },
     {
+      "published": true,
       "title": "How do I contact support?",
+      "id": "contact-support-faq",
+      "autoId": "3f6ce6c9-4bfa-4357-b410-4c0a34d0eb41",
       "blocks": [
         {
-          "type": "paragraph",
-          "text": "Choose the support team that matches your issue and marketplace. The Contact support page lists the numbers for Just Eat, Uber Eats, Deliveroo, Chop Chop and the JS Tech Service Desk."
+          "text": "Choose the support team that matches your issue and marketplace. The Contact support page lists the numbers for Just Eat, Uber Eats, Deliveroo, Chop Chop and the JS Tech Service Desk.",
+          "type": "paragraph"
         },
         {
-          "type": "notice",
           "title": "Extra drivers or store availability",
-          "text": "For these requests, contact the dedicated marketplace support line."
+          "text": "For these requests, contact the dedicated marketplace support line.",
+          "type": "notice"
         }
       ],
+      "slide": {
+        "bullets": []
+      },
       "relatedGuides": [
         "requesting-an-extra-courier",
         "cancelling-order-by-marketplace"
       ],
       "supportLink": true,
-      "published": true,
       "icon": "headset",
       "searchTerms": [
         "how to contact support",
@@ -489,8 +590,10 @@
         "technical support",
         "who do I call"
       ],
-      "id": "contact-support-faq",
-      "category": "delivery-support"
+      "category": "delivery-support",
+      "slideDeck": {
+        "skip": []
+      }
     }
   ]
 }
