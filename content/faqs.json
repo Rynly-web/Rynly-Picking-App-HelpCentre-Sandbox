@@ -214,6 +214,7 @@
             "in-store-barcode-scanning"
           ],
           "supportLink": false,
+          "iconColour": "orange-accent",
           "icon": "scan",
           "searchTerms": [
             "bag scan",
