@@ -2,6 +2,8 @@
   "videoInfoPlaceholder": "[Place any extra info here to be beside the training video]",
   "siteName": "Rynly Picking App Help Centre",
   "videoPlaybackGuidance": "We recommend turning on captions for additional guidance. If playback is blocked on your device, open the video directly.",
+  "youtubeCaptionsDefault": true,
+  "youtubeCaptionSize": "-1",
   "home": {
     "cardOrder": [
       "support",
@@ -54,7 +56,5 @@
     "help articles",
     "common problems",
     "support information"
-  ],
-  "youtubeCaptionsDefault": true,
-  "youtubeCaptionSize": "2"
+  ]
 }
