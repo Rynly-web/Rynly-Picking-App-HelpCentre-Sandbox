@@ -375,6 +375,7 @@
             "missing-payments"
           ],
           "supportLink": false,
+          "iconColour": "orange-outline",
           "icon": "credit-card",
           "searchTerms": [
             "chop chop payment error",
@@ -437,6 +438,7 @@
           },
           "relatedGuides": [],
           "supportLink": false,
+          "iconColour": "orange-outline",
           "icon": "power",
           "searchTerms": [
             "close",
@@ -542,6 +544,7 @@
             "new-order-alerts-video"
           ],
           "supportLink": true,
+          "iconColour": "orange-outline",
           "icon": "bell",
           "searchTerms": [
             "new order not ringing",
@@ -584,6 +587,7 @@
             "logging-in-getting-started"
           ],
           "supportLink": false,
+          "iconColour": "orange-outline",
           "icon": "user",
           "searchTerms": [
             "which account is logged in",
@@ -672,6 +676,7 @@
             "requesting-an-extra-courier"
           ],
           "supportLink": true,
+          "iconColour": "orange-outline",
           "icon": "truck",
           "searchTerms": [
             "request more drivers",
@@ -699,6 +704,7 @@
           },
           "relatedGuides": [],
           "supportLink": false,
+          "iconColour": "orange-outline",
           "icon": "book",
           "searchTerms": [
             "all slides",
@@ -742,6 +748,7 @@
             "cancelling-order-by-marketplace"
           ],
           "supportLink": true,
+          "iconColour": "orange-outline",
           "icon": "headset",
           "searchTerms": [
             "how to contact support",
