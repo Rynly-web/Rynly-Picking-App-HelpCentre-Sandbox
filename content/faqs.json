@@ -326,7 +326,7 @@
               "textAbove": "If an order is stuck, call the IT Service Desk (ITSD) on 0345 603 2638 and give them the order number.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/stuck-order-available-90-minutes.png",
               "alt": "Stuck order",
-              "textBelow": "An order is 'stuck' if it remains on the front screen app long after it has been collected and delivered or cancelled.",
+              "textBelow": "An order is 'stuck' if it remains on the app front screen long after it has been delivered or cancelled.",
               "bullets": [],
               "type": "image"
             }
