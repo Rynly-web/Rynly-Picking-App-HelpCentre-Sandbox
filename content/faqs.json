@@ -136,7 +136,7 @@
               "type": "heading"
             },
             {
-              "textAbove": "Open the first available order and tap Accept Order. Open the next order and tap Add to batch. Repeat for each order you want to add.",
+              "textAbove": "Open the first available order and tap 'Accept Order'. Open the next order and tap 'Add to batch'. Repeat for each order you want to add.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/01-add-to-batch.png",
               "alt": "Select batch picking",
               "bullets": [],
@@ -154,7 +154,7 @@
               "type": "heading"
             },
             {
-              "textAbove": "Tap Start Picking, or tap Add + start picking when you add the last order. Once you start picking, finish the batch before you accept or add any more orders.\n\nThe Batch tab shows items from all the orders together. Scan and pack the items as you go. To see items for one order, tap Filter and select the order number.",
+              "textAbove": "Tap 'Start Picking', or tap 'Add + start picking' when you add the last order. Once you start picking, finish the batch before you accept or add any more orders.\n\nThe Batch tab shows items from all the orders together. Scan and pack the items as you go. To see items for one order, tap 'Filter' and select the order number.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/03-batch-tab.png",
               "alt": "Batch and filter tabs",
               "bullets": [],
@@ -171,7 +171,7 @@
               "type": "heading"
             },
             {
-              "textAbove": "When Picking complete? appears, check the two tabs:\n- Picked shows the orders you’ve picked. Check them, then tap Confirm to complete them together.\n- Unavailable shows orders where every item was marked as unavailable. Tap Cancel order for each of those orders and follow the instructions on screen.",
+              "textAbove": "When Picking complete? appears, check the two tabs:\n- Picked shows the orders you’ve picked. Check them, then tap 'Confirm' to complete them together.\n- Unavailable shows orders where every item was marked as unavailable. Tap 'Cancel order' for each of those orders and follow the instructions on screen.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/05-review-picked.png",
               "alt": "Finished picking batches",
               "bullets": [],
