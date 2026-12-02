@@ -77,6 +77,9 @@
     "Please copy in ondemand@sainsburys.co.uk with an email directed to support@rynly.com."
   ],
   "operationalReminderTitle": "Operational reminder",
-  "operationalReminderText": "For more guidance on extra drivers refer to the relevant help article/video.\n\nTo take your store offline, follow the Sainsbury’s on-demand contingency procedure",
-  "operationalReminderBullets": []
+  "operationalReminderText": "",
+  "operationalReminderBullets": [
+    "For more guidance on extra drivers refer to the relevant help article/video.",
+    "To take your store offline, follow the Sainsbury’s on-demand contingency procedure."
+  ]
 }
