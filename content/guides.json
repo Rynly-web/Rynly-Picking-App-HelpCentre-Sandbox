@@ -141,7 +141,7 @@
         "pick-scan-pack-scan",
         "cancel-order"
       ],
-      "iconColour": "teal-200",
+      "iconColour": "teal-800",
       "icon": "bag",
       "topics": [
         "Accepting an order",
@@ -282,7 +282,7 @@
         "new-order-alerts",
         "find-signed-in-account"
       ],
-      "iconColour": "teal-700",
+      "iconColour": "teal-800",
       "icon": "alert",
       "topics": [],
       "searchTerms": [
@@ -315,7 +315,7 @@
         "extra-driver",
         "contact-support-faq"
       ],
-      "iconColour": "teal-200",
+      "iconColour": "teal-800",
       "icon": "truck",
       "topics": [
         "Chop Chop and Uber Eats extra-courier requests",
@@ -391,7 +391,7 @@
       "pdf": {},
       "slide": {},
       "relatedFaq": [],
-      "iconColour": "teal-500",
+      "iconColour": "teal-800",
       "icon": "layers",
       "topics": [],
       "searchTerms": [
@@ -440,7 +440,7 @@
         "cancel-order",
         "batch-picking-faq"
       ],
-      "iconColour": "teal-700",
+      "iconColour": "teal-800",
       "icon": "refresh",
       "topics": [
         "Marketplace-specific substitution processes",
@@ -476,7 +476,7 @@
         "pick-scan-pack-scan",
         "batch-picking-faq"
       ],
-      "iconColour": "teal-100",
+      "iconColour": "teal-800",
       "icon": "scan",
       "topics": [
         "Scanning item barcodes",
