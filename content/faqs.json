@@ -6,7 +6,7 @@
       "title": "Orders & picking",
       "articles": [
         {
-          "published": true,
+          "published": false,
           "title": "How do I identify which marketplace an order came from?",
           "id": "identify-order",
           "autoId": "b750da39-48e0-43a4-85ea-ec38c622335c",
@@ -309,7 +309,7 @@
       "title": "Managing issues",
       "articles": [
         {
-          "published": true,
+          "published": false,
           "title": "How do I clear an old or stuck order?",
           "id": "stuck-order",
           "autoId": "78452d3e-d1f8-4d88-afbf-378b3a99a34b",
@@ -354,24 +354,19 @@
         },
         {
           "published": true,
-          "title": "What should I do with a Chop Chop payment failure?",
+          "title": "What should I do if a Chop Chop payment fails?",
           "id": "chop-chop-payment-failure",
           "autoId": "714bb071-21a9-4fc3-addd-9502ac0176c1",
           "blocks": [
             {
-              "text": "Follow the payment-failure procedure for Chop Chop orders. The illustrated process from the previous Help Centre is reserved below.",
-              "type": "paragraph"
-            },
-            {
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ18.png",
-              "alt": "Chop Chop payment failure instructions",
-              "bullets": [],
+              "textAbove": "If you see the red ‘Payment collection failed’ message, do not hand the order over to the courier.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/01-payment-collection-failed.png",
+              "bullets": [
+                "1. Make a note of the order number.",
+                "2. Call the Chop Chop Contact Centre on 0333 070 3602.",
+                "3. Give them the order number and tell them the payment has failed."
+              ],
               "type": "image"
-            },
-            {
-              "title": "Procedure review required",
-              "text": "Confirm the current payment failure handling process with the responsible operational team before relying on this guide.",
-              "type": "notice"
             }
           ],
           "slide": {
