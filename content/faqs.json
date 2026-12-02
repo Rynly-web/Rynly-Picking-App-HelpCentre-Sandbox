@@ -143,6 +143,7 @@
               "type": "image"
             },
             {
+              "textAbove": "This will appear if you are already at the maximum batch picking limit.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/02-batch-limit.png",
               "alt": "Notification of batching limits",
               "bullets": [],
