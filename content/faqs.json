@@ -63,7 +63,7 @@
             },
             {
               "textAbove": "1. Open the order settings",
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/01-settings-cog-original.png",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/settings-cog-highlighted.png",
               "alt": "Open the order you want to cancel. Tap the settings cog in the top right of the order screen.",
               "textBelow": "Open the order you want to cancel. Tap the settings cog in the top right of the order screen.",
               "bullets": [],
@@ -71,7 +71,7 @@
             },
             {
               "textAbove": "2. Select Cancel Order",
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/02-cancel-order-original.png",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/cancel-order-button-highlighted.png",
               "alt": "Tap 'Cancel Order'. The app will ask you to enter a cancellation note or call support.",
               "textBelow": "Tap 'Cancel Order'. The app will ask you to enter a cancellation note or call support.",
               "bullets": [],
@@ -79,17 +79,9 @@
             },
             {
               "textAbove": "If the app asks for a cancellation note",
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/03-cancellation-note-original.png",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/screenshot-2026-12-02-215500.png",
               "alt": "Enter a short reason for cancelling. Check you’ve selected the right order, then tap Submit. You can’t undo the cancellation.",
               "textBelow": "Enter a short reason for cancelling. Check you’ve selected the right order, then tap 'Submit'. You can’t undo the cancellation.",
-              "bullets": [],
-              "type": "image"
-            },
-            {
-              "textAbove": "If the app asks you to call support",
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/04-call-support-original.png",
-              "alt": "Call the number shown.",
-              "textBelow": "Call the number shown in the app and ask the support team to cancel the order. If you need to look up the number, use the Contact support page to find the right number for the marketplace.",
               "bullets": [],
               "type": "image"
             }
