@@ -317,7 +317,7 @@
       "title": "Managing issues",
       "articles": [
         {
-          "published": false,
+          "published": true,
           "title": "What should I do if an order is stuck?",
           "id": "stuck-order",
           "autoId": "78452d3e-d1f8-4d88-afbf-378b3a99a34b",
