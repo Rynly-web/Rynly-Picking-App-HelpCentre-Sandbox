@@ -21,11 +21,8 @@
       "id": "js-tech",
       "autoId": "84769dfe-2098-4584-b1fc-104a668ef750",
       "phone": "0345 603 2638",
-      "description": "",
-      "bullets": [
-        "Call for tech issues or if all delivery services are down.",
-        " If you need the service desk to switch off a service, ask them to log the request as a P2."
-      ]
+      "description": "Call for tech issues or if all delivery services are down.\n\n If you need the service desk to switch off a service, ask them to log the request as a P2.",
+      "bullets": []
     },
     {
       "published": true,
@@ -34,10 +31,8 @@
       "id": "just-eat",
       "autoId": "ecfd3044-2ec2-4785-95fc-114929e803d4",
       "phone": "0208 736 2000",
-      "description": "",
-      "bullets": [
-        "Extra courier requests or issues with Just Eat orders."
-      ]
+      "description": "Extra courier requests or issues with Just Eat orders.",
+      "bullets": []
     },
     {
       "published": true,
@@ -56,7 +51,7 @@
       "id": "deliveroo",
       "autoId": "2868abb7-6475-48b4-9630-f5c9983c3e23",
       "phone": "020 3699 9977",
-      "description": "Call for help with Deliveroo orders or extra driver requests. You can find your merchant number in the Deliveroo Hub.\n\nFor live chat, sign in to the Deliveroo Hub and select ‘Open Chat’.",
+      "description": "Call for help with Deliveroo orders or extra driver requests. \nYou can find your merchant number in the Deliveroo Hub.\n\nFor live chat, sign in to the Deliveroo Hub and select ‘Open Chat’.",
       "bullets": []
     },
     {
@@ -66,7 +61,7 @@
       "id": "chop-chop",
       "autoId": "bb5603fe-f1df-4edd-8ea1-aa61c2d5f543",
       "phone": "0333 070 3602",
-      "description": "Request an extra driver in the Rynly Picking App first. Call if you still need help with the request or a Chop Chop order.",
+      "description": "Request an extra driver in the Rynly Picking App first. \nCall if you still need help with the request or there is an issue with a Chop Chop order.",
       "bullets": []
     }
   ],
