@@ -7,7 +7,8 @@
       "autoId": "2c32fc0c-116b-403a-894a-5edec3785031",
       "description": "Navigate the picking dashboard, deliveries, order history and help.",
       "video": {
-        "type": "youtube"
+        "type": "youtube",
+        "id": "https://vimeo.com/1242425189?share=copy&fl=sv&fe=ci"
       },
       "extraInfo": "CMS editing test.",
       "pdf": {
