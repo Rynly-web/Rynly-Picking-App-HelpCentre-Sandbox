@@ -102,12 +102,14 @@
   }
   add('', 'Help Centre', 'Help and training for the Rynly picking app', '', .25, site.searchTermsHome);
   add('support', data.supportSettings?.supportPageTitle?.trim() || 'Contact support', 'Partner telephone numbers and Rynly support email', [
-    ...(data.support || []).flatMap(item => [item.name, item.description || '', item.phone || '']),
+    ...(data.support || []).flatMap(item => [item.name, item.description || '', item.phone || '', ...flatten(item.bullets)]),
     'Rynly support email ' + (data.supportSettings?.supportEmail || site.supportEmail || 'support@rynly.com'),
     data.supportSettings?.supportEmailNote || site.supportEmailNote || 'CC ondemand@sainsburys.co.uk',
     data.supportSettings?.operationalReminderTitle || '',
     data.supportSettings?.operationalReminderText || '',
-    ...(data.supportSettings?.supportNotice?.published === true ? [data.supportSettings.supportNotice.title || '', data.supportSettings.supportNotice.text || ''] : []),
+    ...flatten(data.supportSettings?.operationalReminderBullets),
+    ...flatten(data.supportSettings?.supportEmailBullets),
+    ...(data.supportSettings?.supportNotice?.published === true ? [data.supportSettings.supportNotice.title || '', data.supportSettings.supportNotice.text || '', ...flatten(data.supportSettings.supportNotice.bullets)] : []),
     'Technical service desk, marketplace contact details'
   ].join(' '), 1.25, site.searchTermsSupport);
   if (site.home?.showGuides !== false)

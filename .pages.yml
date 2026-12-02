@@ -928,6 +928,11 @@ content:
           - name: text
             label: Note text
             type: text
+          - name: bullets
+            label: Bullet points (optional)
+            type: string
+            list: true
+            description: Add one bullet per entry. Leave empty to show no list.
         - name: image
           label: Image / PDF / reused screenshot
           fields:
@@ -1227,6 +1232,11 @@ content:
     - name: text
       label: Notice text
       type: text
+    - name: bullets
+      label: Bullet points (optional)
+      type: string
+      list: true
+      description: Add one bullet per entry. Leave empty to show no list.
     - name: icon
       label: Notice icon
       type: select
@@ -1284,6 +1294,11 @@ content:
     - name: description
       label: Contact guidance / notice details (optional)
       type: text
+    - name: bullets
+      label: Bullet points (optional)
+      type: string
+      list: true
+      description: Add one bullet per entry. Leave empty to show no list.
   - name: supportEmail
     label: Rynly support email
     type: string
@@ -1291,12 +1306,22 @@ content:
   - name: supportEmailNote
     label: Email guidance and CC instruction
     type: text
+  - name: supportEmailBullets
+    label: Bullet points (optional)
+    type: string
+    list: true
+    description: Add one bullet per entry. Leave empty to show no list.
   - name: operationalReminderTitle
     label: Operational reminder heading
     type: string
   - name: operationalReminderText
     label: Operational reminder text
     type: text
+  - name: operationalReminderBullets
+    label: Bullet points (optional)
+    type: string
+    list: true
+    description: Add one bullet per entry. Leave empty to show no list.
 # V26 brand and FAQ media
 - name: site
   label: Homepage & search settings

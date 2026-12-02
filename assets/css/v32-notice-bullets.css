@@ -1,0 +1,14 @@
+/* V32: compact optional lists; inherit the existing notice/support colours. */
+.notice .editorial-bullets,
+.support-card .editorial-bullets,
+.media-card .editorial-bullets {
+  list-style: disc outside;
+  margin: 8px 0 0;
+  padding-inline-start: 20px;
+  font-size: inherit;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.editorial-bullets li + li { margin-block-start: 4px; }
+.notice > div, .support-bullet-holder { min-width: 0; }
+.support-bullet-holder { margin-block-end: 8px; }

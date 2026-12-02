@@ -82,9 +82,24 @@
     });
     return nav;
   }
-  function notice(title, message, neutral = false) {
+  // V32: optional editorial bullet lists.
+  function noticePoints(values) {
+    return Array.isArray(values) ? values.map(value => typeof value === "string" ? value.trim() : "").filter(Boolean) : [];
+  }
+  function appendNoticePoints(parent, values) {
+    const points = noticePoints(values);
+    if (!points.length) return;
+    const list = n("ul", "editorial-bullets");
+    points.forEach(point => list.append(n("li", "", point)));
+    parent.append(list);
+  }
+  function notice(title, message, neutral = false, bullets = []) {
     const box = n("aside", "notice" + (neutral ? " neutral" : ""));
-    append(box, svg(neutral ? "help" : "alert"), append(n("div"), n("h3", "", title), n("p", "", message)));
+    const copy = n("div");
+    if (cleanText(title)) copy.append(n("h3", "", title));
+    if (cleanText(message)) copy.append(n("p", "", message));
+    appendNoticePoints(copy, bullets);
+    append(box, svg(neutral ? "help" : "alert"), copy);
     return box;
   }
   function rowList() { return n("div", "row-list"); }
@@ -206,7 +221,7 @@
       // Optional support notice; ordinary contact cards are unchanged.
       if (item.asNotice === true) {
         const hasGuidance = Boolean(cleanText(item.description));
-        const box = notice(hasGuidance ? item.name : "", hasGuidance ? item.description : item.name);
+        const box = notice(hasGuidance ? item.name : "", hasGuidance ? item.description : item.name, false, item.bullets);
         box.style.gridColumn = "1 / -1";
         const copy = box.lastElementChild;
         if (!hasGuidance) copy.querySelector("h3")?.remove();
@@ -221,6 +236,12 @@
         n("h2", "support-name", item.name),
         n("p", "support-description", item.description),
         append(n("div", "support-actions"), n("span", "support-phone", item.phone)));
+      const actions = card.querySelector(".support-actions");
+      if (noticePoints(item.bullets).length) {
+        const holder = n("div", "support-bullet-holder");
+        appendNoticePoints(holder, item.bullets);
+        card.insertBefore(holder, actions);
+      }
       grid.append(card);
     });
 
@@ -233,17 +254,19 @@
       emailRow,
       n("p", "support-email-note", supportSettings.supportEmailNote || site.supportEmailNote || "Please CC ondemand@sainsburys.co.uk when contacting support."));
 
-    const reminder = notice(supportSettings.operationalReminderTitle || site.operationalReminderTitle || "Operational reminder", supportSettings.operationalReminderText || site.operationalReminderText || "For extra drivers or taking a store offline, use the dedicated marketplace support contacts and approved procedures; Rynly support cannot take the store offline.");
+    const reminder = notice(supportSettings.operationalReminderTitle || site.operationalReminderTitle || "Operational reminder", (noticePoints(supportSettings.operationalReminderBullets).length ? cleanText(supportSettings.operationalReminderText ?? site.operationalReminderText) : (supportSettings.operationalReminderText || site.operationalReminderText || "For extra drivers or taking a store offline, use the dedicated marketplace support contacts and approved procedures; Rynly support cannot take the store offline.")), false, supportSettings.operationalReminderBullets);
+    appendNoticePoints(email, supportSettings.supportEmailBullets);
     const sections = {contacts: grid, email, reminder};
     // V31: independent, opt-in support notice. Reuse the existing notice style.
     const customNotice = supportSettings.supportNotice;
     if (customNotice?.published === true) {
       const title = cleanText(customNotice.title);
       const text = cleanText(customNotice.text);
-      if (title || text) {
+      const bullets = noticePoints(customNotice.bullets);
+      if (title || text || bullets.length) {
         const allowedIcons = new Set(["alert", "help", "check", "phone", "headset", "book", "file", "clock"]);
         const icon = allowedIcons.has(customNotice.icon) ? customNotice.icon : "alert";
-        const box = notice(title, text);
+        const box = notice(title, text, false, bullets);
         box.firstElementChild.replaceWith(svg(icon));
         const copy = box.lastElementChild;
         if (!title) copy.querySelector("h3")?.remove();
@@ -780,7 +803,7 @@
     switch (block.type) {
       case "paragraph": return n("p", "", block.text);
       case "heading": return n("h2", "", block.text);
-      case "notice": return notice(block.title,block.text);
+      case "notice": return notice(block.title, block.text, false, block.bullets);
       case "list": {
         const list = n("ul");
         (block.items || []).forEach(item => list.append(n("li", "", item)));
