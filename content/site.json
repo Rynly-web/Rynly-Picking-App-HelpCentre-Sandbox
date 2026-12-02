@@ -3,20 +3,23 @@
   "siteName": "Rynly Picking App Help Centre",
   "videoPlaybackGuidance": "We recommend turning on captions for additional guidance. If playback is blocked on your device, open the video directly.",
   "home": {
-    "contactTitle": "Contact support",
-    "contactSubtitle": "Partner support numbers",
-    "showGuides": true,
-    "guidesTitle": "Guided videos",
-    "guidesSubtitle": "Build confidence using the picking app",
-    "faqTitle": "Find an answer",
-    "faqSubtitle": "FAQs and managing issues",
     "cardOrder": [
       "support",
       "guides",
       "faq"
     ],
     "toolbarTitle": "Help Centre",
-    "searchPlaceholder": "Search help, guides and issues"
+    "searchPlaceholder": "Search help, guides and issues",
+    "contactIconColour": "teal-100",
+    "contactTitle": "Contact support",
+    "contactSubtitle": "Partner support numbers",
+    "showGuides": true,
+    "guidesIconColour": "teal-100",
+    "guidesTitle": "Guided videos",
+    "guidesSubtitle": "Build confidence using the picking app",
+    "faqIconColour": "teal-100",
+    "faqTitle": "Find an answer",
+    "faqSubtitle": "FAQs and managing issues"
   },
   "searchTermsHome": [
     "start",
