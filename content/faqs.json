@@ -338,6 +338,7 @@
             "picking-completing-an-order"
           ],
           "supportLink": true,
+          "iconColour": "orange-outline",
           "icon": "clock",
           "searchTerms": [
             "stuck order",
