@@ -178,7 +178,7 @@
               "type": "heading"
             },
             {
-              "textAbove": "When Picking complete? appears, check the two tabs:\n- Picked shows the orders you’ve picked. Check them, then tap 'Confirm' to complete them together.\n- Unavailable shows orders where every item was marked as unavailable. Tap 'Cancel order' for each of those orders and follow the instructions on screen.",
+              "textAbove": "When 'Picking complete?' appears, check the two tabs:\n- Picked shows the orders you’ve picked. Check them, then tap 'Confirm' to complete them together.\n- Unavailable shows orders where every item was marked as unavailable. Tap 'Cancel order' for each of those orders and follow the instructions on screen.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/05-review-picked.png",
               "alt": "Finished picking batches",
               "bullets": [],
