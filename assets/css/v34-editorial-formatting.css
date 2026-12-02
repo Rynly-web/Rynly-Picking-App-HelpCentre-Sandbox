@@ -1,0 +1,54 @@
+/* V34: extend safe editorial formatting to articles, guides and summaries.
+   Existing card typography is retained; no media, layout or player overrides. */
+.editorial-article-copy,
+.editorial-media-copy,
+.editorial-structured-list {
+  font-size: var(--hc-body-size, 1rem);
+  line-height: 1.6;
+}
+.prose-card > .editorial-article-copy { margin-block: 0 .75rem; }
+.prose-card > .editorial-article-copy:last-child { margin-block-end: 0; }
+.editorial-guidance.editorial-intro,
+.editorial-guidance.editorial-summary,
+.editorial-guidance.editorial-video-copy,
+.editorial-guidance.editorial-media-copy,
+.editorial-guidance.editorial-article-copy,
+.editorial-guidance.editorial-playback { min-width: 0; overflow-wrap: anywhere; }
+/* More specific than article-wide p/li rules; inherit the local text context. */
+.editorial-guidance:is(.editorial-intro,.editorial-summary,.editorial-video-copy,.editorial-media-copy,.editorial-article-copy,.editorial-playback) > :is(.editorial-paragraph,.editorial-bullets),
+.prose-card .editorial-guidance:is(.editorial-media-copy,.editorial-article-copy) > :is(.editorial-paragraph,.editorial-bullets),
+.editorial-guidance > .editorial-bullets > li,
+.prose-card .editorial-guidance > .editorial-bullets > li {
+  font: inherit;
+  color: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* The V33 spacing and hanging-indent rules still apply to generated lists. */
+.editorial-structured-list,
+.prose-card .editorial-structured-list {
+  list-style: disc outside;
+  padding: 0;
+  padding-inline-start: 1.35em;
+  overflow-wrap: anywhere;
+}
+.editorial-structured-list > li,
+.prose-card .editorial-structured-list > li {
+  font: inherit;
+  color: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 0;
+}
+.editorial-structured-list > li + li,
+.prose-card .editorial-structured-list > li + li { margin-block-start: .2em; }
+/* Inline text labels keep their semantics and authored line breaks. */
+.editorial-label, .row-title, .feature-title, .page-title,
+.faq-group-title, .support-name, .notice h3 { white-space: pre-wrap; overflow-wrap: anywhere; }
+.editorial-playback .editorial-direct-link:not(:first-child) { margin-block-start: .35em; }
+/* The older .prose-card ul selector sets its own line height. Match prose. */
+.prose-card .editorial-structured-list {
+  font-size: var(--hc-body-size, 1rem);
+  line-height: 1.6;
+}

@@ -70,7 +70,7 @@
     const box = n("header", "page-head");
     if (kicker) box.append(n("p", "page-kicker", kicker));
     box.append(n("h1", "page-title", title));
-    if (intro) box.append(n("p", "page-intro", intro));
+    if (cleanText(intro)) box.append(formattedGuidance("page-intro editorial-intro", intro));
     return box;
   }
   function crumbs(items) {
@@ -159,8 +159,8 @@
   }
   function row(route, title, desc, icon, meta, colour) {
     const link = a(route, "row-link");
-    const copy = append(n("span", "row-copy"), n("span", "row-title", title));
-    if (desc) copy.append(n("span", "row-description", desc));
+    const copy = append(n("div", "row-copy"), n("span", "row-title", title));
+    if (cleanText(desc)) copy.append(formattedGuidance("row-description editorial-summary", desc));
     if (meta) copy.append(n("span", "row-meta", meta));
     if (icon) append(link, iconTile("row-icon", icon, colour, "teal-700"));
     append(link, copy, svg("chevron-right", "row-chevron"));
@@ -200,7 +200,7 @@
       const card = a(item.route, "feature-card " + item.style);
       append(card,
         iconTile("feature-icon", item.icon, site.home?.[item.route === "support" ? "contactIconColour" : item.route === "guides" ? "guidesIconColour" : "faqIconColour"], item.route === "support" ? "orange-accent" : "white", "large"),
-        append(n("span", "feature-copy"), n("span", "feature-title", item.title), n("span", "feature-subtitle", item.desc)),
+        append(n("div", "feature-copy"), n("span", "feature-title", item.title), cleanText(item.desc) ? formattedGuidance("feature-subtitle editorial-summary", item.desc) : null),
         svg("chevron-right", "feature-arrow")
       );
       cards.append(card);
@@ -211,12 +211,12 @@
   const cleanText = value => typeof value === "string" ? value.trim() : "";
   function mediaText(parent, value) {
     const text = cleanText(value);
-    if (text) parent.append(n("p", "media-explanation", text));
+    if (text) parent.append(formattedGuidance("media-explanation editorial-media-copy", value));
   }
   function mediaBullets(parent, values) {
     const points = Array.isArray(values) ? values.map(cleanText).filter(Boolean) : [];
     if (!points.length) return;
-    const list = n("ul", "media-bullets");
+    const list = n("ul", "media-bullets editorial-structured-list");
     points.forEach(point => list.append(n("li", "", point)));
     parent.append(list);
   }
@@ -411,6 +411,30 @@
   }
   // End V28 captions.
 
+  // V34: format public editorial text without changing CMS data.
+  function formattedPlaybackGuidance(value, url) {
+    const copy = formattedGuidance("video-fallback editorial-playback", value);
+    // Preserve the existing V23 link wording and fallback behavior. Only text
+    // nodes produced by the safe formatter are inspected; no HTML is parsed.
+    for (const line of copy.querySelectorAll("p, li")) {
+      const text = line.textContent;
+      const match = /open the video directly/i.exec(text);
+      if (!match) continue;
+      const link = n("a", "", match[0]);
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      line.replaceChildren(text.slice(0, match.index), link,
+        text.slice(match.index + match[0].length));
+      return copy;
+    }
+    const link = n("a", "", "Open the video directly");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    copy.append(append(n("p", "editorial-paragraph editorial-direct-link"), link, "."));
+    return copy;
+  }
   function videoMedia(guide) {
     const media = guide.video || {type:"none"};
     const settings = mediaSettings[guide.id] || {};
@@ -457,25 +481,11 @@
       const guidance = typeof site.videoPlaybackGuidance === "string"
         ? site.videoPlaybackGuidance.trim()
         : "If playback is blocked on your device, open the video directly.";
-      const fallback = n("p", "video-fallback");
-      fallback.style.whiteSpace = "pre-line";
-      const match = /open the video directly/i.exec(guidance);
-      const link = n("a", "", match ? match[0] : "Open the video directly");
-      link.href = openUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      if (match) {
-        append(fallback, guidance.slice(0, match.index), link,
-          guidance.slice(match.index + match[0].length));
-      } else {
-        if (guidance) append(fallback, guidance, "\n");
-        append(fallback, link, ".");
-      }
-      card.append(fallback);
+      card.append(formattedPlaybackGuidance(guidance, openUrl));
     }
     // A description is optional. Whitespace alone must not create a paragraph.
     const description = typeof guide.videoText === "string" ? guide.videoText.trim() : "";
-    if (description) card.append(n("p", "video-description", description));
+    if (description) card.append(formattedGuidance("video-description editorial-video-copy", description));
     return card;
   }
   function makeFrame(src, title) {
@@ -763,7 +773,7 @@
       const outline = n("section", "media-card guide-outline");
       outline.append(n("h2", "media-title", "What this video covers"));
       // This is editable free text, not a forced single-item bullet list.
-      outline.append(n("p", "video-description", extraInfo));
+      outline.append(formattedGuidance("video-description editorial-video-copy", extraInfo));
       app.append(outline);
     }
     const supportingCard = slideMedia(video);
@@ -840,11 +850,11 @@
   }
   function blockElement(block) {
     switch (block.type) {
-      case "paragraph": return n("p", "", block.text);
-      case "heading": return n("h2", "", block.text);
+      case "paragraph": return cleanText(block.text) ? formattedGuidance("editorial-article-copy", block.text) : null;
+      case "heading": return n("h2", "editorial-label", block.text);
       case "notice": return notice(block.title, block.text, false, block.bullets);
       case "list": {
-        const list = n("ul");
+        const list = n("ul", "editorial-structured-list");
         (block.items || []).forEach(item => list.append(n("li", "", item)));
         return list;
       }
