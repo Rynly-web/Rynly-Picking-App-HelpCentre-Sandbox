@@ -3,7 +3,7 @@
   "siteName": "Rynly Picking App Help Centre",
   "videoPlaybackGuidance": "We recommend turning on captions for additional guidance. If playback is blocked on your device, open the video directly.",
   "youtubeCaptionsDefault": true,
-  "youtubeCaptionSize": "2",
+  "youtubeCaptionSize": "3",
   "home": {
     "cardOrder": [
       "support",
