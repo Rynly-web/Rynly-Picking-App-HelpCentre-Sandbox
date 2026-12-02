@@ -1,0 +1,74 @@
+/* V33: use the same typography for CMS guidance and all its optional lists.
+   Scope changes to guidance and shared notice content; no card-layout changes. */
+.editorial-guidance { min-width: 0; overflow-wrap: anywhere; }
+.editorial-guidance:empty { display: none; }
+/* Contact/email wrappers keep the existing support-description / support-email-note
+   styles, including their different font sizes and brand colours. */
+.support-card .support-description.editorial-guidance > .editorial-paragraph,
+.support-card .support-description.editorial-guidance > .editorial-bullets,
+.media-card .support-email-note.editorial-guidance > .editorial-paragraph,
+.media-card .support-email-note.editorial-guidance > .editorial-bullets {
+  font: inherit;
+  color: inherit;
+}
+/* Match the existing notice paragraph size (V28/V32: 14px; optional compact
+   layout may supply --hc-body-size). Override global FAQ prose-list styles. */
+.notice > div > .editorial-paragraph,
+.notice > div > .editorial-bullets {
+  font: 400 var(--hc-body-size, 14px)/1.5 Arial, Helvetica, sans-serif;
+  color: inherit;
+}
+.editorial-guidance > .editorial-paragraph,
+.notice > div > .editorial-paragraph {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Keep compact semantic lists and hanging indentation on narrow Zebra screens. */
+.editorial-guidance > .editorial-bullets,
+.notice > div > .editorial-bullets,
+.prose-card .notice > div > .editorial-bullets {
+  list-style: disc outside;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 1.35em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.editorial-guidance > .editorial-bullets > li,
+.notice > div > .editorial-bullets > li,
+.prose-card .notice > div > .editorial-bullets > li {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.editorial-guidance > .editorial-paragraph + .editorial-bullets,
+.editorial-guidance > .editorial-bullets + .editorial-paragraph,
+.editorial-guidance > .editorial-bullets + .editorial-bullets,
+.notice > div > .editorial-paragraph + .editorial-bullets,
+.notice > div > .editorial-bullets + .editorial-paragraph,
+.notice > div > .editorial-bullets + .editorial-bullets {
+  margin-block-start: .35em;
+}
+.editorial-guidance > .editorial-bullets > li + li,
+.notice > div > .editorial-bullets > li + li {
+  margin-block-start: .2em;
+}
+/* A blank line in CMS separates paragraphs or list items, rather than being
+   collapsed into a single run of text. Repeated blank lines are normalised. */
+.editorial-guidance > .editorial-gap,
+.notice > div > .editorial-gap,
+.prose-card .notice > div > .editorial-gap,
+.editorial-guidance > .editorial-bullets > li.editorial-gap,
+.notice > div > .editorial-bullets > li.editorial-gap {
+  margin-block-start: .85em;
+}
+.editorial-guidance > .editorial-paragraph + .editorial-gap,
+.editorial-guidance > .editorial-bullets + .editorial-gap,
+.notice > div > .editorial-paragraph + .editorial-gap,
+.notice > div > .editorial-bullets + .editorial-gap {
+  margin-block-start: .85em;
+}

@@ -93,12 +93,58 @@
     points.forEach(point => list.append(n("li", "", point)));
     parent.append(list);
   }
+  // V33: preserve CMS guidance structure as safe plain text.
+  function guidanceBlocks(value) {
+    if (typeof value !== "string" || !value.trim()) return [];
+    const blocks = [];
+    let gap = false;
+    for (const line of value.replace(/\r\n?/g, "\n").split("\n")) {
+      if (!line.trim()) {
+        if (blocks.length) gap = true;
+        continue;
+      }
+      // Recognise ordinary typed bullets; do not interpret HTML or Markdown.
+      const bullet = line.match(/^\s*[-*•]\s+(\S.*)$/);
+      const previous = blocks[blocks.length - 1];
+      if (bullet) {
+        if (previous && previous.kind === "list") {
+          previous.items.push({ text: bullet[1], gap });
+        } else {
+          blocks.push({ kind: "list", items: [{ text: bullet[1], gap: false }], gap });
+        }
+      } else if (previous && previous.kind === "paragraph" && !gap) {
+        previous.lines.push(line);
+      } else {
+        blocks.push({ kind: "paragraph", lines: [line], gap });
+      }
+      gap = false;
+    }
+    return blocks;
+  }
+  function appendFormattedGuidance(parent, value, bullets = []) {
+    for (const block of guidanceBlocks(value)) {
+      const spacing = block.gap ? " editorial-gap" : "";
+      if (block.kind === "paragraph") {
+        parent.append(n("p", "editorial-paragraph" + spacing, block.lines.join("\n")));
+      } else {
+        const list = n("ul", "editorial-bullets" + spacing);
+        block.items.forEach(item => list.append(n("li", item.gap ? "editorial-gap" : "", item.text)));
+        parent.append(list);
+      }
+    }
+    // Existing CMS bullet fields remain separate, in their original order.
+    appendNoticePoints(parent, bullets);
+    return parent;
+  }
+  function formattedGuidance(className, value, bullets = []) {
+    const copy = appendFormattedGuidance(n("div", className + " editorial-guidance"), value, bullets);
+    return copy;
+  }
   function notice(title, message, neutral = false, bullets = []) {
     const box = n("aside", "notice" + (neutral ? " neutral" : ""));
     const copy = n("div");
     if (cleanText(title)) copy.append(n("h3", "", title));
-    if (cleanText(message)) copy.append(n("p", "", message));
-    appendNoticePoints(copy, bullets);
+    appendFormattedGuidance(copy, message, bullets);
     append(box, svg(neutral ? "help" : "alert"), copy);
     return box;
   }
@@ -234,14 +280,8 @@
       const card = n("section", "support-card");
       append(card,
         n("h2", "support-name", item.name),
-        n("p", "support-description", item.description),
+        formattedGuidance("support-description", item.description, item.bullets),
         append(n("div", "support-actions"), n("span", "support-phone", item.phone)));
-      const actions = card.querySelector(".support-actions");
-      if (noticePoints(item.bullets).length) {
-        const holder = n("div", "support-bullet-holder");
-        appendNoticePoints(holder, item.bullets);
-        card.insertBefore(holder, actions);
-      }
       grid.append(card);
     });
 
@@ -252,10 +292,9 @@
     append(emailRow, svg("mail"), n("span", "support-email-address", config.supportEmail));
     append(email,
       emailRow,
-      n("p", "support-email-note", supportSettings.supportEmailNote || site.supportEmailNote || "Please CC ondemand@sainsburys.co.uk when contacting support."));
+      formattedGuidance("support-email-note", supportSettings.supportEmailNote || site.supportEmailNote || "Please CC ondemand@sainsburys.co.uk when contacting support.", supportSettings.supportEmailBullets));
 
     const reminder = notice(supportSettings.operationalReminderTitle || site.operationalReminderTitle || "Operational reminder", (noticePoints(supportSettings.operationalReminderBullets).length ? cleanText(supportSettings.operationalReminderText ?? site.operationalReminderText) : (supportSettings.operationalReminderText || site.operationalReminderText || "For extra drivers or taking a store offline, use the dedicated marketplace support contacts and approved procedures; Rynly support cannot take the store offline.")), false, supportSettings.operationalReminderBullets);
-    appendNoticePoints(email, supportSettings.supportEmailBullets);
     const sections = {contacts: grid, email, reminder};
     // V31: independent, opt-in support notice. Reuse the existing notice style.
     const customNotice = supportSettings.supportNotice;
