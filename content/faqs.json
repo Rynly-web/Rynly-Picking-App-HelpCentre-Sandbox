@@ -397,28 +397,40 @@
           "autoId": "c96e96af-ab28-4772-9290-94150b52a120",
           "blocks": [
             {
-              "text": "Follow your store's approved on-demand contingency procedure for the affected services.",
-              "type": "paragraph"
-            },
-            {
-              "label": "Open Sainsbury's on-demand contingency procedure (requires access)",
+              "label": "Start with Sainsbury’s on-demand contingency procedure. It tells you what to do and when to stop taking new orders.",
               "url": "https://jsainsbury.sharepoint.com/:w:/r/sites/DocCentre/Retail-Procedures/_layouts/15/Doc.aspx?sourcedoc=%7BE4D2EC1A-CB7B-45F6-A1DE-2C70D4E3E12A%7D&file=OnDemand_Contingency%20Procedure.docx&action=default&mobileredirect=true",
               "type": "link"
             },
             {
-              "text": "The previous Help Centre directs stores to the Just Eat and Deliveroo support lines where required, and to the JS Tech Service Desk for Chop Chop. For Uber Eats, it describes using the 'Take Store Offline' option in the Rynly app.",
-              "type": "paragraph"
+              "text": "Uber Eats",
+              "type": "heading"
             },
             {
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ12.png",
-              "alt": "Uber Eats Take Store Offline menu",
+              "textAbove": "1. On the main screen of the Rynly picking app, tap ‘Online’ at the bottom.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/01-tap-online.png",
+              "alt": "Online pill",
               "bullets": [],
               "type": "image"
             },
             {
-              "title": "Important",
-              "text": "The Rynly support team cannot take a store offline from on-demand orders. Contact the appropriate marketplace support line or follow the approved contingency procedure.",
-              "type": "notice"
+              "textAbove": "2. When the ‘Uber Eats Is Online’ window opens, tap ‘Take Store Offline’. Follow the prompts and check that the status changes to ‘Uber Eats Offline’.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/02-take-store-offline.png",
+              "alt": "Take store offline",
+              "textBelow": "You can also take the store offline in the Uber Eats Hub using your manager login.",
+              "bullets": [],
+              "type": "image"
+            },
+            {
+              "text": "Deliveroo, Just Eat and Chop Chop",
+              "type": "heading"
+            },
+            {
+              "items": [
+                "Deliveroo: Sign in to the Deliveroo Hub using your manager login and close the store.",
+                "Just Eat: Call 020 8736 2000 and ask them to stop new orders.",
+                "Chop Chop: Call the Sainsbury’s Tech Service Desk on 0345 603 2638. Ask them to switch off Chop Chop and log the request as priority 2 (P2)."
+              ],
+              "type": "list"
             }
           ],
           "slide": {
