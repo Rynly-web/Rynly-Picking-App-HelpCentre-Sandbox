@@ -128,11 +128,15 @@
           "autoId": "1900ca21-38a2-4992-b216-b64c4373731c",
           "blocks": [
             {
-              "text": "How can I batch pick multiple orders?\nBatch picking lets you pick items for several orders in one trip around the store.\n\nBefore you start, check how many orders and items you can add to one batch:\n- Convenience stores: up to 3 orders and 30 items in total.\n- Superstores: up to 4 orders and 40 items in total.\n",
+              "text": "Batch picking lets you pick items for several orders in one trip around the store.\n\nBefore you start, check how many orders and items you can add to one batch:\n- Convenience stores: up to 3 orders and 30 items in total.\n- Superstores: up to 4 orders and 40 items in total.\n",
               "type": "paragraph"
             },
             {
-              "textAbove": "1. Add orders to your batch\nOpen the first available order and tap Accept Order. Open the next order and tap Add to batch. Repeat for each order you want to add.",
+              "text": "1. Add orders to your batch",
+              "type": "heading"
+            },
+            {
+              "textAbove": "Open the first available order and tap Accept Order. Open the next order and tap Add to batch. Repeat for each order you want to add.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/01-add-to-batch.png",
               "alt": "Select batch picking",
               "bullets": [],
@@ -145,7 +149,11 @@
               "type": "image"
             },
             {
-              "textAbove": "2. Start picking\nTap Start Picking, or tap Add + start picking when you add the last order. Once you start picking, finish the batch before you accept or add any more orders.\n\nThe Batch tab shows items from all the orders together. Scan and pack the items as you go. To see items for one order, tap Filter and select the order number.",
+              "text": "2. Start picking",
+              "type": "heading"
+            },
+            {
+              "textAbove": "Tap Start Picking, or tap Add + start picking when you add the last order. Once you start picking, finish the batch before you accept or add any more orders.\n\nThe Batch tab shows items from all the orders together. Scan and pack the items as you go. To see items for one order, tap Filter and select the order number.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/03-batch-tab.png",
               "alt": "Batch and filter tabs",
               "bullets": [],
@@ -158,7 +166,11 @@
               "type": "image"
             },
             {
-              "textAbove": "3. Review and finish the batch\nWhen Picking complete? appears, check the two tabs:\n- Picked shows the orders you’ve picked. Check them, then tap Confirm to complete them together.\n- Unavailable shows orders where every item was marked as unavailable. Tap Cancel order for each of those orders and follow the instructions on screen.",
+              "text": "3. Review and finish the batch",
+              "type": "heading"
+            },
+            {
+              "textAbove": "When Picking complete? appears, check the two tabs:\n- Picked shows the orders you’ve picked. Check them, then tap Confirm to complete them together.\n- Unavailable shows orders where every item was marked as unavailable. Tap Cancel order for each of those orders and follow the instructions on screen.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/05-review-picked.png",
               "alt": "Finished picking batches",
               "bullets": [],
@@ -171,7 +183,11 @@
               "type": "image"
             },
             {
-              "textAbove": "4. Check that each order is complete\nA green tick shows that the order is complete. If the app shows a locker code, scan it to place the bags in the locker.\n\nIf an order shows an error, read the message and follow any instructions on screen. ",
+              "text": "4. Check that each order is complete",
+              "type": "heading"
+            },
+            {
+              "textAbove": "A green tick shows that the order is complete. If the app shows a locker code, scan it to place the bags in the locker.\n\nIf an order shows an error, read the message and follow any instructions on screen. ",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/07-completed-orders.png",
               "bullets": [],
               "type": "image"
