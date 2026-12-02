@@ -245,7 +245,7 @@
               "textAbove": "Scan the item. When the app asks you to scan a bag, scan the barcode on the bag you’re putting the item into.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/02-scan-the-bag.png",
               "alt": "Scanning the bag",
-              "textBelow": "If the item is too big for a bag, tap the three dots next to Scan bag, then tap Won’t fit in bag.",
+              "textBelow": "If the item is too big for a bag, tap the three dots next to Scan bag, then tap 'Won’t fit in bag'.",
               "bullets": [],
               "type": "image"
             },
@@ -261,7 +261,7 @@
               "type": "image"
             },
             {
-              "textAbove": "Tap Assign bags. Add or change the bags for the order, then tap Update.\n",
+              "textAbove": "Tap 'Assign bags'. Add or change the bags for the order, then tap 'Update'.\n",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/04-edit-assigned-bags.png",
               "alt": "Assign bags",
               "bullets": [],
@@ -272,7 +272,7 @@
               "type": "heading"
             },
             {
-              "textAbove": "When 'Picking completed?' appears, check that the codes on your packed bags match the codes on screen. Tap Confirm when the order is ready. ",
+              "textAbove": "When 'Picking completed?' appears, check that the codes on your packed bags match the codes on screen. Tap 'Confirm' when the order is ready. ",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/05-confirm-and-stage.png",
               "bullets": [],
               "type": "image"
