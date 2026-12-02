@@ -10,6 +10,7 @@
     "published": true,
     "title": "Support Notice",
     "text": "Before calling a delivery partner, make a note of the order number and have your merchant number ready.",
+    "bullets": [],
     "icon": "help"
   },
   "items": [
@@ -20,7 +21,8 @@
       "id": "js-tech",
       "autoId": "84769dfe-2098-4584-b1fc-104a668ef750",
       "phone": "0345 603 2638",
-      "description": "Call for tech issues or if all delivery services are down. If you need the service desk to switch off a service, ask them to log the request as a P2."
+      "description": "Call for tech issues or if all delivery services are down. If you need the service desk to switch off a service, ask them to log the request as a P2.",
+      "bullets": []
     },
     {
       "published": true,
@@ -29,7 +31,8 @@
       "id": "just-eat",
       "autoId": "ecfd3044-2ec2-4785-95fc-114929e803d4",
       "phone": "0208 736 2000",
-      "description": "Extra courier requests or issues with Just Eat orders."
+      "description": "Extra courier requests or issues with Just Eat orders.",
+      "bullets": []
     },
     {
       "published": true,
@@ -38,7 +41,8 @@
       "id": "uber-eats",
       "autoId": "f14748c7-0538-49d9-bb3d-f6889a314a67",
       "phone": "0808 178 5518",
-      "description": "For issues related to Uber Eats orders\n\n- Live chat. Sign in to the Uber Eats Hub and select the ‘Help’ icon.\n\n- Email merchant-uki@uber.com\n\nYour store manager should have access to the Uber Eats Hub. You can also find the email address in the Hub Help Centre."
+      "description": "For issues related to Uber Eats orders\n\n- Live chat. Sign in to the Uber Eats Hub and select the ‘Help’ icon.\n\n- Email merchant-uki@uber.com\n\nYour store manager should have access to the Uber Eats Hub. You can also find the email address in the Hub Help Centre.",
+      "bullets": []
     },
     {
       "published": true,
@@ -47,7 +51,8 @@
       "id": "deliveroo",
       "autoId": "2868abb7-6475-48b4-9630-f5c9983c3e23",
       "phone": "020 3699 9977",
-      "description": "Call for help with Deliveroo orders or extra driver requests. You can find your merchant number in the Deliveroo Hub.\n\nFor live chat, sign in to the Deliveroo Hub and select ‘Open Chat’."
+      "description": "Call for help with Deliveroo orders or extra driver requests. You can find your merchant number in the Deliveroo Hub.\n\nFor live chat, sign in to the Deliveroo Hub and select ‘Open Chat’.",
+      "bullets": []
     },
     {
       "published": true,
@@ -56,11 +61,17 @@
       "id": "chop-chop",
       "autoId": "bb5603fe-f1df-4edd-8ea1-aa61c2d5f543",
       "phone": "0333 070 3602",
-      "description": "Request an extra driver in the Rynly Picking App first. Call if you still need help with the request or a Chop Chop order."
+      "description": "Request an extra driver in the Rynly Picking App first. Call if you still need help with the request or a Chop Chop order.",
+      "bullets": []
     }
   ],
   "supportEmail": "support@rynly.com",
-  "supportEmailNote": "For guidance on use of the picking app and suggestions for enhancements.\n\nPlease copy in ondemand@sainsburys.co.uk with an email directed to support@rynly.com.",
+  "supportEmailNote": "\n",
+  "supportEmailBullets": [
+    "For guidance on use of the picking app and suggestions for enhancements.",
+    "Please copy in ondemand@sainsburys.co.uk with an email directed to support@rynly.com."
+  ],
   "operationalReminderTitle": "Operational reminder",
-  "operationalReminderText": "For more guidance on extra drivers refer to the relevant help article/video.\n\nTo take your store offline, follow the Sainsbury’s on-demand contingency procedure"
+  "operationalReminderText": "For more guidance on extra drivers refer to the relevant help article/video.\n\nTo take your store offline, follow the Sainsbury’s on-demand contingency procedure",
+  "operationalReminderBullets": []
 }
