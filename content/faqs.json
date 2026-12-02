@@ -484,28 +484,56 @@
           "autoId": "94732d82-9339-468b-94ad-751eeeb9c7d5",
           "blocks": [
             {
-              "text": "The previous Help Centre recommends the following checks when device alerts are not ringing:",
+              "text": "If new orders aren’t making a sound, run through these checks on the affected handset.",
               "type": "paragraph"
             },
             {
-              "items": [
-                "Check that both the handset and app volumes are set appropriately.",
-                "Keep the Rynly app open or running as required by the device configuration.",
-                "Do not force-close the app by swiping it away.",
-                "Check that the 'Rynly Hub Alerts Enabled' indication appears as expected on the device."
-              ],
-              "type": "list"
+              "text": "1. Open Rynly and turn on audio alerts",
+              "type": "heading"
             },
             {
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ2.png",
-              "alt": "Device alerts enabled example",
+              "textAbove": "Open the Rynly picking app. If you see ‘Click anywhere to start’, tap anywhere on the screen to turn on audio alerts.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/01-enable-audio-alerts.png",
               "bullets": [],
               "type": "image"
             },
             {
-              "title": "Still not receiving alerts?",
-              "text": "Report the device and store details to the JS Tech Service Desk using the Contact support page.",
-              "type": "notice"
+              "text": "2. Check the handset and app volume",
+              "type": "heading"
+            },
+            {
+              "textAbove": "Turn up the volume on the handset. In Rynly, open the menu in the top right and tap ‘Settings’. Turn up ‘Package Available Alert Volume’, then tap ‘Save’.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/02-alert-volume.png",
+              "bullets": [],
+              "type": "image"
+            },
+            {
+              "text": "3. Keep Rynly running",
+              "type": "heading"
+            },
+            {
+              "textAbove": "When you’ve finished using Rynly, return to the handset’s home screen. Swiping the Rynly app up and off the screen in the list of open apps closes it and stops alerts.\n\nWhen the handset is locked, look for the ‘Rynly Hub’ card that says ‘Audio alerts enabled’.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/03-lock-screen-alert.png",
+              "bullets": [],
+              "type": "image"
+            },
+            {
+              "text": "4. Use a different login on each handset",
+              "type": "heading"
+            },
+            {
+              "textAbove": "Each handset needs its own Rynly login. To see which login a handset is using, open ‘Settings’ and look at the bottom of the screen. If two handsets use the same login, sign out on one and sign in with a different store login.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/04-signed-in-store-login-highlighted.png",
+              "bullets": [],
+              "type": "image"
+            },
+            {
+              "text": "Still not receiving alerts?",
+              "type": "heading"
+            },
+            {
+              "text": "Contact the Tech Service Desk using the Contact support page. Have your store number and handset details ready. Tell them whether the issue affects one handset or several.",
+              "type": "paragraph"
             }
           ],
           "slide": {
@@ -514,7 +542,7 @@
           "relatedGuides": [
             "new-order-alerts-video"
           ],
-          "supportLink": false,
+          "supportLink": true,
           "icon": "bell",
           "searchTerms": [
             "new order not ringing",
