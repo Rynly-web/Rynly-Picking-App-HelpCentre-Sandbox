@@ -6,7 +6,7 @@
       "title": "Orders & picking",
       "articles": [
         {
-          "published": false,
+          "published": true,
           "title": "How do I identify which marketplace an order came from?",
           "id": "identify-order",
           "autoId": "b750da39-48e0-43a4-85ea-ec38c622335c",
@@ -76,8 +76,8 @@
             {
               "textAbove": "2. Select Cancel Order",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/02-cancel-order-original.png",
-              "alt": "Tap Cancel Order. The app will ask you to enter a cancellation note or call support.",
-              "textBelow": "Tap Cancel Order. The app will ask you to enter a cancellation note or call support.",
+              "alt": "Tap 'Cancel Order'. The app will ask you to enter a cancellation note or call support.",
+              "textBelow": "Tap 'Cancel Order'. The app will ask you to enter a cancellation note or call support.",
               "bullets": [],
               "type": "image"
             },
@@ -85,7 +85,7 @@
               "textAbove": "If the app asks for a cancellation note",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/03-cancellation-note-original.png",
               "alt": "Enter a short reason for cancelling. Check you’ve selected the right order, then tap Submit. You can’t undo the cancellation.",
-              "textBelow": "Enter a short reason for cancelling. Check you’ve selected the right order, then tap Submit. You can’t undo the cancellation.",
+              "textBelow": "Enter a short reason for cancelling. Check you’ve selected the right order, then tap 'Submit'. You can’t undo the cancellation.",
               "bullets": [],
               "type": "image"
             },
