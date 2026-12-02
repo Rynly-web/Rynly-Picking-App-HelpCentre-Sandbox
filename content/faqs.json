@@ -311,24 +311,17 @@
       "articles": [
         {
           "published": false,
-          "title": "How do I clear an old or stuck order?",
+          "title": "What should I do if an order is stuck?",
           "id": "stuck-order",
           "autoId": "78452d3e-d1f8-4d88-afbf-378b3a99a34b",
           "blocks": [
             {
-              "text": "Select the affected order using the picking account assigned to it. Follow the on-screen guidance; all items should have an appropriate picked, unavailable or substituted state before the order is completed.",
-              "type": "paragraph"
-            },
-            {
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ8.png",
-              "alt": "Original example of resolving a hanging order",
+              "textAbove": "If an order is stuck, call the IT Service Desk (ITSD) on 0345 603 2638 and give them the order number.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/stuck-order-available-90-minutes.png",
+              "alt": "Stuck order",
+              "textBelow": "An order is 'stuck' if it remains on the front screen app long after it has been collected and delivered or cancelled.",
               "bullets": [],
               "type": "image"
-            },
-            {
-              "title": "If the order remains stuck",
-              "text": "Contact the relevant support team rather than repeatedly changing the order status without guidance.",
-              "type": "notice"
             }
           ],
           "slide": {
@@ -337,7 +330,7 @@
           "relatedGuides": [
             "picking-completing-an-order"
           ],
-          "supportLink": false,
+          "supportLink": true,
           "icon": "clock",
           "searchTerms": [
             "stuck order",
