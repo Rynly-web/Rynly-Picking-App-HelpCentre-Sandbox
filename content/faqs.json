@@ -645,7 +645,7 @@
             {
               "textAbove": "2.  Tap ‘Request Extra Courier’.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/02-uber-eats-request-extra-courier.png",
-              "textBelow": "If you still need help, make a note of the order number before calling Uber Eats support. There’s a link to support numbers at the bottom of this page.",
+              "textBelow": "If you still need help, make a note of the order number before calling Uber Eats support. ",
               "bullets": [],
               "type": "image"
             },
@@ -718,7 +718,7 @@
           }
         },
         {
-          "published": true,
+          "published": false,
           "title": "How do I contact support?",
           "id": "contact-support-faq",
           "autoId": "3f6ce6c9-4bfa-4357-b410-4c0a34d0eb41",
