@@ -128,8 +128,15 @@
           "autoId": "1900ca21-38a2-4992-b216-b64c4373731c",
           "blocks": [
             {
-              "text": "Batch picking lets you pick items for several orders in one trip around the store.\n\nBefore you start, check how many orders and items you can add to one batch:\n- Convenience stores: up to 3 orders and 30 items in total.\n- Superstores: up to 4 orders and 40 items in total.\n",
+              "text": "Batch picking lets you pick items for several orders in one trip around the store.\n\nBefore you start, check how many orders and items you can add to one batch:\n\n",
               "type": "paragraph"
+            },
+            {
+              "items": [
+                "Convenience stores: up to 3 orders and 30 items in total.",
+                "Superstores: up to 4 orders and 40 items in total."
+              ],
+              "type": "list"
             },
             {
               "text": "1. Add orders to your batch",
