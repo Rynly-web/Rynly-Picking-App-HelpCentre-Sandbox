@@ -1,18 +1,18 @@
 {
   "supportPageTitle": "Contact support",
   "sectionOrder": [
+    "supportNotice",
     "contacts",
     "reminder",
-    "email",
-    "supportNotice"
+    "email"
   ],
+  "supportNotice": {
+    "published": true,
+    "title": "Support Notice",
+    "text": "Before calling a delivery partner, make a note of the order number and have your merchant number ready.",
+    "icon": "help"
+  },
   "items": [
-    {
-      "published": true,
-      "asNotice": true,
-      "name": "Before calling a delivery partner, make a note of the order number and have your merchant number ready.",
-      "autoId": "efd17ac7-7e07-49c8-b253-d2058dd63069"
-    },
     {
       "published": true,
       "asNotice": false,
@@ -62,11 +62,5 @@
   "supportEmail": "support@rynly.com",
   "supportEmailNote": "For guidance on use of the picking app and suggestions for enhancements.\n\nPlease copy in ondemand@sainsburys.co.uk with an email directed to support@rynly.com.",
   "operationalReminderTitle": "Operational reminder",
-  "operationalReminderText": "For more guidance on extra drivers refer to the relevant help article/video.\n\nTo take your store offline, follow the Sainsbury’s on-demand contingency procedure",
-  "supportNotice": {
-    "published": false,
-    "title": "",
-    "text": "",
-    "icon": "alert"
-  }
+  "operationalReminderText": "For more guidance on extra drivers refer to the relevant help article/video.\n\nTo take your store offline, follow the Sainsbury’s on-demand contingency procedure"
 }
