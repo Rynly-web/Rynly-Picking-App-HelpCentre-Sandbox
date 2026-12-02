@@ -12,11 +12,7 @@
           "autoId": "b750da39-48e0-43a4-85ea-ec38c622335c",
           "blocks": [
             {
-              "text": "The order channel is shown on the Rynly Picking App home screen. Check whether the order is from Just Eat, Uber Eats, Deliveroo or Chop Chop before taking further action.",
-              "type": "paragraph"
-            },
-            {
-              "text": "This matters because substitutions, extra-driver requests and other order actions can work differently for each channel.",
+              "text": "The order channel is shown on the Rynly Picking App home screen. Check whether the order is from Just Eat, Uber Eats, Deliveroo or Chop Chop before taking further action.\n\nThis matters because substitutions, extra-driver requests and other order actions can work differently for each channel.",
               "type": "paragraph"
             },
             {
@@ -232,6 +228,7 @@
             {
               "title": "Selected stores only",
               "text": "Follow these steps if pick scan / pack scan is enabled at your store (bag scanning).",
+              "bullets": [],
               "type": "notice"
             },
             {
@@ -737,6 +734,7 @@
             {
               "title": "Extra drivers or store availability",
               "text": "For these requests, contact the dedicated marketplace support line.",
+              "bullets": [],
               "type": "notice"
             }
           ],
