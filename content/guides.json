@@ -36,7 +36,8 @@
         "dashboard",
         "history",
         "new colleague induction"
-      ]
+      ],
+      "guideKind": "single"
     },
     {
       "published": true,
@@ -158,7 +159,8 @@
         "accept order",
         "order picking tutorial",
         "picking process"
-      ]
+      ],
+      "guideKind": "group"
     },
     {
       "published": true,
@@ -292,7 +294,8 @@
         "things not working",
         "fix problems",
         "common technical issues"
-      ]
+      ],
+      "guideKind": "group"
     },
     {
       "published": true,
@@ -329,7 +332,8 @@
         "large order courier",
         "two drivers",
         "more than one rider"
-      ]
+      ],
+      "guideKind": "single"
     },
     {
       "published": true,
@@ -401,7 +405,8 @@
         "scan bags",
         "pick scan pack scan",
         "multiple orders training"
-      ]
+      ],
+      "guideKind": "group"
     },
     {
       "published": true,
@@ -455,7 +460,8 @@
         "replacement",
         "customer substitution",
         "subs training"
-      ]
+      ],
+      "guideKind": "group"
     },
     {
       "published": true,
@@ -491,7 +497,8 @@
         "in store scanning",
         "packing training",
         "barcode scanner"
-      ]
+      ],
+      "guideKind": "single"
     }
   ]
 }

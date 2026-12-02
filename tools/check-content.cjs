@@ -33,7 +33,12 @@ if(!errors.length){
  const faqIDs=ids(faqs,'FAQ'), guideIDs=ids(guides,'Guide');
  ids(support,'Support');
  for(const [name,items] of [['guides',guides],['faqs',faqs],['support',support],['sections',sections]])for(const item of items){if(item.published!==undefined && typeof item.published!=='boolean')fail(name+' published must be true/false: '+(item.id||item.title||item.name));}
- const videos=guides.flatMap(g=>Array.isArray(g.videos)&&g.videos.length?g.videos:[g]);
+ for(const g of guides){
+   if(!['single','group'].includes(g.guideKind))fail('Missing or unknown guide type: '+g.id);
+   if(g.videos!=null&&!Array.isArray(g.videos))fail('Invalid child video list: '+g.id);
+   if(g.guideKind==='single'&&Array.isArray(g.videos)&&g.videos.length)fail('Single video contains child videos: '+g.id);
+  }
+  const videos=guides.flatMap(g=>g.guideKind==='group'||(Array.isArray(g.videos)&&g.videos.length)?(Array.isArray(g.videos)?g.videos:[]):[g]);
  const videoIDs=ids(videos,'Video');
  const media=(ref,pathLabel)=>{
   if(!ref || typeof ref!=='string')return;
@@ -82,6 +87,6 @@ if(!errors.length){
 }
 for(const w of warnings)console.log('WARN '+w);
 for(const e of errors)console.error('ERROR '+e);
-console.log(`Checked ${faqs.length} FAQs, ${guides.length} guide rows, ${guides.flatMap(g=>Array.isArray(g.videos)&&g.videos.length?g.videos:[g]).length} video pages, ${support.length} support contacts.`);
+console.log(`Checked ${faqs.length} FAQs, ${guides.length} guide rows, ${guides.flatMap(g=>g.guideKind==='group'||(Array.isArray(g.videos)&&g.videos.length)?(Array.isArray(g.videos)?g.videos:[]):[g]).length} video pages, ${support.length} support contacts.`);
 if(errors.length){console.error(errors.length+' content issue(s) found');process.exit(1)}
 console.log('CMS content validation passed.');

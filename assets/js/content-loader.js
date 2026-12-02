@@ -171,8 +171,8 @@
         normaliseVideo(g);
         // Determine group status BEFORE filtering children. Never fall back to
         // a stale parent video when every child of a real group is hidden.
-        if (Array.isArray(g.videos) && g.videos.length > 0) {
-          g.videos = g.videos.filter(v => v.published !== false)
+        if (g.guideKind === 'group' || (Array.isArray(g.videos) && g.videos.length > 0)) {
+          g.videos = (Array.isArray(g.videos) ? g.videos : []).filter(v => v.published !== false)
             .map(normaliseVideo).filter(hasConfiguredVideo);
           verify(g.videos, 'video');
           if (g.videos.length > 0) guides.push(g);
@@ -193,7 +193,7 @@
     window.RYNLY_FAQ_SECTIONS = sections;
     // Source files use a predictable version; the individual content JSON files
     // revalidate on each load, so an editor doesn't have to change version numbers.
-    await loadScript('assets/js/app.js?v=27');
+    await loadScript('assets/js/app.js?v=28');
     await loadScript('assets/js/search.js?v=22');
   } catch(error) {
     fail(error);

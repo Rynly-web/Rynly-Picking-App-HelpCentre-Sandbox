@@ -119,59 +119,27 @@ content:
   fields:
   - name: items
     label: Guides and video groups
-    type: object
-    description: Expand a titled item to update it. The collapsed header shows its current visibility status.
+    type: block
+    description: Add a Single video or a Video group. Drag items to reorder. Expand an existing item to edit it. Do not change the type of existing items or delete them to convert them; ask the maintainer to preserve their IDs and content.
     list:
       collapsible:
         collapsed: true
         summary: '{fields.title}  ·  Visible on site: {fields.published}'
-    fields:
-    - name: published
-      label: Visible on the Help Centre
-      type: boolean
-      description: Turn off to remove this item from the public website. Hidden content remains in GitHub and can be
-        restored.
-    - name: title
-      label: Guide title
-      type: string
-      required: true
-    - name: id
-      label: Existing guide ID (locked)
-      type: string
-      hidden: true
-      readonly: true
-      description: Existing IDs are protected. For a new item, use the automatically generated ID below.
-    - name: autoId
-      label: Automatically generated ID (locked)
-      type: uuid
-      hidden: true
-      description: Generated for new items and cannot be edited. Existing entries continue using their original ID.
-      options:
-        editable: false
-        generate: false
-    - name: description
-      label: Description shown in the guide list
-      type: text
-      description: Short sentence under the title on the public Help Centre.
-    - name: videos
-      label: Individual videos in this group (Common issues / Batching)
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: '{fields.title}  ·  Visible on site: {fields.published}'
+    blockKey: guideKind
+    blocks:
+    - name: group
+      label: Video group
       fields:
       - name: published
         label: Visible on the Help Centre
         type: boolean
-        description: Turn off to hide this individual video. If the parent is hidden, all videos in its group are
-          hidden.
+        description: Turn off to remove this item from the public website. Hidden content remains in GitHub and can be restored.
       - name: title
-        label: Video title
+        label: Guide title
         type: string
         required: true
       - name: id
-        label: Existing video ID (locked)
+        label: Existing guide ID (locked)
         type: string
         hidden: true
         readonly: true
@@ -185,12 +153,261 @@ content:
           editable: false
           generate: false
       - name: description
-        label: Video description (optional)
+        label: Description shown in the guide list
         type: text
-      - name: video
-        label: Video link and orientation
+        description: Short sentence under the title on the public Help Centre.
+      - name: videos
+        label: Individual videos in this group
         type: object
-        description: Choose YouTube (Unlisted) or Vimeo and paste the video URL. Use portrait for vertical recordings.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.title}  ·  Visible on site: {fields.published}'
+        fields:
+        - name: published
+          label: Visible on the Help Centre
+          type: boolean
+          description: Turn off to hide this individual video. If the parent is hidden, all videos in its group are hidden.
+        - name: title
+          label: Video title
+          type: string
+          required: true
+        - name: id
+          label: Existing video ID (locked)
+          type: string
+          hidden: true
+          readonly: true
+          description: Existing IDs are protected. For a new item, use the automatically generated ID below.
+        - name: autoId
+          label: Automatically generated ID (locked)
+          type: uuid
+          hidden: true
+          description: Generated for new items and cannot be edited. Existing entries continue using their original ID.
+          options:
+            editable: false
+            generate: false
+        - name: description
+          label: Video description (optional)
+          type: text
+        - name: video
+          label: Video link and orientation
+          type: object
+          description: Choose YouTube (Unlisted) or Vimeo and paste the video URL. Use portrait for vertical recordings.
+          fields:
+          - name: type
+            label: Video provider
+            type: select
+            options:
+              values:
+              - name: none
+                label: No video yet
+              - name: youtube
+                label: YouTube (Unlisted)
+              - name: vimeo
+                label: Vimeo
+              - name: local
+                label: Local MP4/WebM
+          - name: id
+            label: YouTube/Vimeo link or video ID
+            type: string
+            description: Paste the full YouTube/Vimeo link, or just the video ID. An unlisted Vimeo link can include its private hash.
+          - name: hash
+            label: Vimeo unlisted hash (optional)
+            type: string
+          - name: orientation
+            label: Player orientation
+            type: select
+            options:
+              values:
+              - name: landscape
+                label: Landscape 16:9
+              - name: portrait
+                label: Portrait 9:16
+          - name: src
+            label: Local video file (optional)
+            type: file
+            options:
+              media: videos
+              extensions:
+              - mp4
+              - webm
+          - name: poster
+            label: Local video poster (optional)
+            type: image
+            options:
+              media: posters
+        - name: videoText
+          label: Description below the video (optional)
+          type: text
+          description: Optional text shown directly beneath a published video. Leave blank to hide it.
+        - name: extraInfo
+          label: What this video covers (optional)
+          type: text
+          description: Optional guidance shown above supporting material. Leave blank to hide this section; no default text is inserted.
+        - name: pdf
+          label: Supporting PDF (optional)
+          type: object
+          fields:
+          - name: src
+            label: PDF file
+            type: file
+            options:
+              media: pdfs
+              extensions:
+              - pdf
+          - name: filename
+            label: Suggested download filename
+            type: string
+          hidden: true
+        - name: slide
+          label: Supporting material (image or PDF)
+          type: object
+          fields:
+          - name: src
+            label: Upload or select image/PDF
+            type: file
+            description: Choose one image or PDF. This takes priority over an existing FAQ screenshot reference.
+            options:
+              media: attachments
+              extensions:
+              - png
+              - jpg
+              - jpeg
+              - webp
+              - pdf
+          - name: faqId
+            label: Or reuse an existing FAQ screenshot
+            type: select
+            description: Choose the FAQ containing the screenshot. No duplicate upload required. Leave blank when uploading a file above.
+            options:
+              values:
+              - name: ''
+                label: None
+              - &id001
+                name: identify-order
+                label: How do I identify which marketplace an order came from?
+              - &id002
+                name: cancel-order
+                label: How can I cancel an order?
+              - &id003
+                name: batch-picking-faq
+                label: How can I pick multiple orders at the same time?
+              - &id004
+                name: pick-scan-pack-scan
+                label: How do I use pick scan / pack scan?
+              - &id005
+                name: stuck-order
+                label: How do I clear an old or stuck order?
+              - &id006
+                name: chop-chop-payment-failure
+                label: What should I do with a Chop Chop payment failure?
+              - &id007
+                name: take-store-offline
+                label: How do I stop on-demand orders at my store?
+              - &id008
+                name: new-order-alerts
+                label: How can I keep new-order alerts ringing?
+              - &id009
+                name: find-signed-in-account
+                label: How can I see which account is signed in on a device?
+              - &id010
+                name: extra-driver
+                label: How do I request an extra driver for a large order?
+              - &id011
+                name: complete-picking-guide
+                label: Full picking app guide (41 slides)
+              - &id012
+                name: contact-support-faq
+                label: How do I contact support?
+          - name: alt
+            label: Image description (optional)
+            type: string
+            description: Brief description for screen readers when using an uploaded image.
+          description: 'Choose one: upload/select an image or PDF, OR reuse an existing FAQ screenshot. Leave both empty for no supporting material.'
+        - name: relatedFaq
+          label: Related FAQ questions
+          type: select
+          description: Choose articles that appear beneath this particular video.
+          options:
+            values: &id013
+            - *id001
+            - *id002
+            - *id003
+            - *id004
+            - *id005
+            - *id006
+            - *id007
+            - *id008
+            - *id009
+            - *id010
+            - *id011
+            - *id012
+            multiple: true
+        - name: iconColour
+          label: Icon colour
+          type: select
+          description: Brand palette only. Automatic uses the recommended treatment; icon and tile contrast adapt together.
+          options:
+            values:
+            - name: ''
+              label: Automatic (recommended)
+            - name: orange
+              label: Orange icon on teal
+            - name: orange-accent
+              label: White icon on teal — orange outline
+            - name: orange-outline
+              label: Teal icon on warm white — orange outline
+            - name: teal-100
+              label: Teal 100 (#D7E4E6)
+            - name: teal-200
+              label: Teal 200 (#B7D2D7)
+            - name: teal-300
+              label: Teal 300 (#729FA6)
+            - name: teal-500
+              label: Teal 500 (#357680)
+            - name: teal-700
+              label: Teal 700 (#285960)
+            - name: teal-800
+              label: Teal 800 (#1D4146)
+            - name: teal-900
+              label: Teal 900 (#13292D)
+            - name: white
+              label: White (#F9F4ED)
+            - name: black
+              label: Black (#1C1919)
+        - name: icon
+          label: Video icon (advanced)
+          type: select
+          options:
+            values:
+            - device
+            - bag
+            - alert
+            - bell
+            - x-circle
+            - credit-card
+            - truck
+            - layers
+            - scan
+            - refresh
+            - book
+            - headset
+            - help
+        - name: topics
+          label: Advanced — searchable topics
+          type: string
+          list: true
+          description: Optional hidden search phrases; not visible to pickers.
+        - name: searchTerms
+          label: Advanced — search synonyms
+          type: string
+          list: true
+          description: Optional alternate wording to help colleagues find this page.
+        description: Add or reorder individual tutorials. A group appears only when at least one visible tutorial has a configured video.
+      - name: video
+        label: Embedded video (single-video guides)
+        type: object
+        description: For single-video guides, choose YouTube, Vimeo or local video. For Common issues and Batching, edit the individual videos inside “Videos in this group” instead.
         fields:
         - name: type
           label: Video provider
@@ -208,8 +425,7 @@ content:
         - name: id
           label: YouTube/Vimeo link or video ID
           type: string
-          description: Paste the full YouTube/Vimeo link, or just the video ID. An unlisted Vimeo link can include its
-            private hash.
+          description: Paste the full YouTube/Vimeo link, or just the video ID. An unlisted Vimeo link can include its private hash.
         - name: hash
           label: Vimeo unlisted hash (optional)
           type: string
@@ -235,15 +451,17 @@ content:
           type: image
           options:
             media: posters
+        hidden: true
       - name: videoText
         label: Description below the video (optional)
         type: text
         description: Optional text shown directly beneath a published video. Leave blank to hide it.
+        hidden: true
       - name: extraInfo
         label: What this video covers (optional)
         type: text
-        description: Optional guidance shown above supporting material. Leave blank to hide this section; no default
-          text is inserted.
+        description: Optional guidance shown above supporting material. Leave blank to hide this section; no default text is inserted.
+        hidden: true
       - name: pdf
         label: Supporting PDF (optional)
         type: object
@@ -278,72 +496,279 @@ content:
         - name: faqId
           label: Or reuse an existing FAQ screenshot
           type: select
-          description: Choose the FAQ containing the screenshot. No duplicate upload required. Leave blank when
-            uploading a file above.
+          description: Choose the FAQ containing the screenshot. No duplicate upload required. Leave blank when uploading a file above.
           options:
             values:
             - name: ''
               label: None
-            - &id001
-              name: identify-order
+            - *id001
+            - *id002
+            - *id003
+            - *id004
+            - *id005
+            - *id006
+            - *id007
+            - *id008
+            - *id009
+            - *id010
+            - *id011
+            - *id012
+        - name: alt
+          label: Image description (optional)
+          type: string
+          description: Brief description for screen readers when using an uploaded image.
+        description: 'Choose one: upload/select an image or PDF, OR reuse an existing FAQ screenshot. Leave both empty for no supporting material.'
+        hidden: true
+      - name: relatedFaq
+        label: Related FAQ questions
+        type: select
+        description: Select FAQ articles shown at the bottom of this video page.
+        options:
+          values: *id013
+          multiple: true
+        hidden: true
+      - name: iconColour
+        label: Icon colour
+        type: select
+        description: Brand palette only. Automatic uses the recommended treatment; icon and tile contrast adapt together.
+        options:
+          values:
+          - name: ''
+            label: Automatic (recommended)
+          - name: orange
+            label: Orange icon on teal
+          - name: orange-accent
+            label: White icon on teal — orange outline
+          - name: orange-outline
+            label: Teal icon on warm white — orange outline
+          - name: teal-100
+            label: Teal 100 (#D7E4E6)
+          - name: teal-200
+            label: Teal 200 (#B7D2D7)
+          - name: teal-300
+            label: Teal 300 (#729FA6)
+          - name: teal-500
+            label: Teal 500 (#357680)
+          - name: teal-700
+            label: Teal 700 (#285960)
+          - name: teal-800
+            label: Teal 800 (#1D4146)
+          - name: teal-900
+            label: Teal 900 (#13292D)
+          - name: white
+            label: White (#F9F4ED)
+          - name: black
+            label: Black (#1C1919)
+      - name: icon
+        label: Guide icon (advanced)
+        type: select
+        options:
+          values:
+          - device
+          - bag
+          - alert
+          - bell
+          - x-circle
+          - credit-card
+          - truck
+          - layers
+          - scan
+          - refresh
+          - book
+          - headset
+          - help
+      - name: topics
+        label: Advanced — additional searchable topic phrases
+        type: string
+        list: true
+        description: Optional. These help search; they are not displayed in the guide.
+      - name: searchTerms
+        label: Advanced — search synonyms
+        type: string
+        list: true
+        description: 'Optional alternative search terms (for example: close shop, closure, pause orders).'
+    - name: single
+      label: Single video
+      fields:
+      - name: published
+        label: Visible on the Help Centre
+        type: boolean
+        description: Turn off to remove this item from the public website. Hidden content remains in GitHub and can be restored.
+      - name: title
+        label: Guide title
+        type: string
+        required: true
+      - name: id
+        label: Existing guide ID (locked)
+        type: string
+        hidden: true
+        readonly: true
+        description: Existing IDs are protected. For a new item, use the automatically generated ID below.
+      - name: autoId
+        label: Automatically generated ID (locked)
+        type: uuid
+        hidden: true
+        description: Generated for new items and cannot be edited. Existing entries continue using their original ID.
+        options:
+          editable: false
+          generate: false
+      - name: description
+        label: Description shown in the guide list
+        type: text
+        description: Short sentence under the title on the public Help Centre.
+      - name: video
+        label: Video link and orientation
+        type: object
+        description: Choose a video provider, enter its link and select the orientation.
+        fields:
+        - name: type
+          label: Video provider
+          type: select
+          options:
+            values:
+            - name: none
+              label: No video yet
+            - name: youtube
+              label: YouTube (Unlisted)
+            - name: vimeo
+              label: Vimeo
+            - name: local
+              label: Local MP4/WebM
+        - name: id
+          label: YouTube/Vimeo link or video ID
+          type: string
+          description: Paste the full YouTube/Vimeo link, or just the video ID. An unlisted Vimeo link can include its private hash.
+        - name: hash
+          label: Vimeo unlisted hash (optional)
+          type: string
+        - name: orientation
+          label: Player orientation
+          type: select
+          options:
+            values:
+            - name: landscape
+              label: Landscape 16:9
+            - name: portrait
+              label: Portrait 9:16
+        - name: src
+          label: Local video file (optional)
+          type: file
+          options:
+            media: videos
+            extensions:
+            - mp4
+            - webm
+        - name: poster
+          label: Local video poster (optional)
+          type: image
+          options:
+            media: posters
+      - name: videoText
+        label: Description below the video (optional)
+        type: text
+        description: Optional text shown directly beneath a published video. Leave blank to hide it.
+      - name: extraInfo
+        label: What this video covers (optional)
+        type: text
+        description: Optional guidance shown above supporting material. Leave blank to hide this section; no default text is inserted.
+      - name: pdf
+        label: Supporting PDF (optional)
+        type: object
+        fields:
+        - name: src
+          label: PDF file
+          type: file
+          options:
+            media: pdfs
+            extensions:
+            - pdf
+        - name: filename
+          label: Suggested download filename
+          type: string
+        hidden: true
+      - name: slide
+        label: Supporting material (image or PDF)
+        type: object
+        fields:
+        - name: src
+          label: Upload or select image/PDF
+          type: file
+          description: Choose one image or PDF. This takes priority over an existing FAQ screenshot reference.
+          options:
+            media: attachments
+            extensions:
+            - png
+            - jpg
+            - jpeg
+            - webp
+            - pdf
+        - name: faqId
+          label: Or reuse an existing FAQ screenshot
+          type: select
+          description: Choose the FAQ containing the screenshot. No duplicate upload required. Leave blank when uploading a file above.
+          options:
+            values:
+            - name: ''
+              label: None
+            - name: identify-order
               label: How do I identify which marketplace an order came from?
-            - &id002
-              name: cancel-order
+            - name: cancel-order
               label: How can I cancel an order?
-            - &id003
-              name: batch-picking-faq
+            - name: batch-picking-faq
               label: How can I pick multiple orders at the same time?
-            - &id004
-              name: pick-scan-pack-scan
+            - name: pick-scan-pack-scan
               label: How do I use pick scan / pack scan?
-            - &id005
-              name: stuck-order
+            - name: stuck-order
               label: How do I clear an old or stuck order?
-            - &id006
-              name: chop-chop-payment-failure
+            - name: chop-chop-payment-failure
               label: What should I do with a Chop Chop payment failure?
-            - &id007
-              name: take-store-offline
+            - name: take-store-offline
               label: How do I stop on-demand orders at my store?
-            - &id008
-              name: new-order-alerts
+            - name: new-order-alerts
               label: How can I keep new-order alerts ringing?
-            - &id009
-              name: find-signed-in-account
+            - name: find-signed-in-account
               label: How can I see which account is signed in on a device?
-            - &id010
-              name: extra-driver
+            - name: extra-driver
               label: How do I request an extra driver for a large order?
-            - &id011
-              name: complete-picking-guide
+            - name: complete-picking-guide
               label: Full picking app guide (41 slides)
-            - &id012
-              name: contact-support-faq
+            - name: contact-support-faq
               label: How do I contact support?
         - name: alt
           label: Image description (optional)
           type: string
           description: Brief description for screen readers when using an uploaded image.
-        description: 'Choose one: upload/select an image or PDF, OR reuse an existing FAQ screenshot. Leave both empty for
-          no supporting material.'
+        description: 'Choose one: upload/select an image or PDF, OR reuse an existing FAQ screenshot. Leave both empty for no supporting material.'
       - name: relatedFaq
         label: Related FAQ questions
         type: select
-        description: Choose articles that appear beneath this particular video.
+        description: Select FAQ articles shown at the bottom of this video page.
         options:
-          values: &id013
-          - *id001
-          - *id002
-          - *id003
-          - *id004
-          - *id005
-          - *id006
-          - *id007
-          - *id008
-          - *id009
-          - *id010
-          - *id011
-          - *id012
+          values:
+          - name: identify-order
+            label: How do I identify which marketplace an order came from?
+          - name: cancel-order
+            label: How can I cancel an order?
+          - name: batch-picking-faq
+            label: How can I pick multiple orders at the same time?
+          - name: pick-scan-pack-scan
+            label: How do I use pick scan / pack scan?
+          - name: stuck-order
+            label: How do I clear an old or stuck order?
+          - name: chop-chop-payment-failure
+            label: What should I do with a Chop Chop payment failure?
+          - name: take-store-offline
+            label: How do I stop on-demand orders at my store?
+          - name: new-order-alerts
+            label: How can I keep new-order alerts ringing?
+          - name: find-signed-in-account
+            label: How can I see which account is signed in on a device?
+          - name: extra-driver
+            label: How do I request an extra driver for a large order?
+          - name: complete-picking-guide
+            label: Full picking app guide (41 slides)
+          - name: contact-support-faq
+            label: How do I contact support?
           multiple: true
       - name: iconColour
         label: Icon colour
@@ -378,7 +803,7 @@ content:
           - name: black
             label: Black (#1C1919)
       - name: icon
-        label: Video icon (advanced)
+        label: Guide icon (advanced)
         type: select
         options:
           values:
@@ -396,200 +821,15 @@ content:
           - headset
           - help
       - name: topics
-        label: Advanced — searchable topics
+        label: Advanced — additional searchable topic phrases
         type: string
         list: true
-        description: Optional hidden search phrases; not visible to pickers.
+        description: Optional. These help search; they are not displayed in the guide.
       - name: searchTerms
         label: Advanced — search synonyms
         type: string
         list: true
-        description: Optional alternate wording to help colleagues find this page.
-      description: Expand the relevant video to add its YouTube link, slides, information and related FAQs. Leave empty
-        for a single-video guide.
-    - name: video
-      label: Embedded video (single-video guides)
-      type: object
-      description: For single-video guides, choose YouTube, Vimeo or local video. For Common issues and Batching, edit
-        the individual videos inside “Videos in this group” instead.
-      fields:
-      - name: type
-        label: Video provider
-        type: select
-        options:
-          values:
-          - name: none
-            label: No video yet
-          - name: youtube
-            label: YouTube (Unlisted)
-          - name: vimeo
-            label: Vimeo
-          - name: local
-            label: Local MP4/WebM
-      - name: id
-        label: YouTube/Vimeo link or video ID
-        type: string
-        description: Paste the full YouTube/Vimeo link, or just the video ID. An unlisted Vimeo link can include its
-          private hash.
-      - name: hash
-        label: Vimeo unlisted hash (optional)
-        type: string
-      - name: orientation
-        label: Player orientation
-        type: select
-        options:
-          values:
-          - name: landscape
-            label: Landscape 16:9
-          - name: portrait
-            label: Portrait 9:16
-      - name: src
-        label: Local video file (optional)
-        type: file
-        options:
-          media: videos
-          extensions:
-          - mp4
-          - webm
-      - name: poster
-        label: Local video poster (optional)
-        type: image
-        options:
-          media: posters
-    - name: videoText
-      label: Description below the video (optional)
-      type: text
-      description: Optional text shown directly beneath a published video. Leave blank to hide it.
-    - name: extraInfo
-      label: What this video covers (optional)
-      type: text
-      description: Optional guidance shown above supporting material. Leave blank to hide this section; no default text
-        is inserted.
-    - name: pdf
-      label: Supporting PDF (optional)
-      type: object
-      fields:
-      - name: src
-        label: PDF file
-        type: file
-        options:
-          media: pdfs
-          extensions:
-          - pdf
-      - name: filename
-        label: Suggested download filename
-        type: string
-      hidden: true
-    - name: slide
-      label: Supporting material (image or PDF)
-      type: object
-      fields:
-      - name: src
-        label: Upload or select image/PDF
-        type: file
-        description: Choose one image or PDF. This takes priority over an existing FAQ screenshot reference.
-        options:
-          media: attachments
-          extensions:
-          - png
-          - jpg
-          - jpeg
-          - webp
-          - pdf
-      - name: faqId
-        label: Or reuse an existing FAQ screenshot
-        type: select
-        description: Choose the FAQ containing the screenshot. No duplicate upload required. Leave blank when uploading
-          a file above.
-        options:
-          values:
-          - name: ''
-            label: None
-          - *id001
-          - *id002
-          - *id003
-          - *id004
-          - *id005
-          - *id006
-          - *id007
-          - *id008
-          - *id009
-          - *id010
-          - *id011
-          - *id012
-      - name: alt
-        label: Image description (optional)
-        type: string
-        description: Brief description for screen readers when using an uploaded image.
-      description: 'Choose one: upload/select an image or PDF, OR reuse an existing FAQ screenshot. Leave both empty for no
-        supporting material.'
-    - name: relatedFaq
-      label: Related FAQ questions
-      type: select
-      description: Select FAQ articles shown at the bottom of this video page.
-      options:
-        values: *id013
-        multiple: true
-    - name: iconColour
-      label: Icon colour
-      type: select
-      description: Brand palette only. Automatic uses the recommended treatment; icon and tile contrast adapt together.
-      options:
-        values:
-        - name: ''
-          label: Automatic (recommended)
-        - name: orange
-          label: Orange icon on teal
-        - name: orange-accent
-          label: White icon on teal — orange outline
-        - name: orange-outline
-          label: Teal icon on warm white — orange outline
-        - name: teal-100
-          label: Teal 100 (#D7E4E6)
-        - name: teal-200
-          label: Teal 200 (#B7D2D7)
-        - name: teal-300
-          label: Teal 300 (#729FA6)
-        - name: teal-500
-          label: Teal 500 (#357680)
-        - name: teal-700
-          label: Teal 700 (#285960)
-        - name: teal-800
-          label: Teal 800 (#1D4146)
-        - name: teal-900
-          label: Teal 900 (#13292D)
-        - name: white
-          label: White (#F9F4ED)
-        - name: black
-          label: Black (#1C1919)
-    - name: icon
-      label: Guide icon (advanced)
-      type: select
-      options:
-        values:
-        - device
-        - bag
-        - alert
-        - bell
-        - x-circle
-        - credit-card
-        - truck
-        - layers
-        - scan
-        - refresh
-        - book
-        - headset
-        - help
-    - name: topics
-      label: Advanced — additional searchable topic phrases
-      type: string
-      list: true
-      description: Optional. These help search; they are not displayed in the guide.
-    - name: searchTerms
-      label: Advanced — search synonyms
-      type: string
-      list: true
-      description: 'Optional alternative search terms (for example: close shop, closure, pause orders).'
+        description: 'Optional alternative search terms (for example: close shop, closure, pause orders).'
 - name: faqs
   label: Help centre articles
   type: file
@@ -1038,6 +1278,28 @@ content:
     label: Video playback guidance (all videos)
     type: text
     description: "Shared note below every video, not individual tutorial instructions. Edit once to update all videos. Use the words 'open the video directly' to insert the clickable link; otherwise a direct link is added automatically. Blank leaves only the link."
+  - name: youtubeCaptionsDefault
+    label: YouTube captions on by default (all videos)
+    type: boolean
+    default: true
+    description: Requests captions automatically when a YouTube video plays, if a caption track exists. Off follows the viewer’s YouTube preference. Does not autoplay videos.
+  - name: youtubeCaptionSize
+    label: YouTube default caption size (all videos)
+    type: select
+    default: '2'
+    description: Applies to every embedded YouTube video when the caption controls are available. Viewers can still change the size. No effect on Vimeo or local videos.
+    options:
+      values:
+      - name: '-1'
+        label: Smaller (-1)
+      - name: '0'
+        label: Standard (0)
+      - name: '1'
+        label: Medium (1)
+      - name: '2'
+        label: Large (2)
+      - name: '3'
+        label: Extra large (3)
   - name: home
     label: Home cards
     type: object

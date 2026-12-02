@@ -4,6 +4,7 @@
 // Called only inside an isolated GitHub Actions checkout. Never targets prod.
 const fs=require('node:fs');
 const {convert,grouped}=require('./faq-layout.cjs');
+const {migrateGuides}=require('./guide-layout.cjs');
 const {execFileSync}=require('node:child_process');
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:16*1024*1024}).trim();
 const files={faqs:'content/faqs.json',guides:'content/guides.json',support:'content/support.json',site:'content/site.json',sections:'content/sections.json'};
@@ -31,6 +32,14 @@ if(revision){
 let raw=git('show',revision+':'+file)+'\n';
 const before=JSON.parse(fs.readFileSync(file,'utf8'));
 let restored=JSON.parse(raw);
+if(i.section==='guides'){
+ restored=migrateGuides(restored);
+ raw=JSON.stringify(restored,null,2)+'\n';
+}
+if(i.section==='site'){
+ for(const key of ['youtubeCaptionsDefault','youtubeCaptionSize']) if(!Object.hasOwn(restored,key)&&Object.hasOwn(before,key))restored[key]=before[key];
+ raw=JSON.stringify(restored,null,2)+'\n';
+}
 if(i.section==='faqs'&&grouped(before)){
  const oldSections=JSON.parse(git('show',revision+':content/sections.json'));
  restored=convert(restored,oldSections);

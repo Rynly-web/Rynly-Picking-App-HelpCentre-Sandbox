@@ -24,7 +24,7 @@ assert m.migrate_faqs(raw)==(raw,[])
 css=(root/'assets/css/v26-brand.css').read_text(); schema=(root/'.pages.yml').read_text()
 assert 'assets/css/v26-brand.css?v=26' in (root/'index.html').read_text()
 assert all(f'[data-icon-colour="{key}"]' in css for key,_ in m.COLORS if key)
-assert len(re.findall(r'^\s*- name: (?:iconColour|contactIconColour|guidesIconColour|faqIconColour)$',schema,re.M))==6
+assert len(re.findall(r'^\s*- name: (?:iconColour|contactIconColour|guidesIconColour|faqIconColour)$',schema,re.M))==(7 if 'blockKey: guideKind' in schema else 6)
 for name in ('publish-production','restore-uat','restore-uat-history'):
  assert f'- name: {name}\n' in schema
 assert 'hidden: true' in schema[schema.index('label: Legacy supporting material (retained for older saves)'):].split('fields:',1)[0]

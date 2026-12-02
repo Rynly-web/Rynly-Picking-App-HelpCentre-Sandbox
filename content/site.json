@@ -54,5 +54,7 @@
     "help articles",
     "common problems",
     "support information"
-  ]
+  ],
+  "youtubeCaptionsDefault": true,
+  "youtubeCaptionSize": "2"
 }
