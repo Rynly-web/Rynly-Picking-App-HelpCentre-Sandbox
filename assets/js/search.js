@@ -107,6 +107,7 @@
     data.supportSettings?.supportEmailNote || site.supportEmailNote || 'CC ondemand@sainsburys.co.uk',
     data.supportSettings?.operationalReminderTitle || '',
     data.supportSettings?.operationalReminderText || '',
+    ...(data.supportSettings?.supportNotice?.published === true ? [data.supportSettings.supportNotice.title || '', data.supportSettings.supportNotice.text || ''] : []),
     'Technical service desk, marketplace contact details'
   ].join(' '), 1.25, site.searchTermsSupport);
   if (site.home?.showGuides !== false)

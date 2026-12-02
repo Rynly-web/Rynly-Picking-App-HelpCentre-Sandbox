@@ -235,8 +235,24 @@
 
     const reminder = notice(supportSettings.operationalReminderTitle || site.operationalReminderTitle || "Operational reminder", supportSettings.operationalReminderText || site.operationalReminderText || "For extra drivers or taking a store offline, use the dedicated marketplace support contacts and approved procedures; Rynly support cannot take the store offline.");
     const sections = {contacts: grid, email, reminder};
+    // V31: independent, opt-in support notice. Reuse the existing notice style.
+    const customNotice = supportSettings.supportNotice;
+    if (customNotice?.published === true) {
+      const title = cleanText(customNotice.title);
+      const text = cleanText(customNotice.text);
+      if (title || text) {
+        const allowedIcons = new Set(["alert", "help", "check", "phone", "headset", "book", "file", "clock"]);
+        const icon = allowedIcons.has(customNotice.icon) ? customNotice.icon : "alert";
+        const box = notice(title, text);
+        box.firstElementChild.replaceWith(svg(icon));
+        const copy = box.lastElementChild;
+        if (!title) copy.querySelector("h3")?.remove();
+        if (!text) copy.querySelector("p")?.remove();
+        sections.supportNotice = box;
+      }
+    }
     const requested = Array.isArray(supportSettings.sectionOrder) ? supportSettings.sectionOrder : [];
-    const order = [...new Set([...requested, "contacts", "email", "reminder"])];
+    const order = [...new Set([...requested, "contacts", "email", "reminder", "supportNotice"])];
     const stack = n("div", "support-section-stack");
     for (const key of order) {
       if (typeof key === "string" && Object.prototype.hasOwnProperty.call(sections, key)) stack.append(sections[key]);

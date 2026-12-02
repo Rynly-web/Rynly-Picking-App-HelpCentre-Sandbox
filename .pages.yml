@@ -1199,9 +1199,9 @@ content:
   - name: sectionOrder
     label: Support page section order
     type: select
-    description: Drag the three sections into the desired website order. Each section appears once; missing sections are appended automatically.
+    description: Drag sections into the desired website order. Each section appears once; missing sections are appended automatically. The support notice only appears when enabled and populated.
     list:
-      max: 3
+      max: 4
     options:
       values:
       - name: contacts
@@ -1210,6 +1210,37 @@ content:
         label: Rynly support email
       - name: reminder
         label: Operational reminder
+      - name: supportNotice
+        label: Support notice
+  - name: supportNotice
+    label: Support notice (optional)
+    type: object
+    description: Independent notice using the operational reminder styling. Move it using Support page section order.
+    fields:
+    - name: published
+      label: Show support notice
+      type: boolean
+      default: false
+    - name: title
+      label: Notice heading (optional)
+      type: string
+    - name: text
+      label: Notice text
+      type: text
+    - name: icon
+      label: Notice icon
+      type: select
+      default: alert
+      options:
+        values:
+        - { name: alert, label: Warning triangle }
+        - { name: help, label: Help / information }
+        - { name: check, label: Check mark }
+        - { name: phone, label: Telephone }
+        - { name: headset, label: Headset }
+        - { name: book, label: Guide / book }
+        - { name: file, label: Document }
+        - { name: clock, label: Clock }
   - name: items
     label: Partner contacts
     type: object
