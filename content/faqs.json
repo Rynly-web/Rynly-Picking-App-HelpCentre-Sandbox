@@ -565,12 +565,15 @@
           "autoId": "3ccca4d5-9847-448f-b70e-01b794bacb36",
           "blocks": [
             {
-              "text": "Open the account or settings area of the Rynly Picking App to check which picker account is active on the device.",
-              "type": "paragraph"
+              "textAbove": "1.  Open the Rynly picking app. Tap the three lines in the top right, then tap ‘Settings’ next to the cog.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/01-open-settings.png",
+              "bullets": [],
+              "type": "image"
             },
             {
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ10.png",
-              "alt": "Rynly account settings and signed-in user",
+              "textAbove": "2.  On the ‘Device Settings’ screen, look for ‘Logged in as’ at the bottom. The account shown there is the one signed in on that handset.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/04-signed-in-store-login-highlighted.png",
+              "textBelow": "Use a different store login on each handset so all handsets can receive new-order alerts.",
               "bullets": [],
               "type": "image"
             }
