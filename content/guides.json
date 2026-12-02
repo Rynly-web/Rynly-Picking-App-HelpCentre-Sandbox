@@ -6,7 +6,6 @@
       "id": "logging-in-getting-started",
       "autoId": "2c32fc0c-116b-403a-894a-5edec3785031",
       "description": "Navigate the picking dashboard, deliveries, order history and help.",
-      "videos": [],
       "video": {
         "type": "youtube"
       },
@@ -303,7 +302,6 @@
       "id": "requesting-an-extra-courier",
       "autoId": "dfad4c75-236f-4907-b150-528885acf5eb",
       "description": "Learn how to request additional couriers for large orders. Available for Uber Eats and non-marketplace orders.",
-      "videos": [],
       "video": {
         "type": "youtube",
         "id": "https://youtube.com/shorts/tR2fmFmYlaY?feature=share",
@@ -366,7 +364,8 @@
           "description": "A short tutorial video demonstrating how to pick and complete a batch of orders in the Rynly app.",
           "video": {
             "type": "youtube",
-            "id": "https://youtube.com/shorts/86fNr_Ve9TA"
+            "id": "https://youtube.com/shorts/86fNr_Ve9TA",
+            "orientation": "portrait"
           },
           "pdf": {},
           "slide": {},
@@ -469,7 +468,6 @@
       "id": "in-store-barcode-scanning",
       "autoId": "39bd522a-c470-47b0-9212-d96ae1fe2f41",
       "description": "Scan items in store and prepare the completed order for handoff.",
-      "videos": [],
       "video": {
         "type": "none"
       },
