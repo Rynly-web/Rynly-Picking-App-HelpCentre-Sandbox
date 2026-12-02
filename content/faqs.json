@@ -613,7 +613,7 @@
           "autoId": "1a59fc1a-d8ed-466f-a5f8-8e5592678c3a",
           "blocks": [
             {
-              "text": "The previous Help Centre states that the process differs by marketplace. Confirm the current policy before requesting additional courier capacity.",
+              "text": "For Uber Eats and Chop Chop, request an extra driver in the Rynly Picking App. For Just Eat and Deliveroo, follow the steps below.",
               "type": "paragraph"
             },
             {
@@ -621,7 +621,7 @@
               "type": "heading"
             },
             {
-              "text": "For large orders, an extra courier may be requested automatically, with Just Eat contacting the store. If a second courier does not arrive, contact Just Eat support.",
+              "text": "Just Eat may arrange an extra driver automatically for a large order and let the store know. If you’re expecting a second driver and they don’t arrive, make a note of the order number before calling Just Eat support. There’s a link to support numbers at the bottom of this page.",
               "type": "paragraph"
             },
             {
@@ -629,7 +629,7 @@
               "type": "heading"
             },
             {
-              "text": "Contact Deliveroo support for assistance.",
+              "text": "Make a note of the order number and find your merchant number in the Deliveroo Hub before calling Deliveroo support. There’s a link to support numbers at the bottom of this page.",
               "type": "paragraph"
             },
             {
@@ -637,12 +637,15 @@
               "type": "heading"
             },
             {
-              "text": "Follow the marketplace-specific workflow illustrated in the original guidance.",
-              "type": "paragraph"
+              "textAbove": "1.  Open the Uber Eats order in ‘Picking’ or ‘Ready’, then tap ‘Couriers’.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/01-uber-eats-couriers.png",
+              "bullets": [],
+              "type": "image"
             },
             {
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ4.png",
-              "alt": "Uber Eats request-extra-driver guidance",
+              "textAbove": "2.  Tap ‘Request Extra Courier’.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/02-uber-eats-request-extra-courier.png",
+              "textBelow": "If you still need help, make a note of the order number before calling Uber Eats support. There’s a link to support numbers at the bottom of this page.",
               "bullets": [],
               "type": "image"
             },
@@ -651,19 +654,16 @@
               "type": "heading"
             },
             {
-              "text": "The old procedure describes requesting an additional driver after the original courier request becomes eligible. Verify the current trigger before using this process.",
-              "type": "paragraph"
-            },
-            {
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/FAQ5.png",
-              "alt": "Chop Chop request-extra-driver guidance",
+              "textAbove": "Tap the car icon at the top of the app, then select the delivery for the order.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/03-chop-chop-deliveries.png",
               "bullets": [],
               "type": "image"
             },
             {
-              "title": "Who should I call?",
-              "text": "Use Contact support to see the latest published partner numbers.",
-              "type": "notice"
+              "textAbove": "2.  When ‘Request Extra Driver’ appears, tap it.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/04-chop-chop-request-extra-driver.png",
+              "bullets": [],
+              "type": "image"
             }
           ],
           "slide": {
@@ -672,7 +672,7 @@
           "relatedGuides": [
             "requesting-an-extra-courier"
           ],
-          "supportLink": false,
+          "supportLink": true,
           "icon": "truck",
           "searchTerms": [
             "request more drivers",
