@@ -1224,8 +1224,13 @@ content:
       type: boolean
       description: Turn off to remove this item from the public website. Hidden content remains in GitHub and can be
         restored.
+    - name: asNotice
+      label: Display as an operational reminder
+      type: boolean
+      default: false
+      description: Turn on to use the reminder styling for this entry only. If guidance is blank, the name becomes the notice text. Telephone numbers are retained.
     - name: name
-      label: Partner/team name
+      label: Partner/team name or notice text
       type: string
       required: true
     - name: id
@@ -1246,7 +1251,7 @@ content:
       label: Support telephone number
       type: string
     - name: description
-      label: When colleagues should contact this team
+      label: Contact guidance / notice details (optional)
       type: text
   - name: supportEmail
     label: Rynly support email

@@ -203,6 +203,19 @@
     append(app, back("", "Help Centre"), head(null, cleanText(supportSettings.supportPageTitle) || "Contact support"));
     const grid = n("div", "support-grid");
     data.support.forEach(item => {
+      // Optional support notice; ordinary contact cards are unchanged.
+      if (item.asNotice === true) {
+        const hasGuidance = Boolean(cleanText(item.description));
+        const box = notice(hasGuidance ? item.name : "", hasGuidance ? item.description : item.name);
+        box.style.gridColumn = "1 / -1";
+        const copy = box.lastElementChild;
+        if (!hasGuidance) copy.querySelector("h3")?.remove();
+        if (cleanText(item.phone)) {
+          copy.append(append(n("div", "support-actions"), n("span", "support-phone", item.phone)));
+        }
+        grid.append(box);
+        return;
+      }
       const card = n("section", "support-card");
       append(card,
         n("h2", "support-name", item.name),
