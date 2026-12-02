@@ -21,8 +21,11 @@
       "id": "js-tech",
       "autoId": "84769dfe-2098-4584-b1fc-104a668ef750",
       "phone": "0345 603 2638",
-      "description": "Call for tech issues or if all delivery services are down. If you need the service desk to switch off a service, ask them to log the request as a P2.",
-      "bullets": []
+      "description": "",
+      "bullets": [
+        "Call for tech issues or if all delivery services are down.",
+        " If you need the service desk to switch off a service, ask them to log the request as a P2."
+      ]
     },
     {
       "published": true,
@@ -31,8 +34,10 @@
       "id": "just-eat",
       "autoId": "ecfd3044-2ec2-4785-95fc-114929e803d4",
       "phone": "0208 736 2000",
-      "description": "Extra courier requests or issues with Just Eat orders.",
-      "bullets": []
+      "description": "",
+      "bullets": [
+        "Extra courier requests or issues with Just Eat orders."
+      ]
     },
     {
       "published": true,
