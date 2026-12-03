@@ -764,7 +764,7 @@
               "type": "notice"
             },
             {
-              "text": "You can access the store’s picking metric dashboard as a manager. You will need to ensure that the picking account is set as a manager. The metrics dashboard provides an overview on order volume and size, as well as item availability, substitution rate, and Items per hour.",
+              "text": "You can access the store’s picking metric dashboard as a manager. The metrics dashboard provides an overview on order volume and size, as well as item availability, substitution rate, and Items per hour.",
               "type": "paragraph"
             },
             {
@@ -821,6 +821,23 @@
             {
               "text": "The metrics dashboard provides visibility into operational performance, picking metrics, and inventory trends. ",
               "type": "paragraph"
+            },
+            {
+              "text": "Metrics",
+              "type": "heading"
+            },
+            {
+              "textAbove": "Metrics",
+              "bullets": [],
+              "type": "image"
+            },
+            {
+              "text": "Inventory",
+              "type": "heading"
+            },
+            {
+              "bullets": [],
+              "type": "image"
             }
           ],
           "slide": {
