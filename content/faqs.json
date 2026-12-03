@@ -823,19 +823,19 @@
               "type": "paragraph"
             },
             {
-              "textAbove": "1. Open the Rynly picking app. Make sure the picking app is logged in as a hub manager",
+              "textAbove": "1. Open the Rynly picking app. Make sure the picking app is logged in as a hub manager using the ID that will have been shared with you.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/step1-2.png",
               "bullets": [],
               "type": "image"
             },
             {
-              "textAbove": "2. Tap the three lines in the top right, then tap ‘Metrics’. If ‘Metrics’ does not appear, then you’re not logged in as a hub manager",
+              "textAbove": "2. Tap the three lines in the top right, then tap ‘Metrics’. If ‘Metrics’ does not appear, then you’re not logged in as a hub manager.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/step2-2.png",
               "bullets": [],
               "type": "image"
             },
             {
-              "textAbove": "3. The metrics will be populated within the ‘Picking Overview’ section. To view inventory insights, tap on ‘Inventory’",
+              "textAbove": "3. The metrics will be populated within the ‘Picking Overview’ section. To view inventory insights, tap on ‘Inventory’.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/step3-2.png",
               "bullets": [],
               "type": "image"
