@@ -834,7 +834,7 @@
                 "Items per hour – How many items a picker picks per hour of picking time. Picking time runs from when the picker is assigned an order to when picking is completed. A higher number means faster picking.",
                 "Substitution rate – The percentage of originally requested items that were unavailable and successfully replaced with a substitute.",
                 "Scan rate – The percentage of picked items that were scanned on the Zebra device, rather than being manually picked. A higher rate means picked items are accurate, and traceable.",
-                "Item Availability – The percentage of desired items a customer wanted that were picked. A low figure means customers are not receiving the items they initially ordered. Use the ‘Inventory’ section of the dashboard to see where the stock gaps are."
+                "Item Availability – The percentage of desired items a customer wanted that were picked. A low figure means customers are not receiving the items they initially ordered. "
               ],
               "type": "list"
             },
