@@ -752,6 +752,57 @@
           "slideDeck": {
             "skip": []
           }
+        },
+        {
+          "published": true,
+          "title": "How do I access the metric dashboard for the store?",
+          "autoId": "b246abdc-0640-4b4a-ade5-f1e0f037907c",
+          "blocks": [
+            {
+              "text": "You can access the store’s picking metric dashboard as a manager. You will need to ensure that the picking account is set as a manager. The metrics dashboard provides an overview on order volume and size, as well as item availability, substitution rate, and Items per hour.\n\nNote: Access is restricted to designated hub managers",
+              "type": "paragraph"
+            },
+            {
+              "textAbove": "1. Open the Rynly picking app. Make sure the picking app is logged in as a hub manager",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/step1-1.png",
+              "bullets": [],
+              "type": "image"
+            },
+            {
+              "textAbove": "2. Tap the three lines in the top right, then tap ‘Metrics’. If ‘Metrics’ does not appear, then you’re not logged in as a hub manager",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/step2-1.png",
+              "bullets": [],
+              "type": "image"
+            },
+            {
+              "textAbove": "3. The metrics will be populated within the ‘Picking Overview’ section. To view inventory insights, tap on ‘Inventory’",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/step3-1.png",
+              "bullets": [],
+              "type": "image"
+            },
+            {
+              "textAbove": "4. To filter metrics for a specific date range, click on the calendar icon",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/step-4-2.png",
+              "bullets": [],
+              "type": "image"
+            },
+            {
+              "textAbove": "5. Specify the date range for the data to be displayed. To view metrics for one day, keep ‘From’ / ‘To’ as the same date.",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/step-5-1.png",
+              "bullets": [],
+              "type": "image"
+            }
+          ],
+          "slide": {
+            "bullets": []
+          },
+          "relatedVideosIntro": "",
+          "relatedGuides": [],
+          "supportLink": false,
+          "searchTerms": [],
+          "slideDeck": {
+            "skip": []
+          }
         }
       ]
     }
