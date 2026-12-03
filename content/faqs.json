@@ -828,9 +828,15 @@
               "type": "heading"
             },
             {
-              "textAbove": "Metrics",
-              "bullets": [],
-              "type": "image"
+              "items": [
+                "Orders – The total number of orders that have been marked as delivered",
+                "Items – The number of successfully picked items across all orders",
+                "Items per hour – This is the hourly rate of items picked",
+                "Substitution rate – This is the rate of original items that were unavailable, but were successfully substituted ",
+                "Scan rate – The rate of items picked that were scanned by the Zebra / Picking device",
+                "Item Availability – The percentage of desired items a customer wanted that were picked"
+              ],
+              "type": "list"
             },
             {
               "text": "Inventory",
