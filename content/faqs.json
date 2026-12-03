@@ -830,11 +830,11 @@
             {
               "items": [
                 "Orders – The total number of orders that have been marked as delivered",
-                "Items – The number of successfully picked items across all orders",
-                "Items per hour – This is the hourly rate of items picked",
-                "Substitution rate – This is the rate of original items that were unavailable, but were successfully substituted ",
-                "Scan rate – The rate of items picked that were scanned by the Zebra / Picking device",
-                "Item Availability – The percentage of desired items a customer wanted that were picked"
+                "Items – The number of successfully picked items across all orders. If several of the same products are picked, each one counts as an item. Items that were unavailable and not picked are not included.",
+                "Items per hour – How many items a picker picks per hour of picking time. Picking time runs from when the picker is assigned an order to when picking is completed. A higher number means faster picking.",
+                "Substitution rate – The percentage of originally requested items that were unavailable and successfully replaced with a substitute.",
+                "Scan rate – The percentage of picked items that were scanned on the Zebra device, rather than being manually picked. A higher rate means picked items are accurate, and traceable.",
+                "Item Availability – The percentage of desired items a customer wanted that were picked. A low figure means customers are not receiving the items they initially ordered. Use the ‘Inventory’ section of the dashboard to see where the stock gaps are."
               ],
               "type": "list"
             },
