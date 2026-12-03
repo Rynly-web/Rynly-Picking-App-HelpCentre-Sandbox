@@ -804,6 +804,7 @@
           "relatedVideosIntro": "",
           "relatedGuides": [],
           "supportLink": false,
+          "iconColour": "orange-outline",
           "searchTerms": [],
           "slideDeck": {
             "skip": []
