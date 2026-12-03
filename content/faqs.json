@@ -808,6 +808,30 @@
           "slideDeck": {
             "skip": []
           }
+        },
+        {
+          "published": true,
+          "title": "How do I interpret picking metrics?",
+          "autoId": "4515750f-3570-49e7-964b-44b4d2a50e18",
+          "blocks": [
+            {
+              "bullets": [],
+              "type": "notice"
+            },
+            {
+              "text": "The metrics dashboard provides visibility into operational performance, picking metrics, and inventory trends. ",
+              "type": "paragraph"
+            }
+          ],
+          "slide": {
+            "bullets": []
+          },
+          "relatedGuides": [],
+          "supportLink": false,
+          "searchTerms": [],
+          "slideDeck": {
+            "skip": []
+          }
         }
       ]
     }
