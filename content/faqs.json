@@ -815,11 +815,12 @@
           "autoId": "4515750f-3570-49e7-964b-44b4d2a50e18",
           "blocks": [
             {
+              "text": "Note: Access is restricted to designated hub managers",
               "bullets": [],
               "type": "notice"
             },
             {
-              "text": "The metrics dashboard provides visibility into operational performance, picking metrics, and inventory trends. ",
+              "text": "The metrics dashboard provides visibility into operational performance, picking metrics, and inventory trends. This article dives into the meaning of each metric used within the metric dashboard for the store.",
               "type": "paragraph"
             },
             {
