@@ -800,7 +800,10 @@
           "supportLink": false,
           "iconColour": "orange-outline",
           "icon": "book",
-          "searchTerms": [],
+          "searchTerms": [
+            "metrics",
+            "dashboard"
+          ],
           "slideDeck": {
             "skip": []
           }
