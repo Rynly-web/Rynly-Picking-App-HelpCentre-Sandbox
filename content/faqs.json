@@ -774,11 +774,11 @@
             {
               "items": [
                 "Orders – The total number of orders that have been marked as delivered",
-                "Items – The number of successfully picked items across all orders. If several of the same products are picked, each one counts as an item. Items that were unavailable and not picked are not included.",
+                "Items – The number of successfully picked items across all orders. If several of the same products are picked, each one counts as an item. ",
                 "Items per hour – How many items a picker picks per hour of picking time. Picking time runs from when the picker is assigned an order to when picking is completed. A higher number means faster picking.",
-                "Substitution rate – The percentage of originally requested items that were unavailable and successfully replaced with a substitute.",
+                "Substitution rate – The percentage of originally requested items that were unavailable that were successfully replaced with a substitute.",
                 "Scan rate – The percentage of picked items that were scanned on the Zebra device, rather than being manually picked. A higher rate means picked items are accurate, and traceable.",
-                "Item Availability – The percentage of desired items a customer wanted that were picked. A low figure means customers are not receiving the items they initially ordered. "
+                "Item Availability – The percentage of desired items a customer wanted that were picked. A low figure means customers are not receiving the items they initially ordered (subs are not included as available). "
               ],
               "type": "list"
             },
@@ -788,7 +788,7 @@
             },
             {
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/screenshot-2026-12-03-at-12-31-48.png",
-              "textBelow": "Use the ‘Inventory’ section of the dashboard to see the most-ordered items that are available or unavailable.",
+              "textBelow": "Use 'Most ordered items' in the ‘Inventory’ section of the dashboard to understand which products are most in demand with your OnDemand customers.\n\nUse 'Top Unavailable Items' to understand which items were most often ordered by customers but were unavailable and therefore subbed or removed from the basket.",
               "bullets": [],
               "type": "image"
             }
