@@ -37,7 +37,7 @@ if(i.section==='guides'){
  raw=JSON.stringify(restored,null,2)+'\n';
 }
 if(i.section==='site'){
- for(const key of ['youtubeCaptionsDefault','youtubeCaptionSize']) if(!Object.hasOwn(restored,key)&&Object.hasOwn(before,key))restored[key]=before[key];
+ for(const key of ['youtubeCaptionsDefault','youtubeCaptionSize','youtubeMuteDefault']) if(!Object.hasOwn(restored,key)&&Object.hasOwn(before,key))restored[key]=before[key];
  raw=JSON.stringify(restored,null,2)+'\n';
 }
 if(i.section==='faqs'&&grouped(before)){

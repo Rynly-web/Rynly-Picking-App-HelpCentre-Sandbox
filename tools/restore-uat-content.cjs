@@ -19,7 +19,7 @@ for (const key of ['guidesTitle','guidesSubtitle','guidesIconColour','guidesIcon
 if (Object.hasOwn(uatSite,'searchTermsGuides')) prodSite.searchTermsGuides=uatSite.searchTermsGuides;
 // V23: keep the shared playback note with the UAT video drafts.
 if (Object.hasOwn(uatSite,'videoPlaybackGuidance')) prodSite.videoPlaybackGuidance=uatSite.videoPlaybackGuidance;
-for(const key of ['youtubeCaptionsDefault','youtubeCaptionSize']) {
+for(const key of ['youtubeCaptionsDefault','youtubeCaptionSize','youtubeMuteDefault']) {
  if(Object.hasOwn(uatSite,key))prodSite[key]=uatSite[key]; else delete prodSite[key];
 }
 const replacements={site:prodSite};

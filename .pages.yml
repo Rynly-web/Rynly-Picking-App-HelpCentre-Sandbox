@@ -1361,6 +1361,11 @@ content:
         label: Large (2)
       - name: '3'
         label: Extra large (3)
+  - name: youtubeMuteDefault
+    label: "YouTube videos muted by default (all videos)"
+    type: "boolean"
+    default: true
+    description: "Start embedded YouTube videos muted when the player API is ready. Viewers can unmute using the player controls. Off leaves normal YouTube audio behaviour. Does not change Vimeo, local videos or order alerts."
   - name: home
     label: Home cards
     type: object

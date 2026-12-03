@@ -193,7 +193,7 @@
     window.RYNLY_FAQ_SECTIONS = sections;
     // Source files use a predictable version; the individual content JSON files
     // revalidate on each load, so an editor doesn't have to change version numbers.
-    await loadScript('assets/js/app.js?v=34');
+    await loadScript('assets/js/app.js?v=35');
     await loadScript('assets/js/search.js?v=32');
   } catch(error) {
     fail(error);

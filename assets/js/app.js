@@ -400,7 +400,20 @@
             player.setOption('captions', 'fontSize', youtubeCaptionSize());
           } catch (_) { applied = false; }
         }
-        const player = new YT.Player(iframe, {events:{onReady:setSize,onApiChange:setSize}});
+        // V35: initial mute only; never override the viewer after readiness.
+        const muteByDefault = site.youtubeMuteDefault !== false;
+        let initialAudioApplied = false;
+        function onReady(event) {
+          if (!iframe.isConnected) return;
+          if (!initialAudioApplied) {
+            initialAudioApplied = true;
+            if (muteByDefault) {
+              try { event.target.mute(); } catch (_) { /* Keep the embed usable. */ }
+            }
+          }
+          setSize(event);
+        }
+        const player = new YT.Player(iframe, {events:{onReady,onApiChange:setSize}});
         youtubePlayers.add(player);
       });
     }).catch(() => { /* Existing embed/direct link still work if API is blocked. */ });

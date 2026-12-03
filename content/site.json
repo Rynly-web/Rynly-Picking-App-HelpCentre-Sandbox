@@ -1,4 +1,5 @@
 {
+  "youtubeMuteDefault": true,
   "videoInfoPlaceholder": "[Place any extra info here to be beside the training video]",
   "siteName": "Rynly Picking App Help Centre",
   "videoPlaybackGuidance": "If playback is blocked on your device, open the video directly.",
