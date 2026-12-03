@@ -132,14 +132,14 @@
             },
             {
               "textAbove": "Open the first available order and tap 'Accept Order'. Select the next order you want to pick in the batch and tap 'Add to batch'. Repeat for each order you want to add.",
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/01-add-to-batch.png",
-              "alt": "Select batch picking",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/add-to-batch-highlighted.png",
+              "alt": "Add to batch",
               "bullets": [],
               "type": "image"
             },
             {
               "textAbove": "This will appear if you are already at the maximum batch picking limit.",
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/02-batch-limit.png",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/screenshot-2026-12-03-100334.png",
               "alt": "Notification of batching limits",
               "bullets": [],
               "type": "image"
@@ -150,13 +150,13 @@
             },
             {
               "textAbove": "Tap 'Start Picking', or tap 'Add + start picking' when you add the last order. Once you start picking, finish the batch before you accept or add any more orders.\n\nThe Batch tab shows items from all the orders together. Scan and pack the items as you go. To see items for one order, tap 'Filter' and select the order number.",
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/03-batch-tab.png",
-              "alt": "Batch and filter tabs",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/batch-tab-highlighted.png",
+              "alt": "Batch tab highlighted",
               "bullets": [],
               "type": "image"
             },
             {
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/04-filter-orders.png",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/filter-orders-highlighted.png",
               "alt": "Filter orders",
               "bullets": [],
               "type": "image"
@@ -167,13 +167,13 @@
             },
             {
               "textAbove": "When 'Picking complete?' appears, check the two tabs:\n- Picked shows the orders you’ve picked. Check them, then tap 'Confirm' to complete them together.\n- Unavailable shows orders where every item was marked as unavailable. Tap 'Cancel order' for each of those orders and follow the instructions on screen.",
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/05-review-picked.png",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/screenshot-2026-12-03-101006.png",
               "alt": "Finished picking batches",
               "bullets": [],
               "type": "image"
             },
             {
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/06-review-unavailable.png",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/screenshot-2026-12-03-101018.png",
               "alt": "Cancel order with no items available",
               "bullets": [],
               "type": "image"
@@ -184,7 +184,7 @@
             },
             {
               "textAbove": "A green tick shows that the order is complete. If the app shows a locker code, scan it to place the bags in the locker.\n\nIf an order shows an error, read the message and follow any instructions on screen. ",
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/07-completed-orders.png",
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/screenshot-2026-12-03-101114.png",
               "bullets": [],
               "type": "image"
             }
