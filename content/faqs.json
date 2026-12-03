@@ -755,6 +755,58 @@
         },
         {
           "published": true,
+          "title": "How do I interpret picking metrics?",
+          "autoId": "4515750f-3570-49e7-964b-44b4d2a50e18",
+          "blocks": [
+            {
+              "text": "Note: Access is restricted to designated hub managers",
+              "bullets": [],
+              "type": "notice"
+            },
+            {
+              "text": "The metrics dashboard provides visibility into operational performance, picking metrics, and inventory trends. This article dives into the meaning of each metric used within the metric dashboard for the store.",
+              "type": "paragraph"
+            },
+            {
+              "text": "Metric defintions",
+              "type": "heading"
+            },
+            {
+              "items": [
+                "Orders – The total number of orders that have been marked as delivered",
+                "Items – The number of successfully picked items across all orders. If several of the same products are picked, each one counts as an item. Items that were unavailable and not picked are not included.",
+                "Items per hour – How many items a picker picks per hour of picking time. Picking time runs from when the picker is assigned an order to when picking is completed. A higher number means faster picking.",
+                "Substitution rate – The percentage of originally requested items that were unavailable and successfully replaced with a substitute.",
+                "Scan rate – The percentage of picked items that were scanned on the Zebra device, rather than being manually picked. A higher rate means picked items are accurate, and traceable.",
+                "Item Availability – The percentage of desired items a customer wanted that were picked. A low figure means customers are not receiving the items they initially ordered. "
+              ],
+              "type": "list"
+            },
+            {
+              "text": "View Inventory Trends",
+              "type": "heading"
+            },
+            {
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/screenshot-2026-12-03-at-12-31-48.png",
+              "textBelow": "Use the ‘Inventory’ section of the dashboard to see the most-ordered items that are available or unavailable.",
+              "bullets": [],
+              "type": "image"
+            }
+          ],
+          "slide": {
+            "bullets": []
+          },
+          "relatedGuides": [],
+          "supportLink": false,
+          "iconColour": "orange-outline",
+          "icon": "book",
+          "searchTerms": [],
+          "slideDeck": {
+            "skip": []
+          }
+        },
+        {
+          "published": true,
           "title": "How do I access the metric dashboard for the store?",
           "autoId": "b246abdc-0640-4b4a-ade5-f1e0f037907c",
           "blocks": [
@@ -802,57 +854,6 @@
             "bullets": []
           },
           "relatedVideosIntro": "",
-          "relatedGuides": [],
-          "supportLink": false,
-          "iconColour": "orange-outline",
-          "searchTerms": [],
-          "slideDeck": {
-            "skip": []
-          }
-        },
-        {
-          "published": true,
-          "title": "How do I interpret picking metrics?",
-          "autoId": "4515750f-3570-49e7-964b-44b4d2a50e18",
-          "blocks": [
-            {
-              "text": "Note: Access is restricted to designated hub managers",
-              "bullets": [],
-              "type": "notice"
-            },
-            {
-              "text": "The metrics dashboard provides visibility into operational performance, picking metrics, and inventory trends. This article dives into the meaning of each metric used within the metric dashboard for the store.",
-              "type": "paragraph"
-            },
-            {
-              "text": "Metric defintions",
-              "type": "heading"
-            },
-            {
-              "items": [
-                "Orders – The total number of orders that have been marked as delivered",
-                "Items – The number of successfully picked items across all orders. If several of the same products are picked, each one counts as an item. Items that were unavailable and not picked are not included.",
-                "Items per hour – How many items a picker picks per hour of picking time. Picking time runs from when the picker is assigned an order to when picking is completed. A higher number means faster picking.",
-                "Substitution rate – The percentage of originally requested items that were unavailable and successfully replaced with a substitute.",
-                "Scan rate – The percentage of picked items that were scanned on the Zebra device, rather than being manually picked. A higher rate means picked items are accurate, and traceable.",
-                "Item Availability – The percentage of desired items a customer wanted that were picked. A low figure means customers are not receiving the items they initially ordered. "
-              ],
-              "type": "list"
-            },
-            {
-              "text": "View Inventory Trends",
-              "type": "heading"
-            },
-            {
-              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/screenshot-2026-12-03-at-12-31-48.png",
-              "textBelow": "Use the ‘Inventory’ section of the dashboard to see the most-ordered items that are available or unavailable.",
-              "bullets": [],
-              "type": "image"
-            }
-          ],
-          "slide": {
-            "bullets": []
-          },
           "relatedGuides": [],
           "supportLink": false,
           "iconColour": "orange-outline",
