@@ -837,14 +837,6 @@
                 "Item Availability – The percentage of desired items a customer wanted that were picked. A low figure means customers are not receiving the items they initially ordered. Use the ‘Inventory’ section of the dashboard to see where the stock gaps are."
               ],
               "type": "list"
-            },
-            {
-              "text": "Inventory",
-              "type": "heading"
-            },
-            {
-              "bullets": [],
-              "type": "image"
             }
           ],
           "slide": {
