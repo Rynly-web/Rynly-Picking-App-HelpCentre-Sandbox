@@ -824,7 +824,7 @@
               "type": "paragraph"
             },
             {
-              "text": "Metrics",
+              "text": "Metric defintions",
               "type": "heading"
             },
             {
@@ -837,6 +837,12 @@
                 "Item Availability – The percentage of desired items a customer wanted that were picked. A low figure means customers are not receiving the items they initially ordered. Use the ‘Inventory’ section of the dashboard to see where the stock gaps are."
               ],
               "type": "list"
+            },
+            {
+              "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/screenshot-2026-12-03-at-12-31-48.png",
+              "textBelow": "Use the ‘Inventory’ section of the dashboard to see the most-ordered items that are available or unavailable.",
+              "bullets": [],
+              "type": "image"
             }
           ],
           "slide": {
