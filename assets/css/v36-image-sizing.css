@@ -1,0 +1,19 @@
+/* V36: opt-in image preview sizing. No rules apply to existing/default images. */
+.zoomable-image[data-image-display-size="compact"] { --rynly-image-preview-width: 320px; }
+.zoomable-image[data-image-display-size="standard"] { --rynly-image-preview-width: 480px; }
+.zoomable-image[data-image-display-size="large"] { --rynly-image-preview-width: 640px; }
+.zoomable-image[data-image-display-size="full"] { --rynly-image-preview-width: 100%; }
+.zoomable-image[data-image-display-size] {
+  width: 100%;
+  max-width: var(--rynly-image-preview-width, 100%);
+  margin-inline: auto;
+  min-width: 0;
+}
+.zoomable-image[data-image-display-size] picture { display: block; }
+.zoomable-image[data-image-display-size] .article-image,
+.zoomable-image[data-image-display-size] .slide-image {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}

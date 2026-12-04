@@ -319,6 +319,22 @@ content:
               - &id012
                 name: contact-support-faq
                 label: How do I contact support?
+          - name: imageDisplaySize
+            label: Image display size (optional)
+            type: select
+            description: Changes only this image preview, not the uploaded file. Existing keeps the current layout. Sizes fit smaller screens automatically. Ignored for PDFs.
+            options:
+              values:
+              - name: original
+                label: Existing size (unchanged)
+              - name: compact
+                label: Compact (up to 320 px)
+              - name: standard
+                label: Standard (up to 480 px)
+              - name: large
+                label: Large (up to 640 px)
+              - name: full
+                label: Full available width
           - name: alt
             label: Image description (optional)
             type: string
@@ -513,6 +529,22 @@ content:
             - *id010
             - *id011
             - *id012
+        - name: imageDisplaySize
+          label: Image display size (optional)
+          type: select
+          description: Changes only this image preview, not the uploaded file. Existing keeps the current layout. Sizes fit smaller screens automatically. Ignored for PDFs.
+          options:
+            values:
+            - name: original
+              label: Existing size (unchanged)
+            - name: compact
+              label: Compact (up to 320 px)
+            - name: standard
+              label: Standard (up to 480 px)
+            - name: large
+              label: Large (up to 640 px)
+            - name: full
+              label: Full available width
         - name: alt
           label: Image description (optional)
           type: string
@@ -734,6 +766,22 @@ content:
               label: Full picking app guide (41 slides)
             - name: contact-support-faq
               label: How do I contact support?
+        - name: imageDisplaySize
+          label: Image display size (optional)
+          type: select
+          description: Changes only this image preview, not the uploaded file. Existing keeps the current layout. Sizes fit smaller screens automatically. Ignored for PDFs.
+          options:
+            values:
+            - name: original
+              label: Existing size (unchanged)
+            - name: compact
+              label: Compact (up to 320 px)
+            - name: standard
+              label: Standard (up to 480 px)
+            - name: large
+              label: Large (up to 640 px)
+            - name: full
+              label: Full available width
         - name: alt
           label: Image description (optional)
           type: string
@@ -973,6 +1021,22 @@ content:
               - *id010
               - *id011
               - *id012
+          - name: imageDisplaySize
+            label: Image display size (optional)
+            type: select
+            description: Changes only this image preview, not the uploaded file. Existing keeps the current layout. Sizes fit smaller screens automatically. Ignored for PDFs.
+            options:
+              values:
+              - name: original
+                label: Existing size (unchanged)
+              - name: compact
+                label: Compact (up to 320 px)
+              - name: standard
+                label: Standard (up to 480 px)
+              - name: large
+                label: Large (up to 640 px)
+              - name: full
+                label: Full available width
           - name: alt
             label: Accessibility description (screen readers, optional)
             type: string
@@ -1031,6 +1095,22 @@ content:
             - *id010
             - *id011
             - *id012
+        - name: imageDisplaySize
+          label: Image display size (optional)
+          type: select
+          description: Changes only this image preview, not the uploaded file. Existing keeps the current layout. Sizes fit smaller screens automatically. Ignored for PDFs.
+          options:
+            values:
+            - name: original
+              label: Existing size (unchanged)
+            - name: compact
+              label: Compact (up to 320 px)
+            - name: standard
+              label: Standard (up to 480 px)
+            - name: large
+              label: Large (up to 640 px)
+            - name: full
+              label: Full available width
         - name: alt
           label: Accessibility description (optional)
           type: string

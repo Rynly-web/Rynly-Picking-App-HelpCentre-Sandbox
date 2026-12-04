@@ -636,8 +636,12 @@
     img.dataset.originalPath = path;
     img.src = path;
   }
-  function zoomableImage(img, label) {
+  function zoomableImage(img, label, imageDisplaySize) {
     const button = n("button", "zoomable-image");
+    // V36: opt-in image display size; legacy sizing is untouched.
+    if (["compact", "standard", "large", "full"].includes(imageDisplaySize)) {
+      button.dataset.imageDisplaySize = imageDisplaySize;
+    }
     button.type = "button";
     button.setAttribute("aria-label", "Enlarge image: " + (label || "Instruction screenshot"));
     const picture = n('picture');
@@ -728,7 +732,7 @@
           figure.replaceChildren(fallback);
         }
       });
-      figure.append(zoomableImage(img, img.alt));
+      figure.append(zoomableImage(img, img.alt, item.slide?.imageDisplaySize));
       setImageSource(img, imageCandidates[0]);
       card.append(figure);
     }
@@ -928,7 +932,7 @@
         });
         if (sources.length) {
           setImageSource(image, sources[0]);
-          figure.append(zoomableImage(image, image.alt));
+          figure.append(zoomableImage(image, image.alt, block.imageDisplaySize));
         } else {
           const fallback = n("div", "figure-placeholder");
           append(fallback, svg("file"), n("strong", "", "Screenshot unavailable"));
