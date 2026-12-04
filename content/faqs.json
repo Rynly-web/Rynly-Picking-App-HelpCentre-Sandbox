@@ -819,7 +819,7 @@
               "type": "notice"
             },
             {
-              "text": "You can access the store’s picking metric dashboard as a manager. The metrics dashboard provides an overview on order volume and size, as well as item availability, substitution rate, and Items per hour.",
+              "text": "You can access the store’s picking metric dashboard as a manager via a browser. The metrics dashboard provides an overview on order volume and size, as well as item availability, substitution rate, and Items per hour.",
               "type": "paragraph"
             },
             {
