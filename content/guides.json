@@ -164,14 +164,14 @@
       "guideKind": "group"
     },
     {
-      "published": true,
+      "published": false,
       "title": "Common issues",
       "id": "troubleshooting-common-issues",
       "autoId": "cf6c5caf-4079-4a7c-beb7-0d2277d0e7bd",
       "description": "Choose a problem to watch its troubleshooting video.",
       "videos": [
         {
-          "published": true,
+          "published": false,
           "title": "How to troubleshoot new order alerts",
           "id": "new-order-alerts-video",
           "autoId": "510d3c4a-3992-4d5d-aba4-cb2ad6473417",
@@ -209,7 +209,7 @@
           ]
         },
         {
-          "published": true,
+          "published": false,
           "title": "How to cancel an order — by marketplace",
           "id": "cancelling-order-by-marketplace",
           "autoId": "922dda7b-fd09-4029-a5c6-86d271e62ded",
@@ -243,7 +243,7 @@
           ]
         },
         {
-          "published": true,
+          "published": false,
           "title": "Missing payments",
           "id": "missing-payments",
           "autoId": "ed80f8c1-356c-4fee-9d5f-de4a6063f67c",
