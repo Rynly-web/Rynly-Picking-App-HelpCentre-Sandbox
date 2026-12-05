@@ -1,7 +1,7 @@
 {
   "items": [
     {
-      "published": true,
+      "published": false,
       "title": "Logging in & getting started",
       "id": "logging-in-getting-started",
       "autoId": "2c32fc0c-116b-403a-894a-5edec3785031",
@@ -299,7 +299,7 @@
       "guideKind": "group"
     },
     {
-      "published": false,
+      "published": true,
       "title": "Requesting an extra courier",
       "id": "requesting-an-extra-courier",
       "autoId": "dfad4c75-236f-4907-b150-528885acf5eb",
@@ -495,7 +495,7 @@
       "guideKind": "group"
     },
     {
-      "published": true,
+      "published": false,
       "title": "In-store barcode scanning & packing an order",
       "id": "in-store-barcode-scanning",
       "autoId": "39bd522a-c470-47b0-9212-d96ae1fe2f41",
