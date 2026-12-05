@@ -414,7 +414,7 @@
       "title": "Substitutions",
       "id": "substitutions-deep-dive",
       "autoId": "556aec4b-d7e1-4081-88f0-b43353c93e31",
-      "description": "A short tutorial video demonstrating how to substitute an out-of-stock item with an alternative product.",
+      "description": "Learn how to manage out-of-stock items during the picking process by selecting suitable alternative products, following the substitution workflow, and ensuring the correct replacement item is added to the order.",
       "videos": [
         {
           "published": true,
