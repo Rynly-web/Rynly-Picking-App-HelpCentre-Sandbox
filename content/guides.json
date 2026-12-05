@@ -429,7 +429,37 @@
           "pdf": {},
           "slide": {},
           "relatedFaq": [],
+          "iconColour": "orange-outline",
+          "icon": "x-circle",
           "topics": [],
+          "searchTerms": [
+            "Substitute Items",
+            "Items Unavailable",
+            "Out of Stock",
+            "Replacement"
+          ]
+        },
+        {
+          "published": true,
+          "title": "How to Substitute Deliveroo Items",
+          "autoId": "dcd20111-9122-478c-a897-f8fb995fb579",
+          "description": "Understand how Deliveroo-specific item preferences affect the picking process, including how to identify Priority items, handle items marked “Remove if unavailable,” and manage products that cannot be fulfilled.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/g7vEjY9ooAg?feature=share",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [],
+          "iconColour": "orange-outline",
+          "icon": "x-circle",
+          "topics": [
+            "Substitute Items",
+            "Item Unavailable",
+            "Priority Items",
+            "Out of Stock"
+          ],
           "searchTerms": []
         }
       ],
