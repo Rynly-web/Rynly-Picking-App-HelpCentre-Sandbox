@@ -437,7 +437,7 @@
           "slide": {},
           "relatedFaq": [],
           "iconColour": "orange-outline",
-          "icon": "x-circle",
+          "icon": "refresh",
           "topics": [],
           "searchTerms": [
             "Substitute Items",
@@ -460,7 +460,7 @@
           "slide": {},
           "relatedFaq": [],
           "iconColour": "orange-outline",
-          "icon": "x-circle",
+          "icon": "refresh",
           "topics": [
             "Substitute Items",
             "Item Unavailable",
@@ -483,7 +483,7 @@
         "cancel-order",
         "batch-picking-faq"
       ],
-      "iconColour": "teal-800",
+      "iconColour": "orange-outline",
       "icon": "refresh",
       "topics": [
         "Marketplace-specific substitution processes",
