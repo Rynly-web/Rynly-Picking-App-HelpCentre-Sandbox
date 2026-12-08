@@ -468,6 +468,30 @@
             "Out of Stock"
           ],
           "searchTerms": []
+        },
+        {
+          "published": true,
+          "title": "How to Substitute Uber Eats Items",
+          "autoId": "0cb50400-ebd8-479c-b134-f8cfd06364e6",
+          "description": "Understand how Uber Eats-specific substitution options affect the picking process, including how to handle Customer Desired and Require Approval substitutions, propose alternative items, respond to customer requests, and manage pending approvals.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/95UUosYSqww",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [],
+          "iconColour": "orange-outline",
+          "icon": "refresh",
+          "topics": [
+            "Uber Eats Orders",
+            "Substitutions",
+            "Replacements",
+            "Out of Stock",
+            "Uber Eats Substitutions"
+          ],
+          "searchTerms": []
         }
       ],
       "video": {
