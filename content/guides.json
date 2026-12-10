@@ -168,11 +168,11 @@
       "guideKind": "group"
     },
     {
-      "published": false,
-      "title": "Common issues",
+      "published": true,
+      "title": "App Features & Settings",
       "id": "troubleshooting-common-issues",
       "autoId": "cf6c5caf-4079-4a7c-beb7-0d2277d0e7bd",
-      "description": "Choose a problem to watch its troubleshooting video.",
+      "description": "Short tutorials covering key app features, settings, and everyday management tools to help pickers navigate and get the most out of the Rynly app.",
       "videos": [
         {
           "published": false,
@@ -280,6 +280,45 @@
             "payment not going through",
             "unpaid order"
           ]
+        },
+        {
+          "published": true,
+          "title": "How to Adjust Uber Eats Availability",
+          "autoId": "eb3b3d35-4df9-4d99-8d1d-5954773cfd7d",
+          "description": "Learn how to manage Uber Eats store availability by extending order preparation time with Busy Mode or temporarily taking your store offline to stop receiving orders.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/F0sRUEiQ_W8",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {
+            "faqId": "take-store-offline"
+          },
+          "relatedFaq": [],
+          "iconColour": "orange-outline",
+          "icon": "help",
+          "topics": [
+            "Offline Uber Eats",
+            "Extend Uber Eats Pick Time"
+          ],
+          "searchTerms": []
+        },
+        {
+          "published": true,
+          "title": "How to Manage Uber Eats Availability",
+          "autoId": "44cbb04e-7fd1-4276-98fd-1c0bcce4418e",
+          "description": "Short tutorials covering key app features, settings, and everyday management tools to help you navigate and get the most out of the Rynly app.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/F0sRUEiQ_W8",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [],
+          "topics": [],
+          "searchTerms": []
         }
       ],
       "video": {},
@@ -290,9 +329,12 @@
         "new-order-alerts",
         "find-signed-in-account"
       ],
-      "iconColour": "teal-800",
-      "icon": "alert",
-      "topics": [],
+      "iconColour": "orange-outline",
+      "icon": "help",
+      "topics": [
+        "Extend or Offline Uber Eats Orders",
+        "Uber Eats"
+      ],
       "searchTerms": [
         "troubleshooting",
         "problems",
