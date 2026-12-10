@@ -133,6 +133,7 @@
             {
               "textAbove": "Open the first available order and tap 'Accept Order'. Select the next order you want to pick in the batch and tap 'Add to batch'. Repeat for each order you want to add.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/add-to-batch-highlighted.png",
+              "imageDisplaySize": "compact",
               "alt": "Add to batch",
               "bullets": [],
               "type": "image"
