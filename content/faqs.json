@@ -401,6 +401,7 @@
             {
               "textAbove": "1. On the main screen of the Rynly picking app, tap ‘Online’ at the bottom.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/01-tap-online.png",
+              "imageDisplaySize": "standard",
               "alt": "Online pill",
               "bullets": [],
               "type": "image"
