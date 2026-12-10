@@ -303,22 +303,6 @@
             "Extend Uber Eats Pick Time"
           ],
           "searchTerms": []
-        },
-        {
-          "published": true,
-          "title": "How to Manage Uber Eats Availability",
-          "autoId": "44cbb04e-7fd1-4276-98fd-1c0bcce4418e",
-          "description": "Short tutorials covering key app features, settings, and everyday management tools to help you navigate and get the most out of the Rynly app.",
-          "video": {
-            "type": "youtube",
-            "id": "https://youtube.com/shorts/F0sRUEiQ_W8",
-            "orientation": "portrait"
-          },
-          "pdf": {},
-          "slide": {},
-          "relatedFaq": [],
-          "topics": [],
-          "searchTerms": []
         }
       ],
       "video": {},
