@@ -653,12 +653,14 @@
             {
               "textAbove": "Tap the car icon at the top of the app, then select the delivery for the order.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/03-chop-chop-deliveries.png",
+              "imageDisplaySize": "standard",
               "bullets": [],
               "type": "image"
             },
             {
               "textAbove": "2.  When ‘Request Extra Driver’ appears, tap it.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/04-chop-chop-request-extra-driver.png",
+              "imageDisplaySize": "standard",
               "bullets": [],
               "type": "image"
             }
