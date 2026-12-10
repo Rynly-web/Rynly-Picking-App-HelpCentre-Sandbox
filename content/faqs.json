@@ -232,7 +232,7 @@
             {
               "textAbove": "Accept the order. When the app asks you to assign bags, scan the barcode on each bag you’ll use - make a judgement on how many bags you'll need for each order. Each bag needs its own barcode. Tap 'Update' when you’ve added them all.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/01-assign-bags.png",
-              "imageDisplaySize": "standard",
+              "imageDisplaySize": "compact",
               "alt": "Assign bags",
               "bullets": [],
               "type": "image"
