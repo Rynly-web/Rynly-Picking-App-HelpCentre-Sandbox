@@ -355,6 +355,7 @@
             {
               "textAbove": "If you see the red ‘Payment collection failed’ message, do not hand the order over to the courier.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/01-payment-collection-failed.png",
+              "imageDisplaySize": "standard",
               "textBelow": "1. Make a note of the order number.\n2. Call the Chop Chop Contact Centre on 0333 070 3602.\n3. Give them the order number and tell them the payment has failed.",
               "bullets": [],
               "type": "image"
