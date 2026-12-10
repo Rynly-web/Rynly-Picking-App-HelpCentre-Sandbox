@@ -488,6 +488,7 @@
             {
               "textAbove": "Open the Rynly picking app. If you see ‘Click anywhere to start’, tap anywhere on the screen to turn on audio alerts.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/01-enable-audio-alerts.png",
+              "imageDisplaySize": "standard",
               "bullets": [],
               "type": "image"
             },
@@ -498,6 +499,7 @@
             {
               "textAbove": "Turn up the volume on the handset. In Rynly, open the menu in the top right and tap ‘Settings’. Turn up ‘Package Available Alert Volume’, then tap ‘Save’.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/02-alert-volume.png",
+              "imageDisplaySize": "standard",
               "bullets": [],
               "type": "image"
             },
@@ -508,6 +510,7 @@
             {
               "textAbove": "When you’ve finished using Rynly, return to the handset’s home screen. Swiping the Rynly app up and off the screen in the list of open apps closes it and stops alerts.\n\nWhen the handset is locked, look for the ‘Rynly Hub’ card that says ‘Audio alerts enabled’.",
               "src": "/Rynly-Picking-App-HelpCentre-Sandbox/assets/images/faq/screenshot-20261203-151306.png",
+              "imageDisplaySize": "standard",
               "textBelow": "If this is not visible on your device lock screen - the app is closed and you will not receive audible alerts.",
               "bullets": [],
               "type": "image"
