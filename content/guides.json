@@ -117,6 +117,29 @@
         },
         {
           "published": true,
+          "title": "How to Pick Meal Deal Items",
+          "autoId": "c99c9949-8d35-4889-8761-5aeb1e067b05",
+          "description": "Understand how to pick Meal Deal bundle items, including how to identify bundle items, access their picking options, and handle unavailable items. Learn how to remove previously picked items and ensure all items in a bundle are marked with the same picking outcome.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/w49ns2ER8Ys?feature=share",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [],
+          "iconColour": "orange-outline",
+          "icon": "layers",
+          "topics": [
+            "Meal Deals",
+            "Bundles",
+            "Lunch Deals",
+            "Promotions"
+          ],
+          "searchTerms": []
+        },
+        {
+          "published": true,
           "title": "Order Picking: Full Process",
           "autoId": "4b9b118f-09ef-44d2-8913-8136d24efe5e",
           "description": "A complete step-by-step walkthrough of the Rynly order picking process, covering everything from accepting an order to completing the pick.",
