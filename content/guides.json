@@ -306,6 +306,29 @@
         },
         {
           "published": true,
+          "title": "Review App Menu Options",
+          "autoId": "fe2f4914-f2b3-4269-8e81-a31fe50ea746",
+          "description": "A quick tour of the picking app menu, covering the Metrics dashboard, order history, delivery tracking, Help Center and app settings.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/uA_ebMTkuCA?feature=share",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [
+            "find-signed-in-account",
+            "new-order-alerts",
+            "extra-driver",
+            "contact-support-faq"
+          ],
+          "iconColour": "orange-outline",
+          "icon": "help",
+          "topics": [],
+          "searchTerms": []
+        },
+        {
+          "published": true,
           "title": "How to Adjust Uber Eats Availability",
           "autoId": "eb3b3d35-4df9-4d99-8d1d-5954773cfd7d",
           "description": "Learn how to manage Uber Eats store availability by extending order preparation time with Busy Mode or temporarily taking your store offline to stop receiving orders.",
