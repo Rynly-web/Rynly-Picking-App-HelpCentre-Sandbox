@@ -140,6 +140,31 @@
         },
         {
           "published": true,
+          "title": "How to Scan Bags for an Order",
+          "autoId": "71f85fad-408e-4d05-beff-528d1b331038",
+          "description": "Learn how to assign bags to orders, scan picked items into the correct bags, and add additional bags during the picking process to support accurate order fulfilment.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/XgrNPKFtKlw?feature=share",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [
+            "pick-scan-pack-scan"
+          ],
+          "iconColour": "orange-outline",
+          "icon": "scan",
+          "topics": [
+            "Bag scanning",
+            "How to scan bags",
+            "Pick scan, pack scan",
+            "Add bags to an order"
+          ],
+          "searchTerms": []
+        },
+        {
+          "published": true,
           "title": "Order Picking: Full Process",
           "autoId": "4b9b118f-09ef-44d2-8913-8136d24efe5e",
           "description": "A complete step-by-step walkthrough of the Rynly order picking process, covering everything from accepting an order to completing the pick.",
