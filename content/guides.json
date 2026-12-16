@@ -223,6 +223,90 @@
       "description": "Short tutorials covering key app features, settings, and everyday management tools to help pickers navigate and get the most out of the Rynly app.",
       "videos": [
         {
+          "published": true,
+          "title": "Review App Menu Options",
+          "autoId": "fe2f4914-f2b3-4269-8e81-a31fe50ea746",
+          "description": "A quick tour of the picking app menu, covering the Metrics dashboard, order history, delivery tracking, Help Center and app settings.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/uA_ebMTkuCA?feature=share",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [
+            "find-signed-in-account",
+            "new-order-alerts",
+            "extra-driver",
+            "contact-support-faq"
+          ],
+          "iconColour": "orange-outline",
+          "icon": "help",
+          "topics": [],
+          "searchTerms": []
+        },
+        {
+          "published": true,
+          "title": "How to Manage and Cancel an Order",
+          "id": "cancelling-order-by-marketplace",
+          "autoId": "922dda7b-fd09-4029-a5c6-86d271e62ded",
+          "description": "Learn how to manage active orders, access order details, release orders back to the picking queue, and cancel orders across Uber Eats, Deliveroo, Just Eat and Chop Chop.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/ow8E37V2w9g?feature=share",
+            "orientation": "portrait"
+          },
+          "videoText": "",
+          "pdf": {
+            "filename": "cancelling-an-order.pdf"
+          },
+          "slide": {},
+          "relatedFaq": [
+            "cancel-order",
+            "identify-order",
+            "contact-support-faq"
+          ],
+          "iconColour": "orange-outline",
+          "icon": "x-circle",
+          "topics": [
+            "Cancel an order",
+            "Marketplace-specific cancellation procedures",
+            "Order management options",
+            "Order settings"
+          ],
+          "searchTerms": [
+            "cancel Chop Chop order",
+            "different marketplace cancellations",
+            "cancel just eat order",
+            "cancel uber eats order",
+            "cancel deliveroo order",
+            "cancellation procedure"
+          ]
+        },
+        {
+          "published": true,
+          "title": "How to Adjust Uber Eats Availability",
+          "autoId": "eb3b3d35-4df9-4d99-8d1d-5954773cfd7d",
+          "description": "Learn how to manage Uber Eats store availability by extending order preparation time with Busy Mode or temporarily taking your store offline to stop receiving orders.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/F0sRUEiQ_W8",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {
+            "faqId": "take-store-offline"
+          },
+          "relatedFaq": [],
+          "iconColour": "orange-outline",
+          "icon": "help",
+          "topics": [
+            "Offline Uber Eats",
+            "Extend Uber Eats Pick Time"
+          ],
+          "searchTerms": []
+        },
+        {
           "published": false,
           "title": "How to troubleshoot new order alerts",
           "id": "new-order-alerts-video",
@@ -260,120 +344,6 @@
             "alarm",
             "notifications troubleshooting"
           ]
-        },
-        {
-          "published": false,
-          "title": "How to cancel an order — by marketplace",
-          "id": "cancelling-order-by-marketplace",
-          "autoId": "922dda7b-fd09-4029-a5c6-86d271e62ded",
-          "description": "Understand different cancellation processes for each marketplace.",
-          "video": {
-            "type": "none"
-          },
-          "videoText": "How order cancellation steps differ across marketplace partners.",
-          "pdf": {
-            "filename": "cancelling-an-order.pdf"
-          },
-          "slide": {},
-          "relatedFaq": [
-            "cancel-order",
-            "identify-order",
-            "contact-support-faq"
-          ],
-          "icon": "x-circle",
-          "topics": [
-            "Identifying the order marketplace",
-            "Marketplace-specific cancellation procedures",
-            "Where to get partner support"
-          ],
-          "searchTerms": [
-            "cancel order video",
-            "different marketplace cancellations",
-            "cancel just eat order",
-            "cancel uber eats order",
-            "cancel deliveroo order",
-            "cancellation procedure"
-          ]
-        },
-        {
-          "published": false,
-          "title": "Missing payments",
-          "id": "missing-payments",
-          "autoId": "ed80f8c1-356c-4fee-9d5f-de4a6063f67c",
-          "description": "Recognise a missing or failed payment and find the correct support process.",
-          "video": {
-            "type": "none"
-          },
-          "videoText": "The steps to investigate a missing or failed payment during an on-demand order.",
-          "pdf": {
-            "filename": "missing-payments.pdf"
-          },
-          "slide": {},
-          "relatedFaq": [
-            "chop-chop-payment-failure",
-            "contact-support-faq"
-          ],
-          "icon": "credit-card",
-          "topics": [
-            "Identifying a payment problem",
-            "Checking the relevant order",
-            "When to escalate for support"
-          ],
-          "searchTerms": [
-            "missing payment",
-            "payment failure",
-            "payment declined",
-            "failed to pay",
-            "chop chop payment",
-            "payment not going through",
-            "unpaid order"
-          ]
-        },
-        {
-          "published": true,
-          "title": "Review App Menu Options",
-          "autoId": "fe2f4914-f2b3-4269-8e81-a31fe50ea746",
-          "description": "A quick tour of the picking app menu, covering the Metrics dashboard, order history, delivery tracking, Help Center and app settings.",
-          "video": {
-            "type": "youtube",
-            "id": "https://youtube.com/shorts/uA_ebMTkuCA?feature=share",
-            "orientation": "portrait"
-          },
-          "pdf": {},
-          "slide": {},
-          "relatedFaq": [
-            "find-signed-in-account",
-            "new-order-alerts",
-            "extra-driver",
-            "contact-support-faq"
-          ],
-          "iconColour": "orange-outline",
-          "icon": "help",
-          "topics": [],
-          "searchTerms": []
-        },
-        {
-          "published": true,
-          "title": "How to Adjust Uber Eats Availability",
-          "autoId": "eb3b3d35-4df9-4d99-8d1d-5954773cfd7d",
-          "description": "Learn how to manage Uber Eats store availability by extending order preparation time with Busy Mode or temporarily taking your store offline to stop receiving orders.",
-          "video": {
-            "type": "youtube",
-            "id": "https://youtube.com/shorts/F0sRUEiQ_W8",
-            "orientation": "portrait"
-          },
-          "pdf": {},
-          "slide": {
-            "faqId": "take-store-offline"
-          },
-          "relatedFaq": [],
-          "iconColour": "orange-outline",
-          "icon": "help",
-          "topics": [
-            "Offline Uber Eats",
-            "Extend Uber Eats Pick Time"
-          ],
-          "searchTerms": []
         }
       ],
       "video": {},
