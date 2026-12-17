@@ -307,6 +307,30 @@
           "searchTerms": []
         },
         {
+          "published": true,
+          "title": "Deliveroo Order Alerts",
+          "autoId": "588a51fb-f181-4ac8-bc12-d01c57a05d5c",
+          "description": "Learn how Deliveroo order reminders and cancellation risk alerts help pickers identify unclaimed orders and prioritize orders before they are automatically cancelled.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/2Ve8GBnZQZk?feature=share",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [],
+          "iconColour": "orange-outline",
+          "icon": "alert",
+          "topics": [
+            "Order alerts",
+            "Deliveroo order alerts",
+            "Deliveroo stale orders",
+            "Deliveroo at risk of cancellation",
+            "Rejected orders"
+          ],
+          "searchTerms": []
+        },
+        {
           "published": false,
           "title": "How to troubleshoot new order alerts",
           "id": "new-order-alerts-video",
