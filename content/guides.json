@@ -331,6 +331,31 @@
           "searchTerms": []
         },
         {
+          "published": true,
+          "title": "Courier ETA and Arrival Alerts",
+          "autoId": "8beceb88-cc53-40e5-8986-0c69f0022c25",
+          "description": "Learn how to monitor courier status, view ETA and expected pickup times, receive courier arrival alerts, and access Manage Couriers directly from the Active Picking screen.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/NrmvhkCKcKc?feature=share",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [
+            "extra-driver"
+          ],
+          "iconColour": "orange-outline",
+          "icon": "alert",
+          "topics": [
+            "Courier ETAs",
+            "Courier Arrival",
+            "Courier Alerts",
+            "Order Handoff"
+          ],
+          "searchTerms": []
+        },
+        {
           "published": false,
           "title": "How to troubleshoot new order alerts",
           "id": "new-order-alerts-video",
