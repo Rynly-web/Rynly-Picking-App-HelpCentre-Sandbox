@@ -356,6 +356,30 @@
           "searchTerms": []
         },
         {
+          "published": true,
+          "title": "How to Manually Clear an Order",
+          "autoId": "e9d8aa32-158e-4adf-90e6-d918e5751183",
+          "description": "Learn how to manually complete and clear an order when it becomes stuck, including adding an explanatory note and notifying the relevant marketplace if order details need correcting.",
+          "video": {
+            "type": "youtube",
+            "id": "https://youtube.com/shorts/sF5ArRsTdW0?feature=share",
+            "orientation": "portrait"
+          },
+          "pdf": {},
+          "slide": {},
+          "relatedFaq": [
+            "stuck-order"
+          ],
+          "iconColour": "orange-outline",
+          "icon": "help",
+          "topics": [
+            "Clear an order",
+            "Manually clear a stuck order",
+            "Delete an order"
+          ],
+          "searchTerms": []
+        },
+        {
           "published": false,
           "title": "How to troubleshoot new order alerts",
           "id": "new-order-alerts-video",
