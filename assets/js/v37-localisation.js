@@ -7,6 +7,15 @@
   const list = value => Array.isArray(value) ? value : [];
   const state = {language:'en', available:[], fields:new Set(), content:{}, ui:{}, missing:0, original:null};
   const english = ['en','English','English'];
+  // Representative regional flags; language names and ISO codes remain authoritative.
+  const LANGUAGE_FLAGS = Object.freeze({
+    en:'🇬🇧', pl:'🇵🇱', ro:'🇷🇴', pa:'🇮🇳', ur:'🇵🇰', hi:'🇮🇳', bn:'🇧🇩',
+    gu:'🇮🇳', ta:'🇮🇳', te:'🇮🇳', ml:'🇮🇳', ne:'🇳🇵', ar:'🇸🇦', fa:'🇮🇷',
+    so:'🇸🇴', tr:'🇹🇷', pt:'🇵🇹', es:'🇪🇸', fr:'🇫🇷', it:'🇮🇹', lt:'🇱🇹',
+    lv:'🇱🇻', bg:'🇧🇬', hu:'🇭🇺', uk:'🇺🇦', ru:'🇷🇺', sk:'🇸🇰',
+    cy:'🏴󠁧󠁢󠁷󠁬󠁳󠁿', 'zh-Hans':'🇨🇳', fil:'🇵🇭'
+  });
+  const optionName = row => own(LANGUAGE_FLAGS,row[0]) ? LANGUAGE_FLAGS[row[0]]+' '+row[1] : row[1];
   let initialisation;
   const session = () => { try { return global.sessionStorage.getItem(KEY) || 'en'; } catch (_) { return 'en'; } };
   const fetchJSON = async path => {
@@ -115,7 +124,7 @@
     if(!select)return;
     select.replaceChildren();
     for (const row of state.available) {
-      const opt=document.createElement('option');opt.value=row[0];opt.textContent=row[1];opt.lang=row[0];opt.dir=row[3]||'ltr';select.append(opt);
+      const opt=document.createElement('option');opt.value=row[0];opt.textContent=optionName(row);opt.lang=row[0];opt.dir=row[3]||'ltr';select.append(opt);
     }
     select.value=state.language;select.disabled=state.available.length<2;
     const label=document.getElementById('rynly-language-label-text');if(label)label.textContent=text('Language');
@@ -127,8 +136,6 @@
       global.dispatchEvent(new CustomEvent('rynly:before-language-change',{detail:{language:select.value}}));
       location.reload();
     });
-    const bar=document.getElementById('rynly-language-bar');
-    if(bar&&typeof ResizeObserver==='function')new ResizeObserver(()=>document.documentElement.style.setProperty('--rynly-language-height',bar.offsetHeight+'px')).observe(bar);
   }
   async function start() {
     let fallback=false;
