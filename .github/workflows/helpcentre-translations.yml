@@ -1,0 +1,49 @@
+name: Refresh Help Centre translations
+on:
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: 'Comma-separated languages or all'
+        required: true
+        default: 'all'
+  push:
+    branches: [main]
+    paths:
+      - 'content/site.json'
+      - 'content/support.json'
+      - 'content/guides.json'
+      - 'content/faqs.json'
+      - 'content/sections.json'
+      - 'localisation/**'
+      - 'tools/translate-v37.py'
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: helpcentre-translations-${{ github.repository }}
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    if: ${{ vars.HELP_CENTRE_TRANSLATIONS_ENABLED == 'true' }}
+    env:
+      GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
+      LANGUAGES: ${{ inputs.languages || 'all' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Generate only changed translations
+        run: python3 tools/translate-v37.py --languages "$LANGUAGES"
+      - name: Propose changes for review
+        run: |
+          git add content/i18n
+          if git diff --cached --quiet; then echo 'No translation changes'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="translations/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git commit -m 'Refresh generated Help Centre translations'
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title 'Refresh Help Centre translations' --body 'Generated translations for review. Verify against current English content before merging. No English CMS files changed.'
