@@ -1,0 +1,12 @@
+{
+  "reservations": [
+    {
+      "at": 1798132192,
+      "characters": 375000,
+      "id": "9f58fd96f72b4620b6c20dfa0d30a85d",
+      "kind": "initial",
+      "signature": ""
+    }
+  ],
+  "version": 1
+}
