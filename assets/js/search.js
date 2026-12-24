@@ -20,9 +20,12 @@
   const extra = window.RYNLY_SEARCH_KEYWORDS || {};
   const site = data.site || {};
   const phrases = value => Array.isArray(value) ? value.filter(x=>typeof x==='string') : [];
+  // V37 bilingual search: keep English tokenisation unchanged; support non-Latin scripts.
+  const locale = window.RynlyLocale;
+  const isLocalised = locale && locale.language !== 'en';
   const normalise = value => String(value ?? '').toLowerCase()
     .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+    .replace(/&/g, ' and ').replace(isLocalised ? /[^\p{L}\p{M}\p{N}]+/gu : /[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
   const stopWords = new Set([
     'a','an','and','are','as','at','be','by','can','could','do','does',
     'for','from','how','i','in','into','is','it','me','my','of','on','or',
@@ -71,8 +74,12 @@
     if (word.length > 4 && word.endsWith('s')) return word.slice(0, -1);
     return word;
   }
-  const tokens = value => normalise(value).split(' ')
-    .filter(word => word && !stopWords.has(word)).map(canonical);
+  const segmenter = isLocalised && typeof Intl.Segmenter === 'function' && locale.language.startsWith('zh') ? new Intl.Segmenter(locale.language,{granularity:'word'}) : null;
+  const tokens = value => {
+    const normal = normalise(value);
+    const words = segmenter ? [...segmenter.segment(normal)].filter(x=>x.isWordLike).map(x=>x.segment) : normal.split(' ');
+    return words.filter(word => word && !stopWords.has(word)).map(word=>/^[a-z]+$/.test(word)?canonical(word):word);
+  };
   const unique = values => [...new Set(values)];
   function flatten(value) {
     if (value == null) return [];
@@ -91,13 +98,15 @@
   }
   const docs = [];
   function add(route, title, description='', body='', weight=1, additionalKeywords=[]) {
-    const keywords = [...phrases(extra[route]), ...phrases(additionalKeywords)];
+    const englishTitle = title;
+    if (isLocalised) { title=locale.text(title); description=locale.text(description); }
+    const keywords = [...phrases(extra[route]), ...phrases(additionalKeywords), ...(isLocalised ? [englishTitle] : [])];
     const aliases = keywords.map(phraseOf).filter(Boolean);
     const keywordField = field(keywords.join(' '));
     docs.push({
       route, title, weight, aliases,
       titleField:field(title), keywordField,
-      descriptionField:field(description), bodyField:field(body)
+      descriptionField:field(description), bodyField:field(isLocalised ? [body,locale.localText(route),locale.englishText(route)].join(' ') : body)
     });
   }
   add('', 'Help Centre', 'Help and training for the Rynly picking app', '', .25, site.searchTermsHome);

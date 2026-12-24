@@ -191,10 +191,15 @@
       searchEnabled:true
     });
     window.RYNLY_FAQ_SECTIONS = sections;
+    // V37: translate the filtered in-memory view only.
+    if (window.RynlyLocale) {
+      await window.RynlyLocale.init();
+      window.RynlyLocale.apply();
+    }
     // Source files use a predictable version; the individual content JSON files
     // revalidate on each load, so an editor doesn't have to change version numbers.
     await loadScript('assets/js/app.js?v=36');
-    await loadScript('assets/js/search.js?v=32');
+    await loadScript('assets/js/search.js?v=37');
   } catch(error) {
     fail(error);
   }
